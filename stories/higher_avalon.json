@@ -1,0 +1,58 @@
+{
+  "id": "higher_avalon",
+  "title": "Higher Avalon",
+  "read": "Secret Wars #2-3 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "higher_avalon",
+      "title": "The House of Braddock",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Higher Avalon, a peaceful kingdom held by the House of Braddock.",
+              "facts": [
+                "A peaceful kingdom below Manhattan, held by the House of Braddock."
+              ],
+              "source": "Secret Wars #2-3"
+            }
+          ]
+        },
+        {
+          "id": "trial",
+          "lines": [
+            {
+              "say": "Brian Braddock loses a trial by combat against Mister Sinister.",
+              "facts": [
+                "Brian loses a trial by combat against Mister Sinister.",
+                "Brian Braddock"
+              ],
+              "source": "Secret Wars #2-3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "higher_avalon_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "james",
+          "lines": [
+            {
+              "say": "James confesses, to protect Brian. He is sent over the Shield, and dies in the Deadlands.",
+              "facts": [
+                "James confesses to protect Brian, is sent over the Shield and dies in the Deadlands."
+              ],
+              "source": "Secret Wars #2-3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
