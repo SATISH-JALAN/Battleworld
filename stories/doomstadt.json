@@ -1,0 +1,78 @@
+{
+  "id": "doomstadt",
+  "title": "Doomstadt",
+  "read": "Secret Wars #1-9 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "doomstadt",
+      "title": "The capital",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Doomstadt, the capital. Above Castle Doom stands Yggdrasil, the World Tree.",
+              "facts": [
+                "The capital. Doom judges from a throne on Yggdrasil, the World Tree.",
+                "Castle Doom"
+              ],
+              "source": "Secret Wars #1-9"
+            }
+          ]
+        },
+        {
+          "id": "throne",
+          "lines": [
+            {
+              "say": "God Emperor Doom judges from a throne on the tree.",
+              "facts": [
+                "God Emperor Doom",
+                "Doom judges from a throne on Yggdrasil, the World Tree."
+              ],
+              "source": "Secret Wars #1-9"
+            }
+          ]
+        },
+        {
+          "id": "killiseum",
+          "lines": [
+            {
+              "say": "On the outskirts is the Killiseum, the arena of Arcade.",
+              "facts": [
+                "The Killiseum, Arcade's arena on the outskirts"
+              ],
+              "source": "Secret Wars #1-9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "doomstadt_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "battle",
+          "lines": [
+            {
+              "say": "The Prophet's army marches on the castle, and the barons and the Thors join the battle.",
+              "facts": [
+                "The Prophet's army marches on the castle and the barons and Thors join the battle."
+              ],
+              "source": "Secret Wars #1-9"
+            },
+            {
+              "say": "Reed Richards wins the power that made Doom a god.",
+              "facts": [
+                "Reed Richards wins the power that made Doom a god."
+              ],
+              "source": "Secret Wars #1-9"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
