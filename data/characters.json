@@ -1,0 +1,167 @@
+{
+  "note": "Roles and events are from the comics, in our own words. See docs/04-characters.md for how to draw and voice them.",
+  "characters": [
+    {
+      "id": "doom",
+      "name": "God Emperor Doom",
+      "domain": "doomstadt",
+      "role": "Ruler of Battleworld",
+      "in_the_story": "Saved what was left of the multiverse, made himself its god and hid the truth",
+      "source": "SW2-SW9",
+      "display": "light_and_caption"
+    },
+    {
+      "id": "susan",
+      "name": "Susan Storm",
+      "domain": "doomstadt",
+      "role": "At Doom's side in court",
+      "in_the_story": "Taken by Doom as his family. In the end she leaves with Reed",
+      "source": "SW2, SW6, SW9",
+      "display": "echo"
+    },
+    {
+      "id": "valeria",
+      "name": "Valeria",
+      "domain": "doomstadt",
+      "role": "Head of the Foundation, Doom's left hand",
+      "in_the_story": "Searches for the truth behind the world, even when it points at Doom",
+      "source": "SW2, SW5, SW6",
+      "display": "echo"
+    },
+    {
+      "id": "franklin",
+      "name": "Franklin",
+      "domain": "doomstadt",
+      "role": "Raised as Doom's son",
+      "in_the_story": "Controls Galactus and sends him into the final battle",
+      "source": "SW6, SW8, WPS",
+      "display": "echo"
+    },
+    {
+      "id": "strange",
+      "name": "Doctor Strange",
+      "domain": "eye_of_agamotto",
+      "role": "Sheriff, Doom's right hand",
+      "in_the_story": "Keeps the secret of the old world, frees the survivors and is killed by Doom",
+      "source": "SW2-SW4",
+      "display": "echo"
+    },
+    {
+      "id": "molecule_man",
+      "name": "Owen Reece, the Molecule Man",
+      "domain": "doomstadt",
+      "role": "Hidden source of Doom's power",
+      "in_the_story": "Helped Doom beat the Beyonders. Finally makes Doom and Reed equals",
+      "source": "SW5, SW6, SW9",
+      "display": "echo"
+    },
+    {
+      "id": "ben_grimm",
+      "name": "Ben Grimm",
+      "domain": "the_shield",
+      "role": "The Shield itself",
+      "in_the_story": "Stands up and walks away after Thanos tells him why Doom put him there",
+      "source": "SW6, SG",
+      "display": "wall"
+    },
+    {
+      "id": "johnny_storm",
+      "name": "Johnny Storm",
+      "domain": "doomstadt",
+      "role": "The sun",
+      "in_the_story": "Turned into the sun by Doom",
+      "source": "SW3, SW6",
+      "display": "sun"
+    },
+    {
+      "id": "reed_richards",
+      "name": "Reed Richards",
+      "domain": "eye_of_agamotto",
+      "role": "Survivor from Earth-616",
+      "in_the_story": "Wakes from the raft, defeats Doom and rebuilds the universes",
+      "source": "SW3, SW9",
+      "display": "echo"
+    },
+    {
+      "id": "thanos",
+      "name": "Thanos",
+      "domain": "utopolis",
+      "role": "Leader of the Cabal, survivor",
+      "in_the_story": "Escapes Utopolis, brings down the Shield and is killed by Doom",
+      "source": "SW3, SW6, SW8, WPS",
+      "display": "echo"
+    },
+    {
+      "id": "thor_corps",
+      "name": "The Thor Corps",
+      "domain": "doomgard",
+      "role": "Police",
+      "in_the_story": "Enforce Doom's law until many of them turn against him",
+      "source": "SW2, SW7",
+      "display": "lightning"
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "domain": "doomstadt",
+      "role": "Runs the Killiseum",
+      "in_the_story": "Hosts the fights where Steve Rogers and Devil Dinosaur are champions",
+      "source": "PH",
+      "display": "echo"
+    },
+    {
+      "id": "red_king",
+      "name": "The Red King",
+      "domain": "greenland",
+      "role": "Ruler of the Mud Kingdom",
+      "in_the_story": "Wants to overthrow Doom with vibranium and an army. Killed by Steve Rogers",
+      "source": "PH",
+      "display": "echo"
+    },
+    {
+      "id": "doc_green",
+      "name": "Doc Green",
+      "domain": "greenland",
+      "role": "Doom's agent in Greenland",
+      "in_the_story": "Guides Steve, then is revealed as another Steve Rogers. Killed by Steve",
+      "source": "PH",
+      "display": "echo"
+    },
+    {
+      "id": "steve_rogers",
+      "name": "Steve Rogers, the gladiator",
+      "domain": "greenland",
+      "role": "Sent to kill the Red King",
+      "in_the_story": "Crosses Greenland to save Bucky and learns he was already dead",
+      "source": "PH",
+      "display": "echo"
+    },
+    {
+      "id": "devil_dinosaur",
+      "name": "Devil Dinosaur",
+      "domain": "greenland",
+      "role": "Steve's warbound companion",
+      "in_the_story": "Fights beside Steve and leaves with him",
+      "source": "PH",
+      "display": "echo"
+    },
+    {
+      "id": "bucky_barnes",
+      "name": "Bucky Barnes",
+      "domain": "greenland",
+      "role": "Steve's best friend",
+      "in_the_story": "Sent before Steve, and killed by the Red King",
+      "source": "PH",
+      "display": "absent"
+    },
+    {
+      "id": "amadeus_cho",
+      "name": "Amadeus Cho",
+      "domain": "greenland",
+      "role": "Scientist in Phoenix, before Battleworld",
+      "in_the_story": "Tries to stop the gamma bomb and fails",
+      "source": "PH",
+      "display": "echo"
+    }
+  ]
+}
