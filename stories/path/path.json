@@ -1,0 +1,329 @@
+{
+ "note": "The order in which the app offers the stories, and the sentence that leads into each one. The order is our own, chosen so that one story leads to the next. It is not an order the comic gives. `after` replaces the sentence when the visitor comes straight from that story.",
+ "steps": [
+  {
+   "id": "greenland",
+   "say": "Next is Greenland, where everyone and everything is some kind of Hulk, and the Red King rules.",
+   "facts": [
+    "The Red King",
+    "It is what was left of an Earth where a gamma bomb went off in a populated city, so everyone and everything in it is some kind of Hulk."
+   ],
+   "after": {
+    "id": "recap",
+    "say": "The first story is set in Greenland, where everyone is some kind of Hulk, and the Red King rules.",
+    "facts": [
+     "The Red King",
+     "It is what was left of an Earth where a gamma bomb went off in a populated city, so everyone and everything in it is some kind of Hulk."
+    ]
+   }
+  },
+  {
+   "id": "doomgard",
+   "say": "Next is Doomgard, the home of the Thors. There has been a series of murders.",
+   "facts": [
+    "The Thors' home and headquarters, west of Doomstadt.",
+    "A series of murders with the same victims, versions of Jane Foster and Donald Blake, is traced to a Thor."
+   ],
+   "after": {
+    "id": "greenland",
+    "say": "The Red King sent Bucky's head to Doomgard, the home of the Thors. So let us go there next.",
+    "facts": [
+     "The Red King laughs: he sent Bucky's head to Doomgard a month ago.",
+     "The Thors' home and headquarters, west of Doomstadt."
+    ]
+   }
+  },
+  {
+   "id": "higher_avalon",
+   "say": "Next is Higher Avalon, a peaceful kingdom. But Doom suspects the family that rules it.",
+   "facts": [
+    "A peaceful kingdom below Manhattan, held by the House of Braddock.",
+    "Doom accuses the family of links to the Silent Chambers, where heretics are said to plot."
+   ]
+  },
+  {
+   "id": "bar_sinister",
+   "say": "Next is Bar Sinister, the kingdom of Mister Sinister. He has filled it with clones of himself.",
+   "facts": [
+    "The kingdom of Mister Sinister, filled with clones of himself."
+   ]
+  },
+  {
+   "id": "utopolis",
+   "say": "Next is Utopolis, a powerful state that takes over its neighbours and leaves puppet rulers.",
+   "facts": [
+    "A powerful state that takes over its neighbours and leaves puppet rulers."
+   ]
+  },
+  {
+   "id": "eye_of_agamotto",
+   "say": "Next is the Eye of Agamotto, a hidden island. Sheriff Strange has kept a secret there for years.",
+   "facts": [
+    "The hidden island of Sheriff Strange, across the World Sea.",
+    "Strange hid the second raft for years."
+   ]
+  },
+  {
+   "id": "killville",
+   "say": "Next is Killville, a city of assassins and thieves, where life is cheap.",
+   "facts": [
+    "A city of assassins and thieves, where life is cheap."
+   ]
+  },
+  {
+   "id": "king_james_england",
+   "say": "Next is King James' England, a land of magic and witch hunts.",
+   "facts": [
+    "An early 17th-century England of magic and witch hunts."
+   ]
+  },
+  {
+   "id": "weirdworld",
+   "say": "Next is Weirdworld, a floating island of swords and sorcery. Arkon is there, looking for his lost home.",
+   "facts": [
+    "A floating island of swords and sorcery, built from forgotten fantasy realms.",
+    "Arkon searches for his lost home, Polemachus, and is caught up in the Swamp Queen's rebellion against Morgan le Fay."
+   ]
+  },
+  {
+   "id": "kun_lun",
+   "say": "Next is K'un Lun. Every thirteen years, rival schools fight here to decide who is emperor.",
+   "facts": [
+    "Every 13 years, rival schools fight a tournament to decide who is emperor."
+   ]
+  },
+  {
+   "id": "the_far_east",
+   "say": "Next is the Far East, an old-style adventure land of aircraft, dinosaurs and lost tribes.",
+   "facts": [
+    "An old-style adventure region of aircraft, dinosaurs and lost tribes."
+   ]
+  },
+  {
+   "id": "valley_of_flame",
+   "say": "Next is the Valley of Flame, a prehistoric land of jungle and volcanoes.",
+   "facts": [
+    "A prehistoric land of jungle and volcanoes, similar to the Savage Land."
+   ]
+  },
+  {
+   "id": "the_wastelands",
+   "say": "Next are the Wastelands, a desert America carved up by villains and gangs after its heroes were killed.",
+   "facts": [
+    "A desert America carved up by villains and gangs after its heroes were killed."
+   ]
+  },
+  {
+   "id": "sentinel_territories",
+   "say": "Next are the Sentinel Territories, where Sentinels hunt mutants, and survivors are kept in camps.",
+   "facts": [
+    "A future United States where Sentinels hunt mutants and survivors are kept in camps."
+   ]
+  },
+  {
+   "id": "westchester",
+   "say": "Next is Westchester, where somebody is trying to reshape the minds of the X-Men.",
+   "facts": [
+    "Cassandra Nova tries to reshape the X-Men's minds."
+   ]
+  },
+  {
+   "id": "mutopia",
+   "say": "Next is Mutopia, where humans and mutants live together, and Magneto runs a school.",
+   "facts": [
+    "A place where humans and mutants live together and Magneto runs a mutant school."
+   ]
+  },
+  {
+   "id": "monarchy_of_m",
+   "say": "Next is the Monarchy of M, a kingdom where mutants rule and humans are oppressed.",
+   "facts": [
+    "A kingdom where mutants rule and humans are oppressed."
+   ]
+  },
+  {
+   "id": "egyptia",
+   "say": "Next is Egyptia. It has two kingdoms, and Khonshu keeps a curfew.",
+   "facts": [
+    "An Egyptian realm of an Upper and a Lower Kingdom, now allied.",
+    "Khonshu keeps a curfew, and mutants are held as slaves."
+   ]
+  },
+  {
+   "id": "domain_of_apocalypse",
+   "say": "Next is the Domain of Apocalypse, a land run on survival of the fittest.",
+   "facts": [
+    "A land run on survival of the fittest."
+   ]
+  },
+  {
+   "id": "limbo",
+   "say": "Next is Limbo, a Manhattan where demons were never stopped.",
+   "facts": [
+    "A Manhattan where demons were never stopped."
+   ]
+  },
+  {
+   "id": "manhattan",
+   "say": "Next is Manhattan. There were two of them, from two different Earths, and here they are fused into one.",
+   "facts": [
+    "Two Manhattans, from Earth-616 and Earth-1610, fused where the last two universes met."
+   ]
+  },
+  {
+   "id": "new_mars",
+   "say": "Next is New Mars. Very little of it is ever shown, but the resistance moves supplies through it.",
+   "facts": [
+    "Very little is shown.",
+    "A resistance group called the Voice Unheard uses it to move supplies to the Warzone."
+   ]
+  },
+  {
+   "id": "the_warzone",
+   "say": "Next is the Warzone, a United States split by war, with a chasm between the two sides.",
+   "facts": [
+    "A United States still split by the superhero civil war, with a chasm between the two sides."
+   ]
+  },
+  {
+   "id": "valley_of_doom",
+   "say": "Next is the Valley of Doom, a Wild West of sheriffs, gunslingers and outlaws.",
+   "facts": [
+    "A Wild West domain where Marvel characters are sheriffs, gunslingers and outlaws."
+   ]
+  },
+  {
+   "id": "hydra_empire",
+   "say": "Next is the Hydra Empire, a New York in a world where Hydra took power long ago.",
+   "facts": [
+    "A New York in a world where Hydra took power long ago."
+   ]
+  },
+  {
+   "id": "2099",
+   "say": "Next is 2099, a future run by corporations. One of them even sponsors its own Avengers.",
+   "facts": [
+    "A future run by corporations.",
+    "The Alchemax company sponsors its own Avengers, and heroes outside it are illegal."
+   ]
+  },
+  {
+   "id": "technopolis",
+   "say": "Next is Technopolis, a city where a virus in the air forces everybody to live inside armour.",
+   "facts": [
+    "A high-tech city where an airborne virus forces everybody to live inside powered armour."
+   ]
+  },
+  {
+   "id": "arachnia",
+   "say": "Next is Arachnia, a New York where Gwen Stacy died and Spider-Man vanished.",
+   "facts": [
+    "A New York run by Mayor Osborn, where Gwen Stacy died and Spider-Man vanished."
+   ]
+  },
+  {
+   "id": "the_regency",
+   "say": "Next is the Regency, a Manhattan whose ruler hunts people with powers.",
+   "facts": [
+    "A Manhattan whose ruler hunts people with powers and takes their abilities."
+   ]
+  },
+  {
+   "id": "spider_island",
+   "say": "Next is Spider-Island, a Manhattan where people have gained spider powers, or been turned into monsters.",
+   "facts": [
+    "A Manhattan where people have gained spider powers or been turned into spider monsters under the Spider Queen."
+   ]
+  },
+  {
+   "id": "marville",
+   "say": "Next is Marville, a town where the Avengers and the X-Men are small children.",
+   "facts": [
+    "A town where the Avengers and X-Men are small children."
+   ]
+  },
+  {
+   "id": "new_quack_city",
+   "say": "Next is New Quack City, a city of talking animals. Its only human is a private detective called Howard.",
+   "facts": [
+    "A city of talking animals.",
+    "Howard, a private detective, is its only human."
+   ]
+  },
+  {
+   "id": "the_city",
+   "say": "Next is the City, a group of four city-states. In one of them, a madness is spreading.",
+   "facts": [
+    "A group of four city-states.",
+    "A madness spreads in Korvac's Forest Hills as people sense the truth about the world."
+   ]
+  },
+  {
+   "id": "hala_field",
+   "say": "Next is Hala Field, an air base, and the home of the women pilots of Banshee Squadron.",
+   "facts": [
+    "An air base, home to the women pilots of Banshee Squadron."
+   ]
+  },
+  {
+   "id": "dystopia",
+   "say": "Next is Dystopia, a ruined future ruled by the Maestro, an older and crueller Hulk.",
+   "facts": [
+    "A ruined future ruled by the Maestro, an older and crueller Hulk."
+   ]
+  },
+  {
+   "id": "arcadia",
+   "say": "Next is Arcadia, an island nation protected by a team of women heroes.",
+   "facts": [
+    "An island nation protected by A-Force, a team of women heroes."
+   ]
+  },
+  {
+   "id": "new_xandar",
+   "say": "Next is New Xandar, an Earth stripped bare by the insects of the Annihilation Wave.",
+   "facts": [
+    "An Earth stripped by the insect-like Annihilation Wave, which migrates toward the Shield every season."
+   ]
+  },
+  {
+   "id": "perfection",
+   "say": "Next is Perfection, a land of machines that keep trying to break through the Shield.",
+   "facts": [
+    "A land of self-improving machines that keep trying to break through the Shield."
+   ]
+  },
+  {
+   "id": "the_shield",
+   "say": "Next is the Shield, the great wall that keeps out the zombies, the machines and the Annihilation Wave.",
+   "facts": [
+    "It keeps out the zombies, Ultron's machines and the Annihilation Wave."
+   ]
+  },
+  {
+   "id": "the_deadlands",
+   "say": "Next are the Deadlands, the land of the zombies. Doom throws the people he condemns in here.",
+   "facts": [
+    "The land of the zombies beyond the Shield.",
+    "People condemned by Doom are thrown into it."
+   ],
+   "after": {
+    "id": "the_shield",
+    "say": "With the wall gone, nothing holds back the Deadlands, the land of the zombies.",
+    "facts": [
+     "The wall falls.",
+     "It keeps out the zombies, Ultron's machines and the Annihilation Wave.",
+     "The land of the zombies beyond the Shield."
+    ]
+   }
+  },
+  {
+   "id": "doomstadt",
+   "say": "Now to Doomstadt, the capital, where Doom judges from his throne.",
+   "facts": [
+    "The capital.",
+    "Doom judges from a throne on Yggdrasil, the World Tree."
+   ]
+  }
+ ]
+}
