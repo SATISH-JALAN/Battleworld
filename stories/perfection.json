@@ -1,0 +1,77 @@
+{
+  "id": "perfection",
+  "title": "Perfection",
+  "read": "Age of Ultron vs. Marvel Zombies #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "perfection",
+      "title": "The land of machines",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Perfection. Ultron rules here, over machines that never stop improving themselves.",
+              "facts": [
+                "A land of self-improving machines that keep trying to break through the Shield.",
+                "Ultron"
+              ],
+              "source": "Age of Ultron vs. Marvel Zombies #1-4"
+            }
+          ]
+        },
+        {
+          "id": "shield",
+          "lines": [
+            {
+              "say": "They keep trying to break through the Shield.",
+              "facts": [
+                "A land of self-improving machines that keep trying to break through the Shield."
+              ],
+              "source": "Age of Ultron vs. Marvel Zombies #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "perfection",
+      "title": "Salvation",
+      "shots": [
+        {
+          "id": "salvation",
+          "lines": [
+            {
+              "say": "Three heroes escaped. They built a hidden refuge called Salvation, on the edge of the Deadlands.",
+              "facts": [
+                "Three heroes who escaped Perfection built the refuge of Salvation.",
+                "Salvation, a hidden refuge on the edge of the Deadlands"
+              ],
+              "source": "Age of Ultron vs. Marvel Zombies #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "perfection_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "both",
+          "lines": [
+            {
+              "say": "Then Ultron joins forces with the zombies, and Salvation has to face them both.",
+              "facts": [
+                "Ultron allies with the zombies, and the refuge has to face both."
+              ],
+              "source": "Age of Ultron vs. Marvel Zombies #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
