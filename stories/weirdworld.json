@@ -1,0 +1,51 @@
+{
+  "id": "weirdworld",
+  "title": "Weirdworld",
+  "read": "Weirdworld #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "weirdworld",
+      "title": "Swords and sorcery",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Weirdworld, a floating island of swords and sorcery. Morgan le Fay rules it.",
+              "facts": [
+                "A floating island of swords and sorcery, built from forgotten fantasy realms.",
+                "Morgan le Fay"
+              ],
+              "source": "Weirdworld #1-5"
+            }
+          ]
+        },
+        {
+          "id": "arkon",
+          "lines": [
+            {
+              "say": "Arkon searches for Polemachus, his lost home.",
+              "facts": [
+                "Arkon searches for his lost home, Polemachus, and is caught up in the Swamp Queen's rebellion against Morgan le Fay."
+              ],
+              "source": "Weirdworld #1-5"
+            }
+          ]
+        },
+        {
+          "id": "swamp",
+          "lines": [
+            {
+              "say": "He is caught up in a rebellion: the Swamp Queen against Morgan le Fay.",
+              "facts": [
+                "Arkon searches for his lost home, Polemachus, and is caught up in the Swamp Queen's rebellion against Morgan le Fay."
+              ],
+              "source": "Weirdworld #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
