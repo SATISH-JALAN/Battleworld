@@ -1,0 +1,57 @@
+{
+  "id": "the_regency",
+  "title": "The Regency",
+  "read": "Amazing Spider-Man: Renew Your Vows #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "the_regency",
+      "title": "The Regent",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is the Regency. Its ruler hunts people with powers, and takes their abilities.",
+              "facts": [
+                "A Manhattan whose ruler hunts people with powers and takes their abilities."
+              ],
+              "source": "Amazing Spider-Man: Renew Your Vows #1-5"
+            }
+          ]
+        },
+        {
+          "id": "family",
+          "lines": [
+            {
+              "say": "Peter Parker gives up being Spider-Man, and hides the powers of his daughter.",
+              "facts": [
+                "Peter kills Venom to save his family, gives up being Spider-Man and hides his daughter's powers."
+              ],
+              "source": "Amazing Spider-Man: Renew Your Vows #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "the_regency_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "The family joins the resistance. And Peter beats the Regent, without killing him.",
+              "facts": [
+                "The family joins the resistance, and Peter beats the Regent without killing him."
+              ],
+              "source": "Amazing Spider-Man: Renew Your Vows #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
