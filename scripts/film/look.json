@@ -1,0 +1,266 @@
+{
+ "all": {
+  "haze": 1.0,
+  "glow": 1.0,
+  "fill": 1.0,
+  "sun": 17.0,
+  "f": 2.8,
+  "people": 0.36,
+  "whole": 0.46
+ },
+ "doc_green_meet": {
+  "glow": 0.3,
+  "fill": 1.1,
+  "sun": 30,
+  "people": 0.33,
+  "whole": 0.26
+ },
+ "doc_green_guide": {
+  "glow": 0.3,
+  "fill": 1.1,
+  "sun": 30,
+  "people": 0.33,
+  "whole": 0.26
+ },
+ "doc_green_set_out": {
+  "glow": 0.3,
+  "fill": 1.1,
+  "sun": 30,
+  "people": 0.33,
+  "whole": 0.26
+ },
+ "river_path": {
+  "glow": 0.3,
+  "fill": 1.1,
+  "sun": 30,
+  "people": 0.33,
+  "whole": 0.26
+ },
+ "river_plant": {
+  "glow": 0.3,
+  "fill": 1.1,
+  "sun": 30,
+  "people": 0.33,
+  "whole": 0.26
+ },
+ "river_bulls": {
+  "glow": 0.3,
+  "fill": 1.1,
+  "sun": 30,
+  "people": 0.33,
+  "whole": 0.26
+ },
+ "arrival_portal": {
+  "exposure": -0.9
+ },
+ "arrival_order": {
+  "fill": 0.1,
+  "sun": 0.0,
+  "people": 0.3,
+  "whole": 0.13,
+  "glow": 0.2,
+  "key": [
+   {
+    "who": 0,
+    "at": [
+     -2.2,
+     1.6,
+     1.2
+    ],
+    "colour": "#7dffb4",
+    "power": 70,
+    "size": 1.2
+   },
+   {
+    "who": 0,
+    "at": [
+     1.7,
+     0.9,
+     2.0
+    ],
+    "colour": "#ffc08c",
+    "power": 110,
+    "size": 1.0
+   }
+  ]
+ },
+ "arrival_arena": {
+  "fill": 1.5,
+  "people": 0.3,
+  "whole": 0.44,
+  "key": [
+   {
+    "who": 0,
+    "at": [
+     2.5,
+     1.5,
+     4.0
+    ],
+    "colour": "#ffd9b0",
+    "power": 420,
+    "size": 3.0
+   }
+  ]
+ },
+ "throne_climb": {
+  "haze": 0.45,
+  "whole": 0.42,
+  "people": 0.38,
+  "fill": 1.3
+ },
+ "mines_captive": {
+  "fill": 1.35,
+  "people": 0.34,
+  "whole": 0.5,
+  "key": [
+   {
+    "cam": [
+     3,
+     2
+    ],
+    "colour": "#ffe2c0",
+    "power": 2200,
+    "size": 5
+   }
+  ],
+  "hide": "metal"
+ },
+ "skull_wall_caught": {
+  "fill": 1.3,
+  "storm": 0.8,
+  "key": [
+   {
+    "cam": [
+     3,
+     2
+    ],
+    "colour": "#ffe2c0",
+    "power": 1100,
+    "size": 4
+   }
+  ]
+ },
+ "skull_wall_storm": {
+  "storm": 1.3,
+  "key": [
+   {
+    "cam": [
+     2,
+     1.5
+    ],
+    "colour": "#ffe2c0",
+    "power": 260,
+    "size": 3
+   }
+  ]
+ },
+ "throne_demand": {
+  "fill": 1.35,
+  "people": 0.32,
+  "key": [
+   {
+    "who": 1,
+    "at": [
+     2.2,
+     1.0,
+     4.5
+    ],
+    "colour": "#ffd9b0",
+    "power": 420,
+    "size": 3.0
+   }
+  ],
+  "gravel": 0.3
+ },
+ "throne_laugh": {
+  "fill": 1.35,
+  "people": 0.34,
+  "key": [
+   {
+    "who": 0,
+    "at": [
+     2.0,
+     0.6,
+     3.5
+    ],
+    "colour": "#ffd9b0",
+    "power": 260,
+    "size": 3.0
+   }
+  ],
+  "gravel": 0.3
+ },
+ "throne_news": {
+  "fill": 1.35,
+  "people": 0.38,
+  "key": [
+   {
+    "who": 0,
+    "at": [
+     2.0,
+     0.6,
+     3.5
+    ],
+    "colour": "#ffd9b0",
+    "power": 300,
+    "size": 3.0
+   }
+  ]
+ },
+ "offer_blame": {
+  "fill": 1.35,
+  "people": 0.38
+ },
+ "offer_join": {
+  "fill": 1.35,
+  "people": 0.38,
+  "key": [
+   {
+    "who": 3,
+    "at": [
+     1.6,
+     0.6,
+     4.0
+    ],
+    "colour": "#ffd9b0",
+    "power": 300,
+    "size": 3.0
+   }
+  ]
+ },
+ "offer_revenge": {
+  "fill": 1.35,
+  "people": 0.38
+ },
+ "offer_strike": {
+  "fill": 1.35,
+  "people": 0.38
+ },
+ "skull_wall_wall": {
+  "fill": 1.4,
+  "people": 0.38,
+  "key": [
+   {
+    "cam": [
+     3,
+     1.5
+    ],
+    "colour": "#ffe2c0",
+    "power": 900,
+    "size": 4
+   }
+  ]
+ },
+ "thors_thors": {
+  "exposure": -2.0,
+  "fill": 0.6,
+  "sun": 9.0
+ },
+ "two_steves_away": {
+  "beast": [
+   0.95,
+   0.36,
+   0.3
+  ]
+ }
+}
