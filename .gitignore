@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+scripts/bake/raw/
+scripts/**/__pycache__/
+*.cbz
+*.cbr
+comicbook/
+scripts/film/raw/
+
+# Raw voice recordings. The app uses the MP3 files cut from them, in public/assets/voice/
+scripts/voice/takes/
