@@ -1,0 +1,88 @@
+{
+  "id": "new_xandar",
+  "title": "New Xandar",
+  "read": "Infinity Gauntlet #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "new_xandar",
+      "title": "The Annihilation Wave",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is New Xandar, an Earth stripped bare by an insect swarm: the Annihilation Wave.",
+              "facts": [
+                "An Earth stripped by the insect-like Annihilation Wave, which migrates toward the Shield every season."
+              ],
+              "source": "Infinity Gauntlet #1-5"
+            }
+          ]
+        },
+        {
+          "id": "shield",
+          "lines": [
+            {
+              "say": "Every season, the swarm moves toward the Shield.",
+              "facts": [
+                "An Earth stripped by the insect-like Annihilation Wave, which migrates toward the Shield every season."
+              ],
+              "source": "Infinity Gauntlet #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "new_xandar",
+      "title": "Anwen's family",
+      "shots": [
+        {
+          "id": "family",
+          "lines": [
+            {
+              "say": "Anwen Bakian is a young Nova. She and her family survive in the ruins.",
+              "facts": [
+                "Anwen Bakian, a young Nova",
+                "Anwen's family survives in the ruins while Thanos gathers the Infinity Stones."
+              ],
+              "source": "Infinity Gauntlet #1-5"
+            }
+          ]
+        },
+        {
+          "id": "thanos",
+          "lines": [
+            {
+              "say": "Meanwhile, Thanos is gathering the Infinity Stones.",
+              "facts": [
+                "Anwen's family survives in the ruins while Thanos gathers the Infinity Stones."
+              ],
+              "source": "Infinity Gauntlet #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "new_xandar_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "false",
+          "lines": [
+            {
+              "say": "Anwen tricks him with a false stone.",
+              "facts": [
+                "She tricks him with a false stone."
+              ],
+              "source": "Infinity Gauntlet #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
