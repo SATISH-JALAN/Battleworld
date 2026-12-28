@@ -1,0 +1,57 @@
+{
+  "id": "arachnia",
+  "title": "Arachnia",
+  "read": "Spider-Verse #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "arachnia",
+      "title": "A city without Spider-Man",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Arachnia, a New York run by Mayor Osborn. Here Gwen Stacy died, and Spider-Man vanished.",
+              "facts": [
+                "A New York run by Mayor Osborn, where Gwen Stacy died and Spider-Man vanished."
+              ],
+              "source": "Spider-Verse #1-5"
+            }
+          ]
+        },
+        {
+          "id": "heroes",
+          "lines": [
+            {
+              "say": "Spider heroes find one another. They don't remember where they come from.",
+              "facts": [
+                "Spider heroes who do not remember where they come from find one another."
+              ],
+              "source": "Spider-Verse #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "arachnia_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "Osborn tries to use the Web of Life to replace Doom. The heroes stop him.",
+              "facts": [
+                "Osborn tries to use the Web of Life to replace Doom, and they stop him."
+              ],
+              "source": "Spider-Verse #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
