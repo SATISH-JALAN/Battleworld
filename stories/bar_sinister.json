@@ -1,0 +1,68 @@
+{
+  "id": "bar_sinister",
+  "title": "Bar Sinister",
+  "read": "Secret Wars #2 and #7, and Secret Wars Journal #2 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "bar_sinister",
+      "title": "A kingdom of clones",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Bar Sinister, the kingdom of Mister Sinister. It is filled with clones of himself.",
+              "facts": [
+                "The kingdom of Mister Sinister, filled with clones of himself."
+              ],
+              "source": "Secret Wars #2, #7, Secret Wars Journal #2"
+            }
+          ]
+        },
+        {
+          "id": "ocean",
+          "lines": [
+            {
+              "say": "An ocean separates it from Utopolis.",
+              "facts": [
+                "An ocean separates it from Utopolis."
+              ],
+              "source": "Secret Wars #2, #7, Secret Wars Journal #2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "bar_sinister",
+      "title": "Doom's court",
+      "shots": [
+        {
+          "id": "trial",
+          "lines": [
+            {
+              "say": "Doom summons him. In secret, he had sided with Utopolis against Higher Avalon.",
+              "facts": [
+                "Sinister is summoned to Castle Doom for secretly siding with Utopolis against Higher Avalon."
+              ],
+              "source": "Secret Wars #2, #7, Secret Wars Journal #2"
+            }
+          ]
+        },
+        {
+          "id": "whip",
+          "lines": [
+            {
+              "say": "He chooses trial by combat, and wins. But Doom has him whipped.",
+              "facts": [
+                "He chooses trial by combat and wins, but Doom has him whipped."
+              ],
+              "source": "Secret Wars #2, #7, Secret Wars Journal #2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
