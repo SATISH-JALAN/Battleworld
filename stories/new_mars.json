@@ -1,0 +1,39 @@
+{
+  "id": "new_mars",
+  "title": "New Mars",
+  "read": "No series of its own",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "new_mars",
+      "title": "Hardly shown",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "Very little is shown of New Mars. It is linked to stories in which Martians invade Earth.",
+              "facts": [
+                "Very little is shown.",
+                "It is linked to stories in which Martians invade Earth."
+              ],
+              "source": "Secret Wars (2015)"
+            }
+          ]
+        },
+        {
+          "id": "voice",
+          "lines": [
+            {
+              "say": "A resistance group, the Voice Unheard, uses it to move supplies to the Warzone.",
+              "facts": [
+                "A resistance group called the Voice Unheard uses it to move supplies to the Warzone."
+              ],
+              "source": "Secret Wars (2015)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
