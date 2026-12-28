@@ -1,0 +1,51 @@
+{
+  "id": "the_wastelands",
+  "title": "The Wastelands",
+  "read": "Old Man Logan #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "the_wastelands",
+      "title": "Old Man Logan",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "The Wastelands are a desert America. Villains and gangs divided it after its heroes were killed.",
+              "facts": [
+                "A desert America carved up by villains and gangs after its heroes were killed."
+              ],
+              "source": "Old Man Logan #1-5"
+            }
+          ]
+        },
+        {
+          "id": "logan",
+          "lines": [
+            {
+              "say": "Logan has never heard of Doom, or of Battleworld. He goes looking for answers.",
+              "facts": [
+                "Logan has never heard of Doom or Battleworld.",
+                "Looking for answers, he crosses into other domains, fights Thors and is sent over the Shield among the zombies."
+              ],
+              "source": "Old Man Logan #1-5"
+            }
+          ]
+        },
+        {
+          "id": "shield",
+          "lines": [
+            {
+              "say": "He crosses into other domains, fights Thors, and is sent over the Shield, among the zombies.",
+              "facts": [
+                "Looking for answers, he crosses into other domains, fights Thors and is sent over the Shield among the zombies."
+              ],
+              "source": "Old Man Logan #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
