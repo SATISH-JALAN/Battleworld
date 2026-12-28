@@ -1,0 +1,486 @@
+{
+  "id": "greenland",
+  "source_series": "Planet Hulk #1-5 (2015)",
+  "rule": "Everything here is from the comic. Only positions in metres, sizes, colours and wording are ours.",
+  "layout": {
+    "size_m": [
+      800,
+      800
+    ],
+    "axes": "x = east, z = south, origin at centre",
+    "scale": "Not to scale. Directions follow the map in Planet Hulk #2.",
+    "spawn": {
+      "position": [
+        -60,
+        300
+      ],
+      "facing": "north"
+    }
+  },
+  "palette_ours": {
+    "desert": "#B5532F",
+    "jungle": "#2F5D3A",
+    "mud": "#4A3228",
+    "gamma": "#9BE83C"
+  },
+  "origin": {
+    "title": "Before Battleworld",
+    "source": "Phoenix Burning, back-up story in Planet Hulk #1",
+    "what_happens": "Amadeus Cho works with Bruce Banner in Phoenix, Arizona. A stolen gamma bomb is flown toward the city. Cho tries to stop it, but it goes off, with a blast radius of two miles. This Earth's survivors become the first Hulks of Greenland."
+  },
+  "places": [
+    {
+      "id": "desert",
+      "name": "The red desert",
+      "xz": [
+        -60,
+        250
+      ],
+      "radius_m": 110,
+      "what": "Dry red ground with a wrecked machine half buried in it. Strange's portal opens here.",
+      "source": "Planet Hulk #1",
+      "named_in_comic": false
+    },
+    {
+      "id": "jungle",
+      "name": "The jungle",
+      "xz": [
+        -150,
+        110
+      ],
+      "radius_m": 110,
+      "what": "Thick jungle beside a wide river.",
+      "source": "Planet Hulk #2",
+      "named_in_comic": false
+    },
+    {
+      "id": "fang_mountain",
+      "name": "Fang Mountain",
+      "xz": [
+        90,
+        20
+      ],
+      "radius_m": 120,
+      "what": "The mountains between the coast and the Mud Kingdom. Going around them takes about three days, Doc Green says.",
+      "source": "Planet Hulk #2-3, maps",
+      "named_in_comic": true
+    },
+    {
+      "id": "gamma_lake",
+      "name": "Gamma Lake",
+      "xz": [
+        -230,
+        -60
+      ],
+      "radius_m": 90,
+      "what": "A lake marked with a radiation sign on the maps. A sea Hulk attacks here.",
+      "source": "Planet Hulk #3, maps",
+      "named_in_comic": true
+    },
+    {
+      "id": "barrens",
+      "name": "The Barrens of the Tribal Hulks",
+      "xz": [
+        -20,
+        -200
+      ],
+      "radius_m": 130,
+      "what": "Empty land where the Tribal Hulks live. A long wall of skulls crosses it, left by the civil war with the Mud Kingdom.",
+      "source": "Planet Hulk #3, maps",
+      "named_in_comic": true
+    },
+    {
+      "id": "mud_kingdom",
+      "name": "The Mud Kingdom",
+      "xz": [
+        260,
+        -260
+      ],
+      "radius_m": 120,
+      "what": "A castle on a red rock above a town of mud, fires and mines. The Red King rules from here.",
+      "source": "Planet Hulk #1, #4-5, maps",
+      "named_in_comic": true,
+      "landmark": true
+    },
+    {
+      "id": "badlands",
+      "name": "The Badlands",
+      "xz": [
+        250,
+        110
+      ],
+      "radius_m": 80,
+      "what": "Named on the maps. The story does not go there.",
+      "source": "Planet Hulk #1-2, maps",
+      "named_in_comic": true
+    },
+    {
+      "id": "port_banner",
+      "name": "Port Banner",
+      "xz": [
+        150,
+        260
+      ],
+      "radius_m": 50,
+      "what": "A bay named on the maps. The story does not go there.",
+      "source": "Planet Hulk #1-2, maps",
+      "named_in_comic": true
+    },
+    {
+      "id": "sea_of_monsters",
+      "name": "The Sea of Monsters",
+      "xz": [
+        60,
+        360
+      ],
+      "radius_m": 60,
+      "what": "The sea to the south. The maps draw serpents in it.",
+      "source": "Planet Hulk #1-2, maps",
+      "named_in_comic": true
+    }
+  ],
+  "moments": [
+    {
+      "order": 1,
+      "id": "thors",
+      "title": "The Thors visit",
+      "place": "mud_kingdom",
+      "what_happens": "Thors fly over the Mud Kingdom and the Hulks fire on them. The Thors hold back, because Doom's orders are to contain Greenland, not punish it.",
+      "captions": [
+        "The Hulks attack Doom's police on sight.",
+        "The Thors have orders not to punish them."
+      ],
+      "source": "Planet Hulk #1",
+      "spoiler": false
+    },
+    {
+      "order": 2,
+      "id": "arrival",
+      "title": "A gladiator arrives",
+      "place": "desert",
+      "what_happens": "Doctor Strange sends Steve Rogers and Devil Dinosaur here by magic. Gamma-changed worms burst out of the ground at once.",
+      "captions": [
+        "Steve Rogers fights in the arena near Doomstadt.",
+        "Doom has sent him to kill the Red King.",
+        "In return: freedom, and his partner Bucky."
+      ],
+      "source": "Planet Hulk #1",
+      "spoiler": false
+    },
+    {
+      "order": 3,
+      "id": "doc_green",
+      "title": "Doc Green",
+      "place": "desert",
+      "what_happens": "A Hulk called Doc Green helps Steve. He works for Doom and will guide him to the Mud Kingdom.",
+      "captions": [
+        "This Hulk quotes poetry.",
+        "He says he will lead Steve to the Red King."
+      ],
+      "source": "Planet Hulk #2",
+      "spoiler": false
+    },
+    {
+      "order": 4,
+      "id": "river",
+      "title": "The jungle road",
+      "place": "jungle",
+      "what_happens": "They follow the river. A Hulk-eater plant snaps at Doc Green, and two bull Hulks charge.",
+      "captions": [
+        "Here, even the plants are Hulks.",
+        "Bull Hulks fight in mating season."
+      ],
+      "source": "Planet Hulk #2",
+      "spoiler": false
+    },
+    {
+      "order": 5,
+      "id": "sea_hulk",
+      "title": "The thing in the lake",
+      "place": "gamma_lake",
+      "what_happens": "A sea Hulk drags Steve under. Devil Dinosaur kills it. Doc Green has never seen one so far inland.",
+      "captions": [
+        "A sea Hulk, far from the sea.",
+        "Devil Dinosaur does not lose."
+      ],
+      "source": "Planet Hulk #3",
+      "spoiler": false
+    },
+    {
+      "order": 6,
+      "id": "skull_wall",
+      "title": "The wall of skulls",
+      "place": "barrens",
+      "what_happens": "Crossing the Barrens is faster but dangerous. They pass a wall built of skulls. A storm hides the Tribal Hulks, who capture Steve.",
+      "captions": [
+        "The Mud Kingdom calls itself civilised.",
+        "This wall is what its civil war left."
+      ],
+      "source": "Planet Hulk #3",
+      "spoiler": false
+    },
+    {
+      "order": 7,
+      "id": "mines",
+      "title": "Carried into the mud",
+      "place": "mud_kingdom",
+      "what_happens": "The Tribal Hulks bring Steve in as a captive. Hulks haul rock under guards who shout in the Red King's name. Doc Green gets him out.",
+      "captions": [
+        "The kingdom sits on vibranium.",
+        "Its people work in the mud."
+      ],
+      "source": "Planet Hulk #4",
+      "spoiler": false
+    },
+    {
+      "order": 8,
+      "id": "throne",
+      "title": "The Red King",
+      "place": "mud_kingdom",
+      "what_happens": "Steve climbs the castle while Devil Dinosaur fights outside. He demands Bucky. The Red King laughs: he sent Bucky's head to Doomgard a month ago.",
+      "captions": [
+        "Steve asks for the prisoner.",
+        "There is no prisoner. Bucky is dead."
+      ],
+      "source": "Planet Hulk #4",
+      "spoiler": true
+    },
+    {
+      "order": 9,
+      "id": "offer",
+      "title": "The offer",
+      "place": "mud_kingdom",
+      "what_happens": "The Red King blames Doom for Bucky's death. He has vibranium and an army, and asks Steve to join a revolt. Steve kills him instead.",
+      "captions": [
+        "The Red King wants to fight Doom.",
+        "Steve wants revenge for his friend."
+      ],
+      "source": "Planet Hulk #5",
+      "spoiler": true
+    },
+    {
+      "order": 10,
+      "id": "two_steves",
+      "title": "Who Doc Green was",
+      "place": "mud_kingdom",
+      "what_happens": "Doc Green knew Bucky was dead all along and claims the kingdom. He changes back into a man: another Steve Rogers, from another domain. Steve kills him, shows the crowd the Red King's head and leaves with Devil Dinosaur.",
+      "captions": [
+        "Same man. Different world. Changed by gamma.",
+        "Steve and Devil Dinosaur walk away.",
+        "No one is left to rule."
+      ],
+      "source": "Planet Hulk #5",
+      "spoiler": true
+    }
+  ],
+  "life": [
+    {
+      "name": "Tribal Hulks",
+      "what": "Hulks of several colours who carry spears",
+      "place": "barrens",
+      "source": "Planet Hulk #3-4"
+    },
+    {
+      "name": "People of the Mud Kingdom",
+      "what": "Green, grey, brown and red Hulks. Some work the mines, others guard them",
+      "place": "mud_kingdom",
+      "source": "Planet Hulk #1, #4"
+    },
+    {
+      "name": "Hulk birds",
+      "what": "Dark birds circling over the red land",
+      "place": "barrens",
+      "source": "Planet Hulk #4"
+    },
+    {
+      "name": "Gamma worms",
+      "what": "Large grey burrowing creatures with many legs and round mouths",
+      "place": "desert",
+      "source": "Planet Hulk #1"
+    },
+    {
+      "name": "Hulk-eater plant",
+      "what": "A green plant with a toothed mouth",
+      "place": "jungle",
+      "source": "Planet Hulk #2"
+    },
+    {
+      "name": "Bull Hulks",
+      "what": "Huge grey horned beasts",
+      "place": "jungle",
+      "source": "Planet Hulk #2"
+    },
+    {
+      "name": "Sea Hulk",
+      "what": "A giant green water creature with fins and long limbs",
+      "place": "gamma_lake",
+      "source": "Planet Hulk #3"
+    }
+  ],
+  "unknown": [
+    "How far apart places are, except that going round the mountains takes about three days",
+    "What Port Banner, the Badlands and the Sea of Monsters are like: they appear only on the maps",
+    "Who rules after the Red King. Wikipedia lists the domain as ungovernable",
+    "The Red King's one weakness of Doom: he is attacked before he can say it"
+  ],
+  "sources_disagree": [
+    "The map in issue 1 puts the Mud Kingdom on the south coast and names a She-Hulk Shore. The map in issue 2 puts it inland in the north-east. We follow issue 2, because it fits the journey in the story."
+  ],
+  "comic": {
+    "title": "Greenland",
+    "duration_s": 36,
+    "page_turn_s": 0.8,
+    "spoilers": false,
+    "note": "Retells Planet Hulk #1-4 up to the castle gate. Balloons restate what the character says in that scene, in new words.",
+    "pages": [
+      {
+        "page": 1,
+        "start_s": 0,
+        "end_s": 8,
+        "panels": [
+          {
+            "id": "bomb",
+            "size": "full",
+            "shot": "A desert city seen from far away as a green light grows over it",
+            "moves": "Green dots spread to the edge of the page",
+            "lines": [
+              {
+                "kind": "caption",
+                "speaker": "narrator",
+                "text": "On one Earth, a gamma bomb fell on Phoenix, Arizona.",
+                "at_s": 1,
+                "source": "Phoenix Burning"
+              },
+              {
+                "kind": "caption",
+                "speaker": "narrator",
+                "text": "When that Earth ended, Doom kept this piece of it.",
+                "at_s": 4.6,
+                "source": "Planet Hulk #1; Secret Wars #4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "start_s": 8,
+        "end_s": 17,
+        "panels": [
+          {
+            "id": "land",
+            "size": "wide",
+            "shot": "Red desert, jungle and a far castle on a rock",
+            "moves": "Birds cross in front",
+            "lines": [
+              {
+                "kind": "caption",
+                "speaker": "narrator",
+                "text": "Everything here is a Hulk. People, birds, even plants.",
+                "at_s": 8.9,
+                "source": "Planet Hulk #1-4"
+              }
+            ]
+          },
+          {
+            "id": "plant",
+            "size": "half",
+            "shot": "A green plant opens a toothed mouth",
+            "moves": "It snaps shut",
+            "lines": []
+          },
+          {
+            "id": "king",
+            "size": "half",
+            "shot": "A red echo on a throne, firelight below",
+            "moves": "Fire flickers",
+            "lines": [
+              {
+                "kind": "caption",
+                "speaker": "narrator",
+                "text": "The Red King rules it from the Mud Kingdom.",
+                "at_s": 13.4,
+                "source": "Planet Hulk #1, #4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "start_s": 17,
+        "end_s": 28,
+        "panels": [
+          {
+            "id": "order",
+            "size": "wide",
+            "shot": "Green light falls on a kneeling echo in chains",
+            "moves": "The light grows, the chains fall",
+            "lines": [
+              {
+                "kind": "doom",
+                "speaker": "doom",
+                "text": "Kill the Red King. Then your friend is free.",
+                "at_s": 18,
+                "source": "Planet Hulk #1"
+              }
+            ]
+          },
+          {
+            "id": "steve",
+            "size": "half",
+            "shot": "The echo looks up. A dinosaur-shaped echo waits behind it",
+            "moves": "The dinosaur leans in",
+            "lines": [
+              {
+                "kind": "balloon",
+                "speaker": "steve_rogers",
+                "text": "Only if my dinosaur comes too.",
+                "at_s": 21.6,
+                "source": "Planet Hulk #1"
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "size": "half",
+            "shot": "A large green echo bows in the desert",
+            "moves": "It points to the horizon",
+            "lines": [
+              {
+                "kind": "balloon",
+                "speaker": "doc_green",
+                "text": "I will take you to the Red King.",
+                "at_s": 24.6,
+                "source": "Planet Hulk #2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "start_s": 28,
+        "end_s": 36,
+        "panels": [
+          {
+            "id": "view",
+            "size": "full",
+            "shot": "The visitor's own view: red desert, jungle to the left, the castle far away",
+            "moves": "The camera pushes in, and ink becomes the live world",
+            "lines": [
+              {
+                "kind": "caption",
+                "speaker": "narrator",
+                "text": "This is the road they took. Follow it.",
+                "at_s": 30.5,
+                "source": "Planet Hulk #2-4"
+              }
+            ],
+            "live": true
+          }
+        ]
+      }
+    ]
+  }
+}
