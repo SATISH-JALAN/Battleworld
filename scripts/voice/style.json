@@ -1,0 +1,20 @@
+{
+ "voice": "en-gb-storyteller-4",
+ "model": "gemini-3.8-flash-lite-tts",
+ "teller": "a gifted human storyteller telling friends an epic true tale by a night fire: warm, close, a steady unhurried pace, real feeling, small natural breaths and pauses, a voice that rises and falls with the story; never an announcer, never reading aloud, never rushing",
+ "doom": "the same storyteller, dropping low and cold to give the words of a tyrant, almost a whisper, slow and certain",
+ "balloon": "the same storyteller, giving the words of a calm, educated giant: deep, courteous, amused",
+ "ending": "the same storyteller, quieter and graver now, letting each sentence land",
+ "way": "the same storyteller, turning a page, inviting the listener on to the next tale, curious and warm",
+ "moods": {
+  "greenland/arrival": "the same storyteller, leaning in, tense and gripping",
+  "greenland/river": "the same storyteller, playful, enjoying the danger",
+  "greenland/sea_hulk": "the same storyteller, building suspense, then relief",
+  "greenland/skull_wall": "the same storyteller, hushed and uneasy",
+  "greenland/throne": "the same storyteller, tense, then stunned and sad",
+  "greenland/offer": "the same storyteller, low and bitter, controlled anger",
+  "greenland/two_steves": "the same storyteller, hushed, a secret coming out, then sorrow",
+  "recap/The last two Earths": "the same storyteller, grave and sorrowful",
+  "recap/Doom takes their power": "the same storyteller, awed, a little afraid"
+ }
+}
