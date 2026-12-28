@@ -1,0 +1,64 @@
+{
+  "id": "domain_of_apocalypse",
+  "title": "Domain of Apocalypse",
+  "read": "Age of Apocalypse #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "domain_of_apocalypse",
+      "title": "Survival of the fittest",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is the Domain of Apocalypse. The only law is survival of the fittest.",
+              "facts": [
+                "A land run on survival of the fittest."
+              ],
+              "source": "Age of Apocalypse #1-5"
+            }
+          ]
+        },
+        {
+          "id": "kneel",
+          "lines": [
+            {
+              "say": "The Horsemen once had kingdoms of their own here. Then they knelt to Apocalypse.",
+              "facts": [
+                "The Horsemen once had kingdoms of their own here before they bent the knee to Apocalypse."
+              ],
+              "source": "Age of Apocalypse #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "domain_of_apocalypse_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "last",
+          "lines": [
+            {
+              "say": "In the final battle, he stands with the barons who are loyal to Doom.",
+              "facts": [
+                "He stands with Doom's loyal barons in the final battle."
+              ],
+              "source": "Age of Apocalypse #1-5"
+            },
+            {
+              "say": "He dies of the Legacy Virus.",
+              "facts": [
+                "None after he dies of the Legacy Virus"
+              ],
+              "source": "Age of Apocalypse #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
