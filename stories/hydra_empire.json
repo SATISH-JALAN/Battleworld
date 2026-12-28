@@ -1,0 +1,38 @@
+{
+  "id": "hydra_empire",
+  "title": "The Hydra Empire",
+  "read": "Hail Hydra #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "hydra_empire",
+      "title": "Hydra won",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is the Hydra Empire, a New York where Hydra took power long ago.",
+              "facts": [
+                "A New York in a world where Hydra took power long ago."
+              ],
+              "source": "Hail Hydra #1-4"
+            }
+          ]
+        },
+        {
+          "id": "ian",
+          "lines": [
+            {
+              "say": "Ian and Ellie Rogers fight Arnim Zola, and Hydra's own Avengers.",
+              "facts": [
+                "Ian and Ellie Rogers fight Arnim Zola and Hydra's own Avengers."
+              ],
+              "source": "Hail Hydra #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
