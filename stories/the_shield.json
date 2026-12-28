@@ -1,0 +1,209 @@
+{
+  "id": "the_shield",
+  "title": "The Shield",
+  "read": "Secret Wars #2, #3 and #6, and Siege #1-4 (2015)",
+  "chapters": [
+    {
+      "moment": "wall",
+      "title": "A wall across the world",
+      "shots": [
+        {
+          "id": "length",
+          "lines": [
+            {
+              "say": "This is the Shield. A wall 250 feet high and 16,000 miles long.",
+              "facts": [
+                "A wall 250 feet high and 16,000 miles long."
+              ],
+              "source": "Secret Wars #2-3"
+            }
+          ]
+        },
+        {
+          "id": "south",
+          "lines": [
+            {
+              "say": "It holds back the south of Battleworld.",
+              "facts": [
+                "A wall holds back the south"
+              ],
+              "source": "Secret Wars #2-3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "behind",
+      "title": "What waits behind it",
+      "shots": [
+        {
+          "id": "dead",
+          "lines": [
+            {
+              "say": "On the far side is the land of the zombies.",
+              "facts": [
+                "The land of the zombies beyond the Shield."
+              ],
+              "source": "Marvel Zombies #1-4"
+            },
+            {
+              "say": "The worst punishment on Battleworld is to be sent over this wall.",
+              "facts": [
+                "The worst sentence is to be sent over the Shield."
+              ],
+              "source": "Secret Wars #2"
+            }
+          ]
+        },
+        {
+          "id": "machines",
+          "lines": [
+            {
+              "say": "There is a land of machines too. They improve themselves, and they keep trying to break through.",
+              "facts": [
+                "A land of self-improving machines that keep trying to break through the Shield."
+              ],
+              "source": "Age of Ultron vs. Marvel Zombies #1-4"
+            }
+          ]
+        },
+        {
+          "id": "wave",
+          "lines": [
+            {
+              "say": "And every season the Annihilation Wave comes this way, like a swarm of insects.",
+              "facts": [
+                "An Earth stripped by the insect-like Annihilation Wave, which migrates toward the Shield every season."
+              ],
+              "source": "Infinity Gauntlet #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "people",
+      "title": "Who is here",
+      "shots": [
+        {
+          "id": "top",
+          "lines": [
+            {
+              "say": "Commander Abigail Brand rules the Shield.",
+              "facts": [
+                "Commander Abigail Brand"
+              ],
+              "source": "Siege #1-4"
+            },
+            {
+              "say": "America Chavez, Kate Bishop, Leonardo da Vinci and Kang are here. And so is Ben Grimm.",
+              "facts": [
+                "America Chavez",
+                "Kate Bishop",
+                "Leonardo da Vinci",
+                "Kang",
+                "Ben Grimm"
+              ],
+              "source": "Siege #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "ending",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "thanos",
+          "lines": [
+            {
+              "say": "Thanos comes here to talk to Ben Grimm. Because the wall is Ben Grimm.",
+              "facts": [
+                "The Shield is Ben Grimm himself.",
+                "Thanos talks to Ben Grimm, who is the Shield."
+              ],
+              "source": "Secret Wars #6"
+            }
+          ]
+        },
+        {
+          "id": "face",
+          "lines": [
+            {
+              "say": "He tells Ben that Doom put him there out of fear.",
+              "facts": [
+                "Thanos tells him that Doom put him there out of fear, and he stands up and walks away."
+              ],
+              "source": "Secret Wars #6"
+            }
+          ],
+          "least": 8.5,
+          "rumble": [
+            2.8,
+            5.5,
+            0.22
+          ]
+        },
+        {
+          "id": "rise",
+          "lines": [
+            {
+              "say": "So Ben stands up, and walks away.",
+              "facts": [
+                "Thanos tells him that Doom put him there out of fear, and he stands up and walks away."
+              ],
+              "source": "Secret Wars #6"
+            }
+          ],
+          "least": 11,
+          "rumble": [
+            1.8,
+            8.5,
+            0.8
+          ]
+        },
+        {
+          "id": "fall",
+          "lines": [
+            {
+              "say": "And the wall falls.",
+              "facts": [
+                "The wall falls."
+              ],
+              "source": "Secret Wars #6"
+            }
+          ],
+          "least": 9.5,
+          "rumble": [
+            1.2,
+            8.2,
+            1
+          ]
+        },
+        {
+          "id": "far",
+          "least": 12,
+          "lines": [
+            {
+              "say": "The wall that kept out the zombies is down.",
+              "facts": [
+                "The wall falls.",
+                "It keeps out the zombies, Ultron's machines and the Annihilation Wave."
+              ],
+              "source": "Secret Wars #6"
+            }
+          ],
+          "rumble": [
+            0.4,
+            8,
+            0.5
+          ]
+        }
+      ]
+    }
+  ],
+  "ready": true
+}
