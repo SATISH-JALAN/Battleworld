@@ -1,0 +1,39 @@
+{
+  "id": "marville",
+  "title": "Marville",
+  "read": "Giant-Size Little Marvel: AvX #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "marville",
+      "title": "A town of children",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Marville, where the Avengers and the X-Men are small children.",
+              "facts": [
+                "A town where the Avengers and X-Men are small children."
+              ],
+              "source": "Giant-Size Little Marvel: AvX #1-4"
+            }
+          ]
+        },
+        {
+          "id": "twins",
+          "lines": [
+            {
+              "say": "New twins come to town, Zoe and Zachary. Both groups try to win them for their side.",
+              "facts": [
+                "Zoe and Zachary, new twins in town",
+                "The two groups compete to win the twins for their side."
+              ],
+              "source": "Giant-Size Little Marvel: AvX #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
