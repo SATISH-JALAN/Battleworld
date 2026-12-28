@@ -1,0 +1,40 @@
+{
+  "id": "2099",
+  "title": "2099",
+  "read": "Secret Wars 2099 #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "2099",
+      "title": "Corporations rule",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is 2099, a future run by corporations. One of them, Alchemax, sponsors its own Avengers.",
+              "facts": [
+                "A future run by corporations.",
+                "The Alchemax company sponsors its own Avengers, and heroes outside it are illegal."
+              ],
+              "source": "Secret Wars 2099 #1-5"
+            }
+          ]
+        },
+        {
+          "id": "illegal",
+          "lines": [
+            {
+              "say": "Heroes outside Alchemax are illegal. Its Avengers clash with the independent Defenders.",
+              "facts": [
+                "The Alchemax company sponsors its own Avengers, and heroes outside it are illegal.",
+                "The Alchemax Avengers clash with the independent Defenders."
+              ],
+              "source": "Secret Wars 2099 #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
