@@ -1,0 +1,66 @@
+{
+  "id": "killville",
+  "title": "Killville",
+  "read": "MODOK Assassin #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "killville",
+      "title": "A city of killers",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "Killville is a city of assassins and thieves, where life is cheap.",
+              "facts": [
+                "A city of assassins and thieves, where life is cheap."
+              ],
+              "source": "MODOK Assassin #1-5"
+            }
+          ]
+        },
+        {
+          "id": "love",
+          "lines": [
+            {
+              "say": "Its top killer is MODOK. He falls in love with Angela, who is a Thor.",
+              "facts": [
+                "MODOK, the city's top killer, falls in love with Angela.",
+                "Angela, a Thor"
+              ],
+              "source": "MODOK Assassin #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "killville_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "Karl Mordo has been using him, in a plot to take Doctor Strange's place.",
+              "facts": [
+                "He learns that Mordo has been using him in a plot to take Doctor Strange's place, reports him and becomes baron.",
+                "Karl Mordo"
+              ],
+              "source": "MODOK Assassin #1-5"
+            },
+            {
+              "say": "MODOK reports him, and becomes baron.",
+              "facts": [
+                "He learns that Mordo has been using him in a plot to take Doctor Strange's place, reports him and becomes baron."
+              ],
+              "source": "MODOK Assassin #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
