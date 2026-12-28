@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battleworld planet</title>
+<meta name="claude:search" content="An interactive 3D planet made of 41 torn slabs of land with black chasms between them, green light in the cracks and city fires on the night side. You spin it, zoom in, search and tap a domain to fly to it and read who rules it, who lives there and which comic tells its story, or take a short guided tour. A dark, cinematic, unofficial fan globe of Battleworld from Secret Wars.">
+<style>
+:root{color-scheme:dark;--bg:#020304;--ink:#eef3ee;--dim:#a3b0a8;--line:#ffffff24;--plate:#070b0ae6;--power:#58ff9a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--plate);padding:0 16px}
+button:hover{border-color:#ffffff66}
+:focus-visible{outline:2px solid var(--power);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;125,700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}canvas.hit{cursor:pointer}
+header{position:fixed;left:20px;top:16px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+header button{pointer-events:auto;white-space:nowrap;flex:none}
+h1{margin:0;font-size:clamp(26px,5vw,44px);line-height:1.05;font-weight:700;font-stretch:125%}
+#hint{margin:6px 0 0;color:var(--dim);max-width:34ch;transition:opacity .4s}
+h1,#hint,#note{text-shadow:0 0 8px #000,0 0 2px #000}
+#load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--dim)}
+#load i{display:block;width:180px;height:2px;margin:12px auto 0;background:var(--line)}
+#load b{display:block;height:100%;width:0;background:var(--power)}
+#tag{position:fixed;left:0;top:0;pointer-events:none;padding:4px 10px;border-radius:4px;background:var(--plate);font-weight:600;white-space:nowrap;opacity:0;transition:opacity .15s}
+#note{position:fixed;left:20px;bottom:12px;margin:0;font-size:13px;line-height:1.4;color:var(--dim);max-width:56ch}
+</style>
+<canvas id="view" tabindex="0" aria-label="Battleworld globe. Arrow keys spin it, plus and minus zoom. Use the domain list to choose a place."></canvas>
+<header>
+  <div><h1>Battleworld</h1><p id="hint">Drag to spin. Tap a domain to fly there.</p></div>
+  <div id="top"><button id="tourBtn">Take the tour</button><button id="listBtn" aria-expanded="false" aria-controls="list">All domains</button></div>
+</header>
+<div id="load" role="status">Assembling what survived<i><b></b></i></div>
+<div id="tag"></div>
+<p id="note">Facts from Secret Wars (2015). Shapes and terrain are our own drawing. Unofficial fan project, not affiliated with or endorsed by Marvel or Disney.</p>
+
+<style>
+aside,#card{position:fixed;background:var(--plate);border:1px solid var(--line);border-radius:6px}
+aside{top:76px;right:20px;width:min(300px,calc(100vw - 40px));max-height:min(560px,calc(100dvh - 130px));display:flex;flex-direction:column}
+aside[hidden],#card[hidden]{display:none}
+aside input{margin:12px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:#0000}
+aside ul{list-style:none;margin:0;padding:0 6px 8px;overflow:auto}
+aside li button{width:100%;border:0;background:none;text-align:left;display:flex;align-items:center;gap:10px;padding:0 8px}
+aside li button:hover{background:#ffffff14}
+aside li span{width:12px;height:12px;border-radius:2px;flex:none}
+#card{left:20px;bottom:44px;width:min(400px,calc(100vw - 40px));padding:18px 20px 20px;max-height:62dvh;overflow:auto}
+#card h2{margin:0 44px 2px 0;font-size:26px;line-height:1.1;font-weight:700;font-stretch:125%}
+#card .who{margin:0 0 12px;color:var(--dim)}
+#card p{margin:0 0 12px}
+#card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+#top{display:flex;gap:8px;flex:none}#tourBtn{background:var(--power);color:#04140a;border-color:var(--power);font-weight:600}
+#more{margin-top:14px;border-top:1px solid var(--line)}#more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--power)}#more p{margin:0}
+#nav{display:flex;gap:8px;margin-top:6px}#nav[hidden]{display:none}#nav button{flex:1}#nav button:disabled{opacity:.4;cursor:default}
+#card dt{color:var(--dim)}#card dd{margin:0}
+#shut{position:absolute;right:10px;top:10px;width:44px;padding:0;border:0;background:none;font-size:24px}
+@media(max-width:600px){#card{left:10px;right:10px;width:auto;bottom:10px;max-height:46dvh;padding:14px 16px}aside{right:10px;top:70px}header{left:14px;right:14px}#top{flex-direction:column;align-items:stretch}#note{left:14px;right:14px}}
+</style>
+<aside id="list" hidden><input id="find" type="search" placeholder="Search domains" aria-label="Search domains" autocomplete="off"><ul></ul></aside>
+<section id="card" hidden aria-live="polite"><button id="shut" aria-label="Back to orbit">×</button><h2></h2><p class="who"></p><p class="say"></p><dl></dl><details id="more"><summary>What happens here (spoilers)</summary><p></p></details><div id="nav" hidden><button id="prev">Back</button><button id="next">Next</button></div></section>
+
+<script type="module">
+import * as THREE from 'three';
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=$('#view'),Q=new URLSearchParams(location.search);
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:Q.has('test')});
+const small=Math.min(innerWidth,innerHeight)<700||R.capabilities.maxTextureSize<4096,K=small?'2k':'4k';
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.75:2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.05,60);
+
+// ---------- loading, with real progress ----------
+const names=['color','relief','masks','lights'],files=[...names.map(n=>`textures/${n}_${K}.jpg`),'textures/ids.png'];
+let done=0;const tick=x=>{done++;$('#load b').style.width=done/(files.length+1)*100+'%';return x};
+const img=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(tick(i));i.onerror=()=>no(Error(u));i.src=u});
+const tex=(i,srgb)=>{const t=new THREE.Texture(i);t.wrapS=THREE.RepeatWrapping;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
+let DATA,I;
+try{[DATA,...I]=await Promise.all([fetch('domains.json').then(r=>r.json()).then(tick),...files.map(img)])}
+catch(e){$('#load').textContent="The planet didn't load. Refresh to try again.";throw e}
+const D=DATA.domains,byNum=Object.fromEntries(D.map(d=>[d.number,d]));
+
+// ---------- picking map on the CPU: a tap is one array lookup ----------
+const pc=document.createElement('canvas');pc.width=2048;pc.height=1024;const px=pc.getContext('2d',{willReadFrequently:true});px.drawImage(I[4],0,0);
+const ids=px.getImageData(0,0,2048,1024).data;
+const idTex=new THREE.Texture(I[4]);idTex.magFilter=idTex.minFilter=THREE.NearestFilter;idTex.generateMipmaps=false;idTex.wrapS=THREE.RepeatWrapping;idTex.needsUpdate=true;
+
+const U={tC:{value:tex(I[0],true)},tN:{value:tex(I[1])},tM:{value:tex(I[2])},tL:{value:tex(I[3],true)},tI:{value:idTex},
+ sun:{value:new THREE.Vector3()},time:{value:0},hot:{value:-1},pick:{value:-1},hotA:{value:0},pulse:{value:-1},pulseAt:{value:new THREE.Vector3(1,0,0)}};
+const common=`uniform vec3 sun;uniform float time;
+float h13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h13(i),h13(i+vec3(1,0,0)),f.x),mix(h13(i+vec3(0,1,0)),h13(i+vec3(1,1,0)),f.x),f.y),mix(mix(h13(i+vec3(0,0,1)),h13(i+vec3(1,0,1)),f.x),mix(h13(i+vec3(0,1,1)),h13(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return vn(p)*.55+vn(p*2.1+7.)*.3+vn(p*4.3+3.)*.15;}`;
+const planet=new THREE.Group();scene.add(planet);
+const globe=new THREE.Mesh(new THREE.SphereGeometry(1,small?320:512,small?160:256),new THREE.ShaderMaterial({uniforms:U,vertexShader:`
+uniform sampler2D tN;varying vec2 vU;varying vec3 vP,vW;
+void main(){vU=uv;vP=normalize(position);float h=texture2D(tN,uv).b;vec3 p=position*(1.+(h-.62)*.034);vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+fragmentShader:common+`
+uniform mat4 modelMatrix;uniform sampler2D tC,tN,tM,tL,tI;uniform float hot,pick,hotA,pulse;uniform vec3 pulseAt;varying vec2 vU;varying vec3 vP,vW;
+void main(){
+ vec3 N0=normalize(mat3(modelMatrix)*vP),V=normalize(cameraPosition-vW);
+ vec3 P=vP;vec3 e=normalize(vec3(P.z,0.,-P.x)+1e-5),n=cross(P,e);
+ e=mat3(modelMatrix)*e;n=mat3(modelMatrix)*n;
+ vec3 T=texture2D(tN,vU).rgb;vec2 b=(T.rg*2.-1.)*smoothstep(1.,.992,abs(P.y));
+ vec3 M=texture2D(tM,vU).rgb;float land=smoothstep(.35,.65,M.b),edge=(M.g-.5)/8.;
+ // weather creeps along its own slab and never crosses the cut
+ vec2 fl=vec2(fb(P*9.+time*.02)-.5,fb(P*9.+40.-time*.02)-.5)*.0035;
+ float cl=mix(M.r,texture2D(tM,vU+fl).r,.7)*smoothstep(-.012,.006,edge);
+ float up=texture2D(tM,vU+vec2(dot(sun,e),dot(sun,n))*.0022).r;
+ float mu=dot(N0,sun),day=smoothstep(-.10,.26,mu);
+ vec3 c=texture2D(tC,vU).rgb;
+ // fine ground detail that the texture can't hold, faded in as you get close
+ float near=smoothstep(4.6,1.9,length(cameraPosition));float g1=fb(P*150.),g2=fb(P*520.);
+ c=pow(c,vec3(1.22))*1.42;c*=1.+near*((g1-.5)*.75+(g2-.5)*.7)*land;
+ b+=near*(vec2(fb(P*260.),fb(P*260.+9.))-.5)*.9*land;
+ vec3 N=normalize(N0+(e*b.x+n*b.y)*1.3*(1.-cl*.75));float dl=max(dot(N,sun),0.)*smoothstep(-.06,.10,mu);
+ float graze=smoothstep(.0,.5,mu);
+ vec3 sunC=mix(vec3(1.25,.62,.38),vec3(1.28,1.2,1.1),graze);
+ vec3 col=c*(sunC*dl*1.95+vec3(.012,.03,.032)*day)*(1.-up*.45*land);
+ float cs=clamp(.94+.9*(cl-up)+(g1-.5)*.35*near,.5,1.35);
+ col=mix(col,sunC*vec3(.98,1.02,1.02)*(max(mu,0.)*1.56+.05*day)*cs,min(cl*1.12,.97));
+ // teal air thickens toward the lit limb
+ float fr=pow(1.-max(dot(N0,V),0.),2.6);
+ col=mix(col,vec3(.12,.66,.78)*day*1.1+col*.35,fr*.8*day);
+ // night: fires and cities, plus faint starlight so land never fully vanishes
+ float night=1.-smoothstep(-.12,.16,mu);
+ vec3 L=texture2D(tL,vU).rgb;float fl2=.82+.18*sin(time*3.+h13(floor(P*160.))*40.);
+ col+=L*L*5.5*night*fl2*(1.-cl*.55);col+=c*vec3(.010,.020,.019)*night*(1.-fr)*land+cl*night*vec3(.006,.012,.012);
+ // chasms: Doom's light sits deep in some cracks
+ float vein=smoothstep(.52,.80,fb(P*3.1+vec3(0.,time*.035,0.))),fork=pow(1.-abs(fb(P*24.+time*.09)*2.-1.),7.);
+ float gap=(1.-land)*smoothstep(.004,-.02,edge);
+ col+=vec3(.05,.95,.32)*gap*vein*(.10+.75*fork)*(.55+.45*sin(time*.8+P.x*9.));
+ col+=vec3(.03,.42,.16)*(1.-smoothstep(0.,.014,abs(edge)))*vein*.32*(.35+.65*(1.-day));
+ // the Pulse: a wave of green that rewrites the ground it crosses
+ if(pulse>=0.){float a=acos(clamp(dot(P,pulseAt),-1.,1.)),w=a-pulse*3.4+fb(P*7.)*.5;float g=exp(-w*w*60.)+.35*exp(-max(-w,0.)*4.)*step(w,0.);col+=vec3(.08,1.,.36)*g*(.25+.9*fork+.3*land)*(1.-pulse);}
+ // hover and selection
+ float id=floor(texture2D(tI,vU).r*255.+.5);float on=max(step(abs(id-hot),.5)*hotA,step(abs(id-pick),.5));
+ col+=on*land*(c*.16+vec3(.012,.02,.016));col+=on*vec3(.55,1.,.75)*(1.-smoothstep(.0,.0065,abs(edge)))*.7;
+ col=col/(1.+col*.28);col=mix(col,col*col*(3.-2.*col),.35);
+ gl_FragColor=vec4(col,1.);
+ #include <colorspace_fragment>
+}`}));planet.add(globe);
+
+// ---------- air: cyan close in, green bleeding off the edge ----------
+const shell=(r,frag,side)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,96,64),new THREE.ShaderMaterial({uniforms:U,side,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ vertexShader:'varying vec3 vN,vW;void main(){vN=normalize(mat3(modelMatrix)*position);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:common+'varying vec3 vN,vW;void main(){vec3 V=normalize(cameraPosition-vW);'+frag+'\n#include <colorspace_fragment>\n}'}));scene.add(m);return m};
+shell(1.16,`
+ vec3 d=-V;float b=dot(cameraPosition,d);float h=sqrt(max(dot(cameraPosition,cameraPosition)-b*b,0.))-1.;vec3 q=normalize(cameraPosition-d*b);
+ float mu=dot(q,sun),lit=smoothstep(-.28,.45,mu),in_=smoothstep(-.03,.0,h);
+ float wob=fb(q*5.+vec3(0.,time*.05,0.)),ray=fb(q*vec3(26.)+time*.12);
+ vec3 c=vec3(.30,.95,1.)*exp(-max(h,0.)*150.)*lit*1.25;
+ c+=vec3(.05,.62,.70)*exp(-max(h,0.)*48.)*lit*.22;
+ c+=vec3(.04,.85,.22)*exp(-max(h-.008,0.)*(20.+26.*wob))*smoothstep(.30,.72,wob)*(.25+.75*ray)*smoothstep(-.75,.35,mu)*.46;
+ gl_FragColor=vec4(c*in_*smoothstep(.155,.06,h),1.);`,THREE.BackSide);
+
+// ---------- a nearly empty sky ----------
+{const g=new THREE.BufferGeometry(),a=[],s=[];let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+ for(let i=0;i<70;i++){const z=rnd()*2-1,t=rnd()*6.283,q=Math.sqrt(1-z*z);a.push(30*q*Math.cos(t),30*z,30*q*Math.sin(t));s.push(.25+rnd()*.6)}
+ g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));g.setAttribute('color',new THREE.Float32BufferAttribute(s.flatMap(x=>[x*.8,x*.9,x]),3));
+ scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.6,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.8})))}
+
+// ---------- camera and orientation ----------
+const HOME=()=>Math.max(4.3,1.12/(Math.tan(16*Math.PI/180)*innerWidth/innerHeight));
+let dist=HOME(),want=dist,yaw=.5,pitch=.22,vy=0,vp=0,fly=null,sel=null,hover=null,idle=0,intro=calm||Q.has('test')?1:0;
+const rot=(y,p)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(p,y,0,'XYZ'));
+// surface direction used by the baker: x=cos(lat)cos(lon), y=sin(lat), z=-cos(lat)sin(lon)
+const dirOf=(la,lo)=>{la*=Math.PI/180;lo*=Math.PI/180;return new THREE.Vector3(Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo))};
+// true centre of each finished shape, since the slabs are warped away from their seed points
+const mid={};{const S={};for(let j=2;j<1024;j+=6)for(let i=0;i<2048;i+=6){const n=ids[(j*2048+i)*4];if(!n)continue;const la=90-180*(j+.5)/1024,w=Math.cos(la*Math.PI/180);(S[n]??=new THREE.Vector3).addScaledVector(dirOf(la,360*(i+.5)/2048-180),w)}
+ for(const n in S){const c=S[n].normalize();let best=9,b=c;for(let j=2;j<1024;j+=6)for(let i=0;i<2048;i+=6)if(ids[(j*2048+i)*4]==n){const p=dirOf(90-180*(j+.5)/1024,360*(i+.5)/2048-180),q=p.distanceTo(c);if(q<best){best=q;b=p}}mid[n]=b}
+ mid[41]=dirOf(-54,0);mid[1]=dirOf(64,-70)}
+const angles=v=>({y:-Math.atan2(v.x,v.z),p:Math.asin(v.y)});
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(!sel)want=HOME()}
+addEventListener('resize',size);size();
+const ray=new THREE.Raycaster,ball=new THREE.Sphere(new THREE.Vector3,1.002),hitP=new THREE.Vector3;
+function at(x,y){ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam);if(!ray.ray.intersectSphere(ball,hitP))return null;
+ const p=hitP.clone().applyQuaternion(planet.quaternion.clone().invert()).normalize(),la=Math.asin(p.y),lo=Math.atan2(-p.z,p.x);
+ const i=Math.min(2047,(lo/(2*Math.PI)+.5)*2048|0),j=Math.min(1023,(.5-la/Math.PI)*1024|0);return byNum[ids[(j*2048+i)*4]]||null}
+
+const rows=a=>$('#card dl').replaceChildren(...a.filter(x=>x[1]).flatMap(([a,b])=>{const t=document.createElement('dt'),v=document.createElement('dd');t.textContent=a;v.textContent=b;return[t,v]}));
+// guided tour: every line retells Secret Wars (2015) #1-9
+const TOUR=[[null,'Every universe was ending','Universes were colliding, two Earths at a time, and both were destroyed each time. At last only two were left, and they collided too.'],
+['doomstadt','Doom saved what he could','Doctor Doom took the power of the Beyonders, the beings behind it all. He joined the surviving pieces of dead worlds into one planet and ruled it as God Emperor.'],
+['manhattan','Each piece is a domain','There are 41 on the map. This one is two Manhattans fused together, one from each of the last two universes. Crossing a border usually needs a baron\u2019s permission.'],
+['bar_sinister','Barons rule them','A baron governs each domain and answers to Doom. When barons break his law, they are judged in Doomstadt, like Mister Sinister of Bar Sinister.'],
+['doomgard','The Thors keep order','Doom\u2019s police are Thors from many different worlds. Their floating castle stands just west of the capital.'],
+['the_shield','A wall holds back the south','The Shield is 250 feet high and 16,000 miles long. Behind it are zombies, Ultron\u2019s machines and the Annihilation Wave.'],
+['eye_of_agamotto','Almost nobody remembers','People believe Doom created everything. Doctor Strange knows the truth, and on this hidden island he keeps a raft of survivors from the old world.'],
+[null,'Then the survivors woke up','Two rafts of people who remembered broke Doom\u2019s story open. How it ends is in Secret Wars #9. Now pick a domain and explore.']];
+let ti=-1;function tour(i){const t=TOUR[i];if(!t)return choose(null);choose(t[0]?D.find(d=>d.id===t[0]):null);ti=i;$('#card').hidden=false;$('#note').hidden=true;
+ $('#card h2').textContent=t[1];$('#card .who').textContent=`Tour, ${i+1} of ${TOUR.length}`;$('#card .say').textContent=t[2];rows([]);$('#more').hidden=true;$('#nav').hidden=false;$('#prev').disabled=!i;$('#next').textContent=i===TOUR.length-1?'Explore':'Next'}
+function choose(d){ti=-1;$('#nav').hidden=true;sel=d;idle=0;$('#list').hidden=true;$('#listBtn').setAttribute('aria-expanded','false');
+ U.pick.value=d?d.number:-1;$('#hint').style.opacity=0;$('#card').hidden=!d;$('#note').hidden=!!d;$('#tag').style.opacity=0;
+ if(!d){want=HOME();fly=null;return}
+ $('#card h2').textContent=d.name;$('#card .who').textContent=/^(None|Not recorded|Outside)/.test(d.ruler)?(d.ruler[0]==='O'?d.ruler:'Ruler not recorded'):'Ruled by '+d.ruler.replace(/^The /,'the ');$('#card .say').textContent=d.what_it_is;
+ rows([['People',d.people.slice(0,5).join('; ')],['Places',d.places.join('; ')],['Based on',d.echoes],['Read it in',d.series.join(', ')],['Sources',d.sources_disagree]]);
+ $('#more').hidden=false;$('#more').open=false;$('#more p').textContent=d.story+(d.ruler_later?' Who rules next: '+d.ruler_later+'.':'');
+ const a=angles(mid[d.number]);let ty=a.y;const tau=2*Math.PI;ty=yaw+((ty-yaw)%tau+tau*1.5)%tau-Math.PI;
+ fly={y:ty,p:a.p};want=innerWidth<innerHeight?4.7:2.75;vy=vp=0;if(calm){yaw=ty;pitch=a.p;dist=want}
+ U.pulseAt.value.copy(mid[d.number]);if(!calm)U.pulse.value=0}
+
+// ---------- input ----------
+const pts=new Map;let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;pinch=0;fly=null;intro=1;$('#hint').style.opacity=0;cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);
+ if(!p){if(e.pointerType==='mouse'){hover=at(e.clientX,e.clientY);cv.classList.toggle('hit',!!hover);const t=$('#tag');t.style.opacity=hover&&hover!==sel?1:0;if(hover){t.textContent=hover.name;t.style.transform=`translate(${Math.min(e.clientX+16,innerWidth-t.offsetWidth-8)}px,${e.clientY+14}px)`}}return}
+ const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);idle=0;
+ if(pts.size===2){const[a,b]=[...pts.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)want=THREE.MathUtils.clamp(want*pinch/l,1.75,12);pinch=l;moved=99;return}
+ const s=.0021*(dist-1)*1.25;yaw+=dx*s;pitch=THREE.MathUtils.clamp(pitch+dy*s,-1.35,1.35);vy=dx*s;vp=dy*s});
+const end=e=>{if(!pts.delete(e.pointerId))return;cv.classList.remove('drag');if(e.type==='pointerup'&&moved<9&&!pts.size){vy=vp=0;const d=at(e.clientX,e.clientY);if(d)choose(d);else if(sel)choose(null)}};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',()=>{hover=null;$('#tag').style.opacity=0});
+cv.addEventListener('wheel',e=>{e.preventDefault();intro=1;want=THREE.MathUtils.clamp(want*Math.exp(e.deltaY*.001),1.75,12);idle=0},{passive:false});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){yaw+=k[0];pitch=THREE.MathUtils.clamp(pitch+k[1],-1.35,1.35);fly=null;idle=0;e.preventDefault()}if(e.key==='+'||e.key==='=')want=Math.max(1.75,want*.88);if(e.key==='-')want=Math.min(12,want*1.13)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#list').hidden)$('#listBtn').click();else choose(null)}});
+$('#shut').onclick=()=>choose(null);$('#tourBtn').onclick=()=>{intro=1;tour(0)};$('#next').onclick=()=>tour(ti+1);$('#prev').onclick=()=>tour(ti-1);
+$('#listBtn').onclick=()=>{const l=$('#list');l.hidden=!l.hidden;$('#listBtn').setAttribute('aria-expanded',String(!l.hidden));if(!l.hidden&&!small)$('#find').focus()};
+const ul=$('#list ul');for(const d of [...D].sort((a,b)=>a.name.localeCompare(b.name))){const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span');s.style.background=d.colour;b.append(s,d.name);b.onclick=()=>choose(d);li.append(b);li.dataset.k=(d.name+' '+d.ruler).toLowerCase();ul.append(li)}
+$('#find').oninput=e=>{const q=e.target.value.trim().toLowerCase();for(const li of ul.children)li.hidden=!li.dataset.k.includes(q)};
+
+// ---------- frame ----------
+const sunHome=new THREE.Vector3(-.80,.50,.10).normalize(),ease=x=>1-Math.pow(1-x,3);let last=0,next=14;
+function step(dt){
+ const t=U.time.value+=calm?0:dt;idle+=dt;const k=1-Math.exp(-dt*3.2);
+ if(fly){yaw+=(fly.y-yaw)*k;pitch+=(fly.p-pitch)*k}else if(!pts.size){yaw+=vy;pitch=THREE.MathUtils.clamp(pitch+vp,-1.35,1.35);const f=Math.exp(-dt*3.5);vy*=f;vp*=f;if(!sel&&idle>1.5&&!calm)yaw+=dt*.035}
+ dist+=(want-dist)*k;
+ planet.quaternion.copy(rot(yaw,pitch));
+ // opening shot: start skimming the lit limb, then fall back to reveal the whole world
+ if(intro<1)intro=Math.min(1,intro+dt/5.5);const o=1-ease(intro),z=dist-o*(dist-1.75);
+ cam.position.set(-o*.62,o*.34,z);cam.lookAt(-o*.95,o*.52,0);
+ const side=innerWidth>=innerHeight&&!$('#card').hidden?.30:0,low=innerWidth<innerHeight&&!$('#card').hidden?-.36:0;cam.position.x-=side;cam.position.y+=low;if(o===0)cam.lookAt(-side,low,0);
+ // the sun stays with the camera, but swings toward the front when you inspect a domain
+ const s=sunHome.clone();if(sel)s.lerp(new THREE.Vector3(-.62,.42,.66),.9).normalize();U.sun.value.lerp(s,U.sun.value.lengthSq()?k*.7:1).normalize();
+ U.hot.value=hover?hover.number:-1;U.hotA.value+=((hover?1:0)-U.hotA.value)*k*2;
+ if(U.pulse.value>=0){U.pulse.value+=dt/3.2;if(U.pulse.value>=1)U.pulse.value=-1}else if(!calm&&!sel&&(next-=dt)<0){next=20;U.pulse.value=0;U.pulseAt.value.copy(mid[19])}
+ R.render(scene,cam)}
+$('#load').remove();
+globalThis.__planet={step,choose,D,U,set(o){if('yaw'in o)yaw=o.yaw;if('pitch'in o)pitch=o.pitch;if('dist'in o)dist=want=o.dist;if('intro'in o)intro=o.intro},snap(){if(fly){yaw=fly.y;pitch=fly.p}dist=want;U.sun.value.set(0,0,0)},at};
+if(!Q.has('test'))R.setAnimationLoop(ms=>{const dt=Math.min(.05,(ms-last)/1000||0);last=ms;step(dt)});
+</script>
+</body>
+</html>
