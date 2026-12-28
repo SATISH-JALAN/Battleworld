@@ -1,0 +1,106 @@
+{
+  "id": "greenland",
+  "title": "Planet Hulk",
+  "read": "Planet Hulk #1-5 (2015)",
+  "chapters": [
+    { "moment": "thors", "shots": [
+      { "id": "land", "lines": [
+        { "say": "This is Greenland, a continent in the north of Battleworld.", "facts": ["A continent across the great ocean in the north."], "source": "Planet Hulk #1" },
+        { "say": "Everything here is some kind of Hulk. The people, the birds, even the plants.", "facts": ["Everything here is a Hulk. People, birds, even plants."], "source": "Planet Hulk #1-4" } ] },
+      { "id": "thors", "lines": [
+        { "say": "The Thors are Doom's police. When they fly over the Mud Kingdom, the Hulks attack on sight.", "facts": ["Thors fly over the Mud Kingdom and the Hulks fire on them.", "The Hulks attack Doom's police on sight."], "source": "Planet Hulk #1" } ] },
+      { "id": "hold", "lines": [
+        { "say": "But the Thors hold back. Their orders are to contain Greenland, not to punish it.", "facts": ["The Thors hold back, because Doom's orders are to contain Greenland, not punish it."], "source": "Planet Hulk #1" } ] }
+    ] },
+    { "moment": "arrival", "shots": [
+      { "id": "arena", "lines": [
+        { "say": "Far from here, near Doomstadt, Steve Rogers fights in an arena. He and Devil Dinosaur are its champions.", "facts": ["Steve Rogers fights in the arena near Doomstadt.", "Hosts the fights where Steve Rogers and Devil Dinosaur are champions"], "source": "Planet Hulk #1" } ] },
+      { "id": "order", "lines": [
+        { "say": "Doom has a task for him, and a promise. His freedom, and his partner Bucky.", "facts": ["Doom has sent him to kill the Red King.", "In return: freedom, and his partner Bucky."], "source": "Planet Hulk #1" },
+        { "say": "Kill the Red King. Then your friend is free.", "voice": "doom", "facts": ["Kill the Red King. Then your friend is free."], "source": "Planet Hulk #1" } ] },
+      { "id": "portal", "lines": [
+        { "say": "Doctor Strange sends Steve and his dinosaur to Greenland by magic.", "facts": ["Doctor Strange sends Steve Rogers and Devil Dinosaur here by magic."], "source": "Planet Hulk #1" } ] },
+      { "id": "worms", "lines": [
+        { "say": "At once, worms changed by gamma burst out of the ground.", "facts": ["Gamma-changed worms burst out of the ground at once."], "source": "Planet Hulk #1" } ] }
+    ] },
+    { "moment": "doc_green", "shots": [
+      { "id": "meet", "lines": [
+        { "say": "Then a Hulk comes to help. He is called Doc Green, and he quotes poetry.", "facts": ["A Hulk called Doc Green helps Steve.", "This Hulk quotes poetry."], "source": "Planet Hulk #2" } ] },
+      { "id": "guide", "lines": [
+        { "say": "I will take you to the Red King.", "voice": "balloon", "facts": ["I will take you to the Red King."], "source": "Planet Hulk #2" },
+        { "say": "He works for Doom, and his job is to guide Steve to the Mud Kingdom.", "facts": ["He works for Doom and will guide him to the Mud Kingdom."], "source": "Planet Hulk #2" } ] },
+      { "id": "set_out", "lines": [
+        { "say": "So they set out across Greenland together. A gladiator, a dinosaur and a Hulk.", "facts": ["They follow the river.", "Guides Steve, then is revealed as another Steve Rogers.", "Fights beside Steve and leaves with him"], "source": "Planet Hulk #2" } ] }
+    ] },
+    { "moment": "river", "shots": [
+      { "id": "path", "lines": [
+        { "say": "They follow a wide river into thick jungle.", "facts": ["They follow the river.", "Thick jungle beside a wide river."], "source": "Planet Hulk #2" } ] },
+      { "id": "plant", "lines": [
+        { "say": "Here, even the plants are Hulks. One of them snaps at Doc Green.", "facts": ["Here, even the plants are Hulks.", "A Hulk-eater plant snaps at Doc Green, and two bull Hulks charge."], "source": "Planet Hulk #2" } ] },
+      { "id": "bulls", "lines": [
+        { "say": "Then two bull Hulks charge. In mating season, they fight.", "facts": ["A Hulk-eater plant snaps at Doc Green, and two bull Hulks charge.", "Bull Hulks fight in mating season."], "source": "Planet Hulk #2" } ] }
+    ] },
+    { "moment": "sea_hulk", "shots": [
+      { "id": "lake", "lines": [
+        { "say": "Next is Gamma Lake. The maps mark it with a radiation sign.", "facts": ["A lake marked with a radiation sign on the maps."], "source": "Planet Hulk #3" } ] },
+      { "id": "rise", "lines": [
+        { "say": "A sea Hulk rises, and drags Steve under.", "facts": ["A sea Hulk drags Steve under.", "A giant green water creature with fins and long limbs"], "source": "Planet Hulk #3" } ] },
+      { "id": "save", "lines": [
+        { "say": "Devil Dinosaur goes after it, and kills it.", "facts": ["Devil Dinosaur kills it."], "source": "Planet Hulk #3" } ] },
+      { "id": "inland", "lines": [
+        { "say": "Doc Green has never seen a sea Hulk so far inland.", "facts": ["Doc Green has never seen one so far inland."], "source": "Planet Hulk #3" } ] }
+    ] },
+    { "moment": "skull_wall", "shots": [
+      { "id": "choice", "lines": [
+        { "say": "Going around the mountains takes about three days. Crossing the Barrens is faster, but dangerous.", "facts": ["Going around them takes about three days, Doc Green says.", "Crossing the Barrens is faster but dangerous."], "source": "Planet Hulk #2-3" } ] },
+      { "id": "wall", "lines": [
+        { "say": "They pass a long wall built of skulls, left by a civil war with the Mud Kingdom.", "facts": ["A long wall of skulls crosses it, left by the civil war with the Mud Kingdom."], "source": "Planet Hulk #3" } ] },
+      { "id": "storm", "lines": [
+        { "say": "Then a storm comes, and it hides the Tribal Hulks who live here.", "facts": ["A storm hides the Tribal Hulks, who capture Steve.", "Empty land where the Tribal Hulks live."], "source": "Planet Hulk #3" } ] },
+      { "id": "caught", "lines": [
+        { "say": "They capture Steve.", "facts": ["A storm hides the Tribal Hulks, who capture Steve."], "source": "Planet Hulk #3" } ] }
+    ] },
+    { "moment": "mines", "shots": [
+      { "id": "captive", "lines": [
+        { "say": "The Tribal Hulks bring him into the Mud Kingdom as a captive.", "facts": ["The Tribal Hulks bring Steve in as a captive."], "source": "Planet Hulk #4" } ] },
+      { "id": "haul", "lines": [
+        { "say": "Hulks haul rock here, under guards who shout in the Red King's name.", "facts": ["Hulks haul rock under guards who shout in the Red King's name."], "source": "Planet Hulk #4" },
+        { "say": "The kingdom sits on vibranium, and its people work in the mud.", "facts": ["The kingdom sits on vibranium.", "Its people work in the mud."], "source": "Planet Hulk #4" } ] },
+      { "id": "free", "lines": [
+        { "say": "Doc Green gets Steve out.", "facts": ["Doc Green gets him out."], "source": "Planet Hulk #4" } ] },
+      { "id": "castle", "lines": [
+        { "say": "Above the town, on a red rock, stands the castle. The Red King rules from here.", "facts": ["A castle on a red rock above a town of mud, fires and mines. The Red King rules from here."], "source": "Planet Hulk #1, #4-5" } ] }
+    ] },
+    { "moment": "throne", "shots": [
+      { "id": "climb", "lines": [
+        { "say": "Steve climbs the castle, while Devil Dinosaur fights outside.", "facts": ["Steve climbs the castle while Devil Dinosaur fights outside."], "source": "Planet Hulk #4" } ] },
+      { "id": "demand", "lines": [
+        { "say": "He faces the Red King, and demands Bucky.", "facts": ["He demands Bucky."], "source": "Planet Hulk #4" } ] },
+      { "id": "laugh", "lines": [
+        { "say": "The Red King laughs. There is no prisoner. Bucky is dead.", "facts": ["The Red King laughs: he sent Bucky's head to Doomgard a month ago.", "There is no prisoner. Bucky is dead."], "source": "Planet Hulk #4" } ] },
+      { "id": "news", "lines": [
+        { "say": "The king killed him, and sent his head to Doomgard a month ago.", "facts": ["Sent before Steve, and killed by the Red King", "The Red King laughs: he sent Bucky's head to Doomgard a month ago."], "source": "Planet Hulk #4" } ] }
+    ] },
+    { "moment": "offer", "shots": [
+      { "id": "blame", "lines": [
+        { "say": "The Red King blames Doom for Bucky's death. He wants to fight him.", "facts": ["The Red King blames Doom for Bucky's death.", "The Red King wants to fight Doom."], "source": "Planet Hulk #5" } ] },
+      { "id": "join", "lines": [
+        { "say": "He has vibranium and an army, and he asks Steve to join a revolt.", "facts": ["He has vibranium and an army, and asks Steve to join a revolt."], "source": "Planet Hulk #5" } ] },
+      { "id": "revenge", "lines": [
+        { "say": "But Steve wants revenge for his friend.", "facts": ["Steve wants revenge for his friend."], "source": "Planet Hulk #5" } ] },
+      { "id": "strike", "lines": [
+        { "say": "He kills the Red King.", "facts": ["Steve kills him instead."], "source": "Planet Hulk #5" } ] }
+    ] },
+    { "moment": "two_steves", "shots": [
+      { "id": "claim", "lines": [
+        { "say": "Doc Green knew all along that Bucky was dead. Now he claims the kingdom.", "facts": ["Doc Green knew Bucky was dead all along and claims the kingdom."], "source": "Planet Hulk #5" } ] },
+      { "id": "change", "lines": [
+        { "say": "Then he changes back into a man.", "facts": ["He changes back into a man: another Steve Rogers, from another domain."], "source": "Planet Hulk #5" },
+        { "say": "He is Steve Rogers too, from another domain. The same man, from a different world, changed by gamma.", "facts": ["He changes back into a man: another Steve Rogers, from another domain.", "Same man. Different world. Changed by gamma."], "source": "Planet Hulk #5" } ] },
+      { "id": "last_fight", "lines": [
+        { "say": "Steve kills him, and shows the crowd that their king is dead.", "facts": ["Steve kills him, shows the crowd the Red King's head and leaves with Devil Dinosaur."], "source": "Planet Hulk #5" } ] },
+      { "id": "away", "lines": [
+        { "say": "Then Steve and Devil Dinosaur walk away. No one is left to rule.", "facts": ["Steve and Devil Dinosaur walk away.", "No one is left to rule."], "source": "Planet Hulk #5" } ] }
+    ] }
+  ]
+}
