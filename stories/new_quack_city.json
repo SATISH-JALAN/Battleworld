@@ -1,0 +1,39 @@
+{
+  "id": "new_quack_city",
+  "title": "New Quack City",
+  "read": "Howard the Human #1 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "new_quack_city",
+      "title": "The only human",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is New Quack City, a city of talking animals.",
+              "facts": [
+                "A city of talking animals."
+              ],
+              "source": "Howard the Human #1"
+            }
+          ]
+        },
+        {
+          "id": "howard",
+          "lines": [
+            {
+              "say": "Howard, a private detective, is its only human. The story follows him for one day of cases.",
+              "facts": [
+                "Howard, a private detective, is its only human.",
+                "Howard works a day of cases among animal versions of Marvel characters."
+              ],
+              "source": "Howard the Human #1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
