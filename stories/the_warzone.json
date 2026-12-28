@@ -1,0 +1,66 @@
+{
+  "id": "the_warzone",
+  "title": "The Warzone",
+  "read": "Civil War #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "the_warzone",
+      "title": "A country split in two",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is the Warzone, a United States still split by civil war. A chasm lies between the two sides.",
+              "facts": [
+                "A United States still split by the superhero civil war, with a chasm between the two sides."
+              ],
+              "source": "Civil War #1-5"
+            }
+          ]
+        },
+        {
+          "id": "leaders",
+          "lines": [
+            {
+              "say": "The Iron is in the east, and the Blue in the west. Their leaders are President Stark and General America.",
+              "facts": [
+                "The Iron, in the east",
+                "The Blue, in the west",
+                "President Stark and General America"
+              ],
+              "source": "Civil War #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "the_warzone_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "It turns out that Skrulls have fed the war.",
+              "facts": [
+                "Skrulls are found to have fed the war."
+              ],
+              "source": "Civil War #1-5"
+            },
+            {
+              "say": "Tony and Steve die together, and the country makes peace.",
+              "facts": [
+                "Tony and Steve die together, and the country makes peace."
+              ],
+              "source": "Civil War #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
