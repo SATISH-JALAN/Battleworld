@@ -1,0 +1,70 @@
+{
+  "id": "doomgard",
+  "title": "Doomgard",
+  "read": "Thors #1-4 and Secret Wars #2 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "doomgard",
+      "title": "The home of the Thors",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Doomgard, the home of the Thors, west of Doomstadt.",
+              "facts": [
+                "The Thors' home and headquarters, west of Doomstadt."
+              ],
+              "source": "Thors #1-4, Secret Wars #2"
+            }
+          ]
+        },
+        {
+          "id": "hammer",
+          "lines": [
+            {
+              "say": "To be a Thor, one must be able to lift a hammer.",
+              "facts": [
+                "A Thor must be able to lift a hammer."
+              ],
+              "source": "Thors #1-4, Secret Wars #2"
+            }
+          ]
+        },
+        {
+          "id": "murders",
+          "lines": [
+            {
+              "say": "Someone is murdering people. The victims are always versions of Jane Foster and Donald Blake.",
+              "facts": [
+                "A series of murders with the same victims, versions of Jane Foster and Donald Blake, is traced to a Thor."
+              ],
+              "source": "Thors #1-4, Secret Wars #2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "doomgard_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "jane",
+          "lines": [
+            {
+              "say": "The trail leads to a Thor. Later, Jane Foster leads the Thors against Doom.",
+              "facts": [
+                "A series of murders with the same victims, versions of Jane Foster and Donald Blake, is traced to a Thor.",
+                "Jane Foster later leads the Thors against Doom."
+              ],
+              "source": "Thors #1-4, Secret Wars #2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
