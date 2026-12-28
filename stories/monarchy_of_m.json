@@ -1,0 +1,57 @@
+{
+  "id": "monarchy_of_m",
+  "title": "The Monarchy of M",
+  "read": "House of M #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "monarchy_of_m",
+      "title": "King Magnus",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is the Monarchy of M. Mutants rule here, and humans are oppressed.",
+              "facts": [
+                "A kingdom where mutants rule and humans are oppressed."
+              ],
+              "source": "House of M #1-4"
+            }
+          ]
+        },
+        {
+          "id": "bored",
+          "lines": [
+            {
+              "say": "King Magnus is bored. Quicksilver and Namor overthrow him.",
+              "facts": [
+                "Quicksilver and Namor overthrow a bored King Magnus."
+              ],
+              "source": "House of M #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "monarchy_of_m_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "He takes back his castle, with help from the human resistance. He spares his son, and kills Namor.",
+              "facts": [
+                "He takes back his castle with help from the human resistance, spares his son and kills Namor."
+              ],
+              "source": "House of M #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
