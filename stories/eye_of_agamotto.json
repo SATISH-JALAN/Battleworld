@@ -1,0 +1,74 @@
+{
+  "id": "eye_of_agamotto",
+  "title": "The Eye of Agamotto",
+  "read": "Secret Wars #3, #4 and #6 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "eye_of_agamotto",
+      "title": "The hidden island",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "The Eye of Agamotto is the hidden island of Stephen Strange. It lies across the World Sea.",
+              "facts": [
+                "The hidden island of Sheriff Strange, across the World Sea.",
+                "Stephen Strange"
+              ],
+              "source": "Secret Wars #3-4, #6"
+            }
+          ]
+        },
+        {
+          "id": "raft",
+          "lines": [
+            {
+              "say": "Here he hid a second life raft for years. It comes from Earth-616.",
+              "facts": [
+                "Strange hid the second raft for years.",
+                "A second life raft, from Earth-616"
+              ],
+              "source": "Secret Wars #3-4, #6"
+            },
+            {
+              "say": "At last he opens it. He tells the survivors that Battleworld is eight years old.",
+              "facts": [
+                "He opens it at last and tells the survivors that Battleworld is eight years old."
+              ],
+              "source": "Secret Wars #3-4, #6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "eye_of_agamotto_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "Doom kills him soon after.",
+              "facts": [
+                "Doom kills him soon after."
+              ],
+              "source": "Secret Wars #3-4, #6"
+            },
+            {
+              "say": "Later, Black Panther and Namor find what he left behind: an Infinity Gauntlet.",
+              "facts": [
+                "Black Panther and Namor later find what he left for them.",
+                "An Infinity Gauntlet left for whoever comes after him"
+              ],
+              "source": "Secret Wars #3-4, #6"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
