@@ -1,0 +1,59 @@
+{
+  "id": "mutopia",
+  "title": "Mutopia",
+  "read": "E Is for Extinction #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "mutopia",
+      "title": "Magneto's school",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "In Mutopia, humans and mutants live together. Magneto runs a school for mutants here.",
+              "facts": [
+                "A place where humans and mutants live together and Magneto runs a mutant school."
+              ],
+              "source": "E Is for Extinction #1-4"
+            }
+          ]
+        },
+        {
+          "id": "egg",
+          "lines": [
+            {
+              "say": "The older X-Men are past their prime. Old and new X-Men clash over a Phoenix Egg.",
+              "facts": [
+                "The older X-Men are past their prime.",
+                "The old and the new X-Men clash over the Phoenix Egg, and Nova turns out to be hidden inside it with Jean Grey."
+              ],
+              "source": "E Is for Extinction #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "mutopia_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "nova",
+          "lines": [
+            {
+              "say": "Cassandra Nova is hidden inside it, with Jean Grey.",
+              "facts": [
+                "The old and the new X-Men clash over the Phoenix Egg, and Nova turns out to be hidden inside it with Jean Grey.",
+                "Cassandra Nova"
+              ],
+              "source": "E Is for Extinction #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
