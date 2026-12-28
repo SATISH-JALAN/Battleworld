@@ -1,0 +1,96 @@
+{
+  "id": "manhattan",
+  "title": "Manhattan",
+  "read": "Ultimate End #1-5 and Inhumans: Attilan Rising #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "manhattan",
+      "title": "Two cities in one",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Manhattan. It is really two, from two Earths, joined where the last two universes met.",
+              "facts": [
+                "Two Manhattans, from Earth-616 and Earth-1610, fused where the last two universes met."
+              ],
+              "source": "Ultimate End #1-5"
+            }
+          ]
+        },
+        {
+          "id": "street",
+          "lines": [
+            {
+              "say": "One side comes from Earth-616, and the other from Earth-1610.",
+              "facts": [
+                "The Earth-616 side",
+                "The Earth-1610 side"
+              ],
+              "source": "Ultimate End #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "manhattan",
+      "title": "New Attilan",
+      "shots": [
+        {
+          "id": "attilan",
+          "lines": [
+            {
+              "say": "Medusa rules from New Attilan, the city of the Inhumans.",
+              "facts": [
+                "Medusa, in New Attilan",
+                "New Attilan, the Inhuman city"
+              ],
+              "source": "Ultimate End #1-5"
+            }
+          ]
+        },
+        {
+          "id": "under",
+          "lines": [
+            {
+              "say": "Under the streets is another city: Monster Metropolis.",
+              "facts": [
+                "Monster Metropolis, underground"
+              ],
+              "source": "Ultimate End #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "manhattan_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "bolt",
+          "lines": [
+            {
+              "say": "Black Bolt secretly helps the resistance.",
+              "facts": [
+                "Black Bolt secretly works with the resistance called the Voice Unheard."
+              ],
+              "source": "Ultimate End #1-5"
+            },
+            {
+              "say": "He clashes with Doom, and is made ruler. Medusa now leads the rebels.",
+              "facts": [
+                "After a clash with Doom he is made ruler and Medusa leads the rebels."
+              ],
+              "source": "Ultimate End #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
