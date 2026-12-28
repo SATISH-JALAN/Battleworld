@@ -1,0 +1,40 @@
+{
+  "id": "westchester",
+  "title": "Westchester",
+  "read": "X-Men '92 #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "westchester",
+      "title": "The X-Men of the 1990s",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "Westchester has the X-Men of the 1990s, after the Sentinels, and after the death of Magneto.",
+              "facts": [
+                "The X-Men in the style of their 1990s cartoon, after the Sentinels and after Magneto's death.",
+                "The X-Men of the 1990s"
+              ],
+              "source": "X-Men '92 #1-4"
+            }
+          ]
+        },
+        {
+          "id": "nova",
+          "lines": [
+            {
+              "say": "Cassandra Nova tries to reshape their minds. She is connected to the Shadow King.",
+              "facts": [
+                "Cassandra Nova tries to reshape the X-Men's minds.",
+                "She is connected to the Shadow King."
+              ],
+              "source": "X-Men '92 #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
