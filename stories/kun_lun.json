@@ -1,0 +1,70 @@
+{
+  "id": "kun_lun",
+  "title": "K'un Lun",
+  "read": "Master of Kung Fu #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "kun_lun",
+      "title": "The tournament",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is K'un Lun, a realm of martial arts, ruled by Emperor Zheng Zu.",
+              "facts": [
+                "A martial-arts realm.",
+                "Emperor Zheng Zu"
+              ],
+              "source": "Master of Kung Fu #1-4"
+            }
+          ]
+        },
+        {
+          "id": "arena",
+          "lines": [
+            {
+              "say": "Every 13 years, rival schools fight a tournament here, to decide who is emperor.",
+              "facts": [
+                "Every 13 years, rival schools fight a tournament to decide who is emperor."
+              ],
+              "source": "Master of Kung Fu #1-4"
+            }
+          ]
+        },
+        {
+          "id": "trains",
+          "lines": [
+            {
+              "say": "Shang-Chi, the son of the emperor, trains the Morlocks.",
+              "facts": [
+                "Shang-Chi, the emperor's son, trains the Morlocks."
+              ],
+              "source": "Master of Kung Fu #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "kun_lun_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "emperor",
+          "lines": [
+            {
+              "say": "He defeats his father, and becomes emperor.",
+              "facts": [
+                "He goes on to defeat his father and become emperor."
+              ],
+              "source": "Master of Kung Fu #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
