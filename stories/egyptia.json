@@ -1,0 +1,69 @@
+{
+  "id": "egyptia",
+  "title": "Egyptia",
+  "read": "Secret Wars Journal #1 and #4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "egyptia",
+      "title": "Two kingdoms",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Egyptia: an Upper and a Lower Kingdom, now allies. Khonshu and Bast rule it.",
+              "facts": [
+                "An Egyptian realm of an Upper and a Lower Kingdom, now allied.",
+                "Khonshu and Bast"
+              ],
+              "source": "Secret Wars Journal #1, #4"
+            }
+          ]
+        },
+        {
+          "id": "slaves",
+          "lines": [
+            {
+              "say": "Its pyramids were built by enslaved mutants.",
+              "facts": [
+                "Pyramids built by enslaved mutants"
+              ],
+              "source": "Secret Wars Journal #1, #4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "egyptia",
+      "title": "Khonshu's curfew",
+      "shots": [
+        {
+          "id": "curfew",
+          "lines": [
+            {
+              "say": "Khonshu keeps a curfew, and mutants are held as slaves.",
+              "facts": [
+                "Khonshu keeps a curfew, and mutants are held as slaves."
+              ],
+              "source": "Secret Wars Journal #1, #4"
+            }
+          ]
+        },
+        {
+          "id": "court",
+          "lines": [
+            {
+              "say": "The two kingdoms once had a dispute. It was settled in Doom's court.",
+              "facts": [
+                "The dispute between the two kingdoms was settled in Doom's court."
+              ],
+              "source": "Secret Wars Journal #1, #4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
