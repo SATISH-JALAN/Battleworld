@@ -1,0 +1,50 @@
+{
+  "id": "valley_of_flame",
+  "title": "Valley of Flame",
+  "read": "No series of its own",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "valley_of_flame",
+      "title": "A prehistoric land",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is the Valley of Flame, a prehistoric land of jungle and volcanoes.",
+              "facts": [
+                "A prehistoric land of jungle and volcanoes, similar to the Savage Land."
+              ],
+              "source": "Secret Wars (2015)"
+            }
+          ]
+        },
+        {
+          "id": "kind",
+          "lines": [
+            {
+              "say": "Devil Dinosaur's kind live here.",
+              "facts": [
+                "Devil Dinosaur's kind"
+              ],
+              "source": "Secret Wars (2015)"
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "lines": [
+            {
+              "say": "No main story of its own is recorded in the comics we used.",
+              "facts": [
+                "No main story of its own is recorded in the sources used."
+              ],
+              "source": "Secret Wars (2015)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
