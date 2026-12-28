@@ -1,0 +1,59 @@
+{
+  "id": "the_far_east",
+  "title": "The Far East",
+  "read": "Where Monsters Dwell #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "the_far_east",
+      "title": "Aircraft and dinosaurs",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "The Far East is a land of adventure, with aircraft, dinosaurs and lost tribes.",
+              "facts": [
+                "An old-style adventure region of aircraft, dinosaurs and lost tribes."
+              ],
+              "source": "Where Monsters Dwell #1-5"
+            }
+          ]
+        },
+        {
+          "id": "island",
+          "lines": [
+            {
+              "say": "The pilot Karl Kaufmann crashes on an island where women rule.",
+              "facts": [
+                "Kaufmann, a pilot running from his responsibilities, crashes on an island where women rule.",
+                "Karl Kaufmann, the Phantom Eagle"
+              ],
+              "source": "Where Monsters Dwell #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "the_far_east_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "He has been running from his responsibilities. In the end, he is forced to face the women.",
+              "facts": [
+                "Kaufmann, a pilot running from his responsibilities, crashes on an island where women rule.",
+                "He ends up forced to face them."
+              ],
+              "source": "Where Monsters Dwell #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
