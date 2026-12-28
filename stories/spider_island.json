@@ -1,0 +1,59 @@
+{
+  "id": "spider_island",
+  "title": "Spider-Island",
+  "read": "Spider-Island #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "spider_island",
+      "title": "The Spider Queen",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Spider-Island, a Manhattan under the Spider Queen. People have spider powers, or have become monsters.",
+              "facts": [
+                "A Manhattan where people have gained spider powers or been turned into spider monsters under the Spider Queen."
+              ],
+              "source": "Spider-Island #1-5"
+            }
+          ]
+        },
+        {
+          "id": "venom",
+          "lines": [
+            {
+              "say": "Flash Thompson, called Agent Venom, leads a resistance against her.",
+              "facts": [
+                "Agent Venom leads a resistance against the Queen.",
+                "Flash Thompson, Agent Venom"
+              ],
+              "source": "Spider-Island #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "spider_island_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "Flash gives his life, and the Queen dies. Peter Parker becomes the new baron.",
+              "facts": [
+                "Flash gives his life, the Queen dies, and Peter becomes baron of what is now called Thompsonville.",
+                "Peter Parker"
+              ],
+              "source": "Spider-Island #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
