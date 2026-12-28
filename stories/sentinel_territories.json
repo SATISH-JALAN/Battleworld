@@ -1,0 +1,58 @@
+{
+  "id": "sentinel_territories",
+  "title": "Sentinel Territories",
+  "read": "Years of Future Past #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "sentinel_territories",
+      "title": "The hunt",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "In the Sentinel Territories, Sentinels hunt mutants. The survivors are kept in camps.",
+              "facts": [
+                "A future United States where Sentinels hunt mutants and survivors are kept in camps."
+              ],
+              "source": "Years of Future Past #1-5"
+            }
+          ]
+        },
+        {
+          "id": "trick",
+          "lines": [
+            {
+              "say": "The last mutants are tricked into fighting on camera, so President Kelly can justify new Sentinels.",
+              "facts": [
+                "The last mutants are tricked into fighting on camera, so that Kelly can justify new Sentinels.",
+                "President Robert Kelly"
+              ],
+              "source": "Years of Future Past #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "sentinel_territories_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "They make a last stand.",
+              "facts": [
+                "They make a last stand."
+              ],
+              "source": "Years of Future Past #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
