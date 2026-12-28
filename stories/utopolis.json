@@ -1,0 +1,72 @@
+{
+  "id": "utopolis",
+  "title": "Utopolis",
+  "read": "Squadron Sinister #1-4 and Secret Wars #2-3 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "utopolis",
+      "title": "A state that takes the others",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "Utopolis takes over its neighbours, and leaves puppet rulers. They pay it heavy tribute every month.",
+              "facts": [
+                "A powerful state that takes over its neighbours and leaves puppet rulers.",
+                "Annexed domains pay heavy tribute every month."
+              ],
+              "source": "Squadron Sinister #1-4, Secret Wars #2-3"
+            }
+          ]
+        },
+        {
+          "id": "raft",
+          "lines": [
+            {
+              "say": "At a dig site here, the Foundation finds something older than the world. It is a life raft.",
+              "facts": [
+                "The Foundation finds an object older than the world.",
+                "It is a life raft, and the Cabal comes out of it, with Miles Morales hidden aboard.",
+                "A dig site where gravity turns upside down"
+              ],
+              "source": "Squadron Sinister #1-4, Secret Wars #2-3"
+            }
+          ]
+        },
+        {
+          "id": "cabal",
+          "lines": [
+            {
+              "say": "The Cabal comes out of it. And Miles Morales is hidden aboard.",
+              "facts": [
+                "It is a life raft, and the Cabal comes out of it, with Miles Morales hidden aboard."
+              ],
+              "source": "Squadron Sinister #1-4, Secret Wars #2-3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "utopolis_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "In its own series, the Squadron turns on itself. Only Nighthawk survives.",
+              "facts": [
+                "In the domain's own series the Squadron turns on itself and only Nighthawk survives."
+              ],
+              "source": "Squadron Sinister #1-4, Secret Wars #2-3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
