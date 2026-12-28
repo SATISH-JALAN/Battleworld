@@ -1,0 +1,68 @@
+{
+  "id": "the_city",
+  "title": "The City",
+  "read": "Korvac Saga #1-4 and Captain Britain and the Mighty Defenders #1-2 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "the_city",
+      "title": "Four city-states",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "The City is a group of four city-states: Holy Wood, Forest Hills, Yinsen City and Mondo City.",
+              "facts": [
+                "A group of four city-states.",
+                "Holy Wood",
+                "Forest Hills",
+                "Yinsen City",
+                "Mondo City"
+              ],
+              "source": "Korvac Saga #1-4, Captain Britain and the Mighty Defenders #1-2"
+            }
+          ]
+        },
+        {
+          "id": "madness",
+          "lines": [
+            {
+              "say": "In Forest Hills, a madness spreads. People begin to sense the truth about the world.",
+              "facts": [
+                "A madness spreads in Korvac's Forest Hills as people sense the truth about the world."
+              ],
+              "source": "Korvac Saga #1-4, Captain Britain and the Mighty Defenders #1-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "the_city_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "Doom has Forest Hills and Holy Wood destroyed.",
+              "facts": [
+                "Doom has it and Holy Wood destroyed."
+              ],
+              "source": "Korvac Saga #1-4, Captain Britain and the Mighty Defenders #1-2"
+            },
+            {
+              "say": "Mondo City invades peaceful Yinsen City. It ends in an uneasy alliance.",
+              "facts": [
+                "Militarised Mondo City invades peaceful Yinsen City, and the two end in an uneasy alliance."
+              ],
+              "source": "Korvac Saga #1-4, Captain Britain and the Mighty Defenders #1-2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
