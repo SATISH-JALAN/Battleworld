@@ -1,0 +1,57 @@
+{
+  "id": "king_james_england",
+  "title": "King James' England",
+  "read": "1602: Witch Hunter Angela #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "king_james_england",
+      "title": "Magic and witch hunts",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is the England of King James, early in the 17th century: a land of magic and witch hunts.",
+              "facts": [
+                "An early 17th-century England of magic and witch hunts."
+              ],
+              "source": "1602: Witch Hunter Angela #1-4"
+            }
+          ]
+        },
+        {
+          "id": "angela",
+          "lines": [
+            {
+              "say": "Angela is a witch hunter.",
+              "facts": [
+                "Angela, a witch hunter"
+              ],
+              "source": "1602: Witch Hunter Angela #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "king_james_england_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "king",
+          "lines": [
+            {
+              "say": "The king hunts the Witchbreed. Then he is exposed as one of them.",
+              "facts": [
+                "King James, a version of Wolverine, is exposed as one of the Witchbreed he hunts."
+              ],
+              "source": "1602: Witch Hunter Angela #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
