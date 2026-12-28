@@ -1,0 +1,135 @@
+{
+  "id": "dystopia",
+  "title": "Dystopia",
+  "read": "Future Imperfect #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "ruin",
+      "title": "A ruined future",
+      "shots": [
+        {
+          "id": "city",
+          "lines": [
+            {
+              "say": "This is Dystopia. A ruined future.",
+              "facts": [
+                "A ruined future ruled by the Maestro"
+              ],
+              "source": "Future Imperfect #1-5"
+            }
+          ]
+        },
+        {
+          "id": "street",
+          "lines": [
+            {
+              "say": "Most of its heroes died in a nuclear war.",
+              "facts": [
+                "Most heroes died in a nuclear war"
+              ],
+              "source": "Future Imperfect #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "ruler",
+      "title": "The Maestro",
+      "shots": [
+        {
+          "id": "hall",
+          "lines": [
+            {
+              "say": "The Maestro rules what is left. He is a Hulk, but older and crueller.",
+              "facts": [
+                "ruled by the Maestro, an older and crueller Hulk"
+              ],
+              "source": "Future Imperfect #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "rebels",
+      "title": "The stranger",
+      "shots": [
+        {
+          "id": "fighters",
+          "lines": [
+            {
+              "say": "A resistance fights him.",
+              "facts": [
+                "a resistance fights him"
+              ],
+              "source": "Future Imperfect #1-5"
+            }
+          ]
+        },
+        {
+          "id": "stranger",
+          "lines": [
+            {
+              "say": "Ruby Summers brings the rebels a stranger. She thinks he is Odin.",
+              "facts": [
+                "Ruby Summers brings a stranger she thinks is Odin to the rebels"
+              ],
+              "source": "Future Imperfect #1-5"
+            }
+          ]
+        },
+        {
+          "id": "mask",
+          "lines": [
+            {
+              "say": "But he is the Maestro, in disguise.",
+              "facts": [
+                "but he is the Maestro in disguise"
+              ],
+              "source": "Future Imperfect #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "armour",
+      "title": "The armour",
+      "shots": [
+        {
+          "id": "desert",
+          "lines": [
+            {
+              "say": "The Maestro goes after the Destroyer armour. He wants it to overthrow Doom.",
+              "facts": [
+                "The Maestro goes after the Destroyer armour to overthrow Doom."
+              ],
+              "source": "Future Imperfect #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "ending",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "dream",
+          "lines": [
+            {
+              "say": "He ends up trapped in a dream. In it, he has already won.",
+              "facts": [
+                "He ends up trapped in a dream in which he has already won."
+              ],
+              "source": "Future Imperfect #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
