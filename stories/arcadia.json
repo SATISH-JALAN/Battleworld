@@ -1,0 +1,65 @@
+{
+  "id": "arcadia",
+  "title": "Arcadia",
+  "read": "A-Force #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "arcadia",
+      "title": "The island of A-Force",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "Arcadia is an island nation, protected by A-Force, a team of women heroes. She-Hulk rules it.",
+              "facts": [
+                "An island nation protected by A-Force, a team of women heroes.",
+                "Jennifer Walters, She-Hulk"
+              ],
+              "source": "A-Force #1-5"
+            }
+          ]
+        },
+        {
+          "id": "megalodon",
+          "lines": [
+            {
+              "say": "America Chavez fights a megalodon here. Later she is seen among the defenders of the Shield.",
+              "facts": [
+                "America Chavez fights a megalodon, and later appears among the Shield's defenders."
+              ],
+              "source": "A-Force #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "arcadia_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "end",
+          "lines": [
+            {
+              "say": "Loki is one of the team. She betrays them, to try to rule Arcadia.",
+              "facts": [
+                "Loki, one of the team, betrays them in a bid to rule Arcadia."
+              ],
+              "source": "A-Force #1-5"
+            },
+            {
+              "say": "Singularity seems to give her life to save the island. But she survives.",
+              "facts": [
+                "Singularity seems to give her life to save the island, but survives."
+              ],
+              "source": "A-Force #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
