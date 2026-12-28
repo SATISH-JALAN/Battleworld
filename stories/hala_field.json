@@ -1,0 +1,58 @@
+{
+  "id": "hala_field",
+  "title": "Hala Field",
+  "read": "Captain Marvel and the Carol Corps #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "hala_field",
+      "title": "Banshee Squadron",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "Hala Field is an air base, the home of Banshee Squadron. Its pilots are women.",
+              "facts": [
+                "An air base, home to the women pilots of Banshee Squadron."
+              ],
+              "source": "Captain Marvel and the Carol Corps #1-4"
+            }
+          ]
+        },
+        {
+          "id": "stars",
+          "lines": [
+            {
+              "say": "Carol Danvers is loyal to Doom. Then she sees signs of stars, and begins to doubt what she was taught.",
+              "facts": [
+                "Carol is loyal to Doom until signs of stars make her question what she was taught.",
+                "Carol Danvers"
+              ],
+              "source": "Captain Marvel and the Carol Corps #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "hala_field_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "up",
+          "lines": [
+            {
+              "say": "She and her squadron break their orders, to find out what lies above.",
+              "facts": [
+                "She and her squadron break orders to find out what lies above."
+              ],
+              "source": "Captain Marvel and the Carol Corps #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
