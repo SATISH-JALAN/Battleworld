@@ -1,0 +1,49 @@
+{
+  "id": "recap",
+  "title": "How everyone ended up here",
+  "read": "Secret Wars #1-9 (2015)",
+  "chapters": [
+    { "title": "Every universe was ending", "shots": [
+      { "id": "many", "lines": [
+        { "say": "Before Battleworld, there were many universes. They were dying.", "facts": ["The multiverse was dying."], "source": "Secret Wars #5" } ] },
+      { "id": "incursion", "lines": [
+        { "say": "They collided, two Earths at a time. Each time, both were destroyed.", "facts": ["Universes collided, two Earths at a time, and both were destroyed."], "source": "Secret Wars #1" } ] }
+    ] },
+    { "title": "The beings behind it", "shots": [
+      { "id": "beyonders", "lines": [
+        { "say": "Beings called the Beyonders were behind it.", "facts": ["**The Beyonders** were behind it."], "source": "Secret Wars #5" } ] },
+      { "id": "reece", "lines": [
+        { "say": "They had made one man, Owen Reece, the same in every universe. Each of him could work as a bomb.", "facts": ["They had made one man, Owen Reece, the Molecule Man, the same in every universe, so that each could work as a bomb."], "source": "Secret Wars #5" } ] }
+    ] },
+    { "title": "The last two Earths", "shots": [
+      { "id": "last_two", "lines": [
+        { "say": "At last only two Earths were left. Their heroes fought each other, and could not stop the end.", "facts": ["**The last two** were Earth-616 and Earth-1610. Their heroes fought and could not stop the collision."], "source": "Secret Wars #2" } ] },
+      { "id": "rafts", "lines": [
+        { "say": "Two ships got away with a few people. One carried Reed Richards and other heroes. The other carried Thanos.", "facts": ["Two ships carried a few people through: one with Reed Richards and heroes from Earth-616, the other with the Maker, Thanos and the Cabal from Earth-1610."], "source": "Secret Wars #3" } ] },
+      { "id": "collide", "lines": [
+        { "say": "Then the last two Earths collided.", "facts": ["The last two Earths collide. The rafts launch."], "source": "Secret Wars #1" } ] }
+    ] },
+    { "title": "Doom takes their power", "shots": [
+      { "id": "doom", "lines": [
+        { "say": "But Doctor Doom had gone to face the Beyonders, with Doctor Strange and the Molecule Man.", "facts": ["Doom, with Doctor Strange and the Molecule Man, confronted the Beyonders and used a bomb made of Molecule Men against them."], "source": "Secret Wars #5" } ] },
+      { "id": "power", "lines": [
+        { "say": "He turned their own weapon on them, and their power became his.", "facts": ["Doom, with Doctor Strange and the Molecule Man, confronted the Beyonders and used a bomb made of Molecule Men against them.", "Their power passed to Doom through Reece."], "source": "Secret Wars #5" } ] }
+    ] },
+    { "title": "One world from many pieces", "shots": [
+      { "id": "pieces", "lines": [
+        { "say": "He took what was left of the broken Earths, and shaped it into one new world.", "facts": ["Doom shaped the remains of broken Earths into a new world."], "source": "Secret Wars #4" } ] },
+      { "id": "sun", "lines": [
+        { "say": "At first it was dark and full of war. Then Johnny Storm became its sun.", "facts": ["At first the world was dark and full of war. Johnny Storm became its sun."], "source": "Secret Wars #3, #6" } ] }
+    ] },
+    { "title": "Battleworld", "shots": [
+      { "id": "rule", "lines": [
+        { "say": "This is Battleworld. Doom rules it as a god, and each piece is a domain with a ruler of its own.", "facts": ["Doom shaped the remains of broken Earths into a new world.", "He ruled it as a god, and almost everyone forgot there had been anything before.", "One rules each domain"], "source": "Secret Wars #2" } ] },
+      { "id": "forget", "lines": [
+        { "say": "Almost everyone has forgotten that there was anything before.", "facts": ["He ruled it as a god, and almost everyone forgot there had been anything before."], "source": "Secret Wars #3" } ] },
+      { "id": "wake", "lines": [
+        { "say": "But both ships made it. Eight years later, the people inside wake up.", "facts": ["When the survivors wake, Battleworld is eight years old.", "Then two groups of survivors woke up."], "source": "Secret Wars #3" } ] },
+      { "id": "begin", "lines": [
+        { "say": "That is where Secret Wars begins. Now choose a domain, and see its story.", "facts": ["Now pick a domain and explore."], "source": "Secret Wars (2015)" } ] }
+    ] }
+  ]
+}
