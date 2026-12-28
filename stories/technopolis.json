@@ -1,0 +1,59 @@
+{
+  "id": "technopolis",
+  "title": "Technopolis",
+  "read": "Armor Wars #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "technopolis",
+      "title": "A city in armour",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Technopolis. A virus in the air forces everybody to live inside powered armour.",
+              "facts": [
+                "A high-tech city where an airborne virus forces everybody to live inside powered armour."
+              ],
+              "source": "Armor Wars #1-5"
+            }
+          ]
+        },
+        {
+          "id": "street",
+          "lines": [
+            {
+              "say": "Its armoured Spyder-Man is murdered in the street. He had learned too much about Arno Stark.",
+              "facts": [
+                "The city's armoured Spyder-Man is murdered in the street after learning too much about Arno Stark."
+              ],
+              "source": "Armor Wars #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "technopolis_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "killer",
+          "lines": [
+            {
+              "say": "The killer is Tony Stark, who rules the city. He is deposed, and Kiri Oshiro rules after him.",
+              "facts": [
+                "Tony Stark turns out to be the killer and is deposed.",
+                "Tony Stark",
+                "Kiri Oshiro"
+              ],
+              "source": "Armor Wars #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
