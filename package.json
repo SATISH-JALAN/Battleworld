@@ -1,0 +1,34 @@
+{
+  "name": "battleworld",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Unofficial fan guide to Battleworld. Not affiliated with or endorsed by Marvel or Disney.",
+  "scripts": {
+    "dev": "vite",
+    "phone": "vite --host",
+    "build": "tsc --noEmit && vitest run && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/comic-neue": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "meshoptimizer": "^1.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
