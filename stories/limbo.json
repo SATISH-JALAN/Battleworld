@@ -1,0 +1,82 @@
+{
+  "id": "limbo",
+  "title": "Limbo",
+  "read": "Inferno #1-5 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "limbo",
+      "title": "The city of demons",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is Limbo, a Manhattan where the demons were never stopped.",
+              "facts": [
+                "A Manhattan where demons were never stopped."
+              ],
+              "source": "Inferno #1-5"
+            }
+          ]
+        },
+        {
+          "id": "sealed",
+          "lines": [
+            {
+              "say": "The infested part is sealed off from the rest.",
+              "facts": [
+                "The infested part is sealed off from the rest of the domain."
+              ],
+              "source": "Inferno #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "limbo",
+      "title": "Colossus and Illyana",
+      "shots": [
+        {
+          "id": "rescue",
+          "lines": [
+            {
+              "say": "Once a year, Colossus leads a team inside, to rescue his sister Illyana.",
+              "facts": [
+                "Once a year Colossus leads a team in to rescue his sister Illyana."
+              ],
+              "source": "Inferno #1-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "limbo_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "throne",
+          "lines": [
+            {
+              "say": "But Illyana takes over the domain, and Colossus has to kill her.",
+              "facts": [
+                "She takes over the domain instead, and Colossus has to kill her."
+              ],
+              "source": "Inferno #1-5"
+            },
+            {
+              "say": "Then Madelyne Pryor takes her power, and the throne.",
+              "facts": [
+                "Madelyne Pryor takes her power and the throne."
+              ],
+              "source": "Inferno #1-5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
