@@ -1,0 +1,61 @@
+{
+  "id": "valley_of_doom",
+  "title": "Valley of Doom",
+  "read": "1872 #1-4 (2015)",
+  "ready": true,
+  "chapters": [
+    {
+      "moment": "valley_of_doom",
+      "title": "The Wild West",
+      "shots": [
+        {
+          "id": "land",
+          "lines": [
+            {
+              "say": "This is the Valley of Doom, a Wild West domain ruled by Governor Roxxon.",
+              "facts": [
+                "A Wild West domain where Marvel characters are sheriffs, gunslingers and outlaws.",
+                "Governor Roxxon"
+              ],
+              "source": "1872 #1-4"
+            }
+          ]
+        },
+        {
+          "id": "sheriff",
+          "lines": [
+            {
+              "say": "Sheriff Steve Rogers stands up to the hired killers of Wilson Fisk.",
+              "facts": [
+                "Sheriff Rogers stands up to Fisk's hired killers and is murdered.",
+                "Sheriff Steve Rogers",
+                "Wilson Fisk"
+              ],
+              "source": "1872 #1-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moment": "valley_of_doom_end",
+      "title": "The ending",
+      "ending": true,
+      "shots": [
+        {
+          "id": "wolf",
+          "lines": [
+            {
+              "say": "He is murdered. And Red Wolf takes up the fight in his place.",
+              "facts": [
+                "Sheriff Rogers stands up to Fisk's hired killers and is murdered.",
+                "Red Wolf takes up the fight in his place."
+              ],
+              "source": "1872 #1-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
