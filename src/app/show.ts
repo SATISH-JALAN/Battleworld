@@ -13,9 +13,9 @@ import type { Recap } from '../recap/recap';
 import type { Flow } from '../state/flow';
 import type { Store } from '../state/save';
 import { Clips } from '../story/clips';
-import { onward, type Onward } from '../story/path';
+import { about, meanwhile, onward, type Onward } from '../story/path';
 import { shotTime } from '../story/player';
-import { FILMS, RECAP, STORIES, type Chapter, type Script, type Shot, type StoryLine } from '../story/script';
+import { FILMS, RECAP, SAGA, STORIES, type Chapter, type Script, type Shot, type StoryLine } from '../story/script';
 import { Teller } from '../story/teller';
 import { StoryUI, type Choice } from '../ui/storyui';
 import type { Stage, Visit } from './stage';
@@ -37,7 +37,7 @@ export class Show {
   private teller: Teller | null = null; private space: Recap | null = null; private film: Film | null = null;
   private readonly pose: Pose = { position: new THREE.Vector3(), look: new THREE.Vector3(), fov: 50 };
   private wait: { chapter: number; agreed: boolean } | null = null; private tick = 0; private quiet = false; /** Whether what is watched now is film over the globe, not the recap. */ private reel = false;
-  /** The story to go on to once the camera is back over the globe. */ private then: Onward | null = null; /** The film that was watched last, so the globe can show its card. */ last: string | null = null;
+  /** What to go on to once the camera is back over the globe. */ private then: (() => void) | null = null; /** The film that was watched last, so the globe can show its card. */ last: string | null = null;
   constructor(private readonly p: ShowParts) {
     this.clips = new Clips(p.base, p.calm);
     this.voice = new Narrator(p.store.data.narrate, p.base, p.store.data.voice); void this.voice.load();
@@ -64,7 +64,8 @@ export class Show {
   private readonly fade = (on: boolean): void => this.p.fade(on);
 
   // ---------- the recap ----------
-  async recap(): Promise<void> {
+  /** `first`: on the way into the main story, which can also be started without it. */
+  async recap(first = false): Promise<void> {
     const { flow, base, calm } = this.p, s = this.p.stage();
     if (!flow.send('recap')) return;
     this.reel = false; this.last = null;
@@ -79,13 +80,59 @@ export class Show {
       over: (t) => {
         this.p.store.watch(RECAP.id);
         const on = onward(RECAP.id, this.p.store.data.watched);
-        this.ui.ask('And that is Battleworld', [told('Secret Wars #1 to #6 (2015)')], [['Watch again', () => t.go(0)]], [...(on ? [this.forth(on, 'Start the story')] : []), { title: 'Choose for yourself', text: 'Go back to the planet and pick any domain.', go: () => this.out() }]);
+        const start: Choice[] = SAGA ? [{ title: 'Start the story', text: 'Secret Wars, from the last day of the old world to the end. You can stop at any chapter and go on later.', go: () => this.toMain(0), after: STORY.wait }] : on ? [this.forth(on, 'Start the story')] : [];
+        this.ui.ask('And that is how it began', [told('Secret Wars #1 to #6 (2015)')], [['Watch again', () => t.go(0)]], [...start, { title: 'Choose for yourself', text: 'Go back to the planet and pick any domain.', go: () => this.out() }]);
       },
     }, this.ui, this.voice, this.fade, this.heard);
     const t = this.teller;
     this.ui.open({ out: 'Back to the planet', step: false }); this.ui.voiced(this.voice.on);
-    this.ui.ask('How everyone ended up here', [`A recap of what happened before the story begins, in about ${t.minutes} minutes.`, 'It tells how Doom got his power, which the comic keeps for issue #5.'], [['Play the recap', () => this.dark(() => t.start())], ['Not now', () => this.out()]]);
+    this.ui.ask('How everyone ended up here', [`A recap of what happened before the story begins, in about ${t.minutes} minutes.`, 'It tells how Doom got his power, which the comic keeps for issue #5.'], [['Play the recap', () => this.dark(() => t.start())], first ? ['Skip to the story', () => this.toMain(0)] : ['Not now', () => this.out()]]);
   }
+
+  // ---------- the main story ----------
+  /** Whether the main story has begun and is not over. */
+  private get midway(): boolean { const n = this.p.store.data.saga; return !!SAGA && n > 0 && n < SAGA.chapters.length; }
+  private keep(n: number): void { const { store } = this.p; if (store.data.saga !== n) { store.data.saga = n; store.write(); } }
+  /** The way back into the main story, or into its first chapter. */
+  private main(wait?: number): Choice[] {
+    if (!SAGA) return [];
+    const n = this.p.store.data.saga, c = SAGA.chapters[n];
+    return c ? [{ title: n ? 'Go on with the story' : 'Start the main story', text: `${n ? 'Next' : 'It begins with'}: ${c.title}.`, go: () => this.toMain(n), ...(wait ? { after: wait } : {}) }] : [];
+  }
+  /** The button on the globe: the whole journey from its start, which is the recap, or on from the chapter where the visitor stopped. */
+  journey(): void { const { data } = this.p.store; if (!data.saga && !data.watched.includes(RECAP.id)) void this.recap(true); else this.toMain(); }
+  /** Over to the main story from wherever the visitor is. */
+  toMain(from = this.p.store.data.saga): void {
+    const { flow } = this.p;
+    if (flow.state === 'story') { this.then = () => void this.saga(from); this.out(); }
+    else if (flow.state === 'recap') this.dark(() => { this.teller?.stop(); this.clips.close(); this.ui.film(false); void this.saga(from); });
+    else void this.saga(from);
+  }
+  /** The comic from its first page to its last, chapter after chapter. Between some chapters it offers what happens meanwhile in another domain; it goes on by itself when nobody chooses. */
+  async saga(from = 0): Promise<void> {
+    const { flow, store } = this.p, s = SAGA;
+    if (!s || !(flow.state === 'recap' || flow.send('recap'))) return;
+    this.reel = true; this.last = null;
+    await Promise.all([this.voice.load(), this.clips.open(s.id)]);
+    if (flow.state !== 'recap') return;
+    const shut = (c: Chapter): boolean => !!c.ending, first = from < s.chapters.length ? from : 0;
+    this.teller = new Teller({
+      script: s, out: 'Back to the planet', step: false, title: (c) => c.title!, ending: shut,
+      screen: { cut: (c, x, opens) => { if (opens) this.keep(s.chapters.indexOf(c)); this.roll(s, c, x, (ch, sh) => `${ch.moment}/${sh.id}`, (ch) => shut(ch) && !this.teller?.player.open); } },
+      between: (_t, n) => {
+        const side = meanwhile(s.chapters[n - 1]!.moment, store.data.watched); if (!side || shut(s.chapters[n]!)) return false;
+        this.keep(n); this.ui.ask('What next?', [], [['Back to the planet', () => this.out()]], [...this.main(STORY.wait), this.aside(side)]); return true;
+      },
+      ask: (t) => { this.keep(t.player.guarded); this.ui.ask('The rest gives the ending away', ['The last chapter tells how Secret Wars ends. You can stop here and read issue #9 instead.'], [['Show the ending', () => t.agree()], ['Back to the planet', () => this.out()]]); },
+      over: (t) => {
+        store.watch(s.id); this.keep(s.chapters.length); const on = onward(null, store.data.watched);
+        this.ui.ask('The end', [told(s.read)], [['Watch again', () => t.go(0)], ['Back to the planet', () => this.out()]], on ? [{ title: 'More from Battleworld', text: on.say, go: () => this.go(on) }] : []);
+      },
+    }, this.ui, this.voice, this.fade, this.heard);
+    const t = this.teller; this.ui.voiced(this.voice.on); this.dark(() => t.start(first));
+  }
+  /** A side story, told between two chapters of the main one. */
+  private aside(on: Onward): Choice { return { title: `Meanwhile, in ${byId(on.id)!.name.replace(/^The /, 'the ')}`, text: about(on), go: () => this.go(on) }; }
 
   // ---------- a story that is only watched ----------
   /** For a domain without land to walk on yet: its film, over the globe. */
@@ -136,19 +183,21 @@ export class Show {
   /** A story is over: step inside, or go on to the next one. */
   private finish(id: string, s: Script, t: Teller, out: string): void {
     const { store } = this.p, name = byId(id)!.name; store.watch(id);
-    const on = onward(id, store.data.watched), inside: Choice[] = WALKABLE[id] ? [{ title: `Go inside ${name}`, text: 'Walk around, and stand where it all happened.', go: () => this.step() }] : [];
-    this.ui.ask(s.title, [...(on ? [] : ['You have now seen every story that is ready. More are on the way.']), told(s.read)], [['Watch again', () => t.go(0)], [out, () => this.out()]], [...inside, ...(on ? [this.forth(on)] : [])]);
+    const mid = this.midway, side = mid ? meanwhile(SAGA!.chapters[store.data.saga - 1]!.moment, store.data.watched) : null, on = onward(id, store.data.watched), inside: Choice[] = WALKABLE[id] ? [{ title: `Go inside ${name}`, text: 'Walk around, and stand where it all happened.', go: () => this.step() }] : [];
+    // in the middle of the main story, the way back to it comes first
+    const next = mid ? [...this.main(), ...(side && !inside.length ? [this.aside(side)] : [])] : [...(store.data.saga ? [] : this.main()), ...(on && !(SAGA && !store.data.saga && inside.length) ? [this.forth(on, SAGA ? 'Another story' : undefined)] : [])];
+    this.ui.ask(s.title, [...(next.length ? [] : ['You have now seen every story that is ready. More are on the way.']), told(s.read)], [['Watch again', () => t.go(0)], [out, () => this.out()]], mid ? [...next, ...inside] : [...inside, ...next]);
   }
   /** On to another story, by way of the globe. */
   go(on: Onward): void {
     const { flow } = this.p, d = byId(on.id)!;
-    if (flow.state === 'story') { this.then = on; this.out(); }
+    if (flow.state === 'story') { this.then = () => this.go(on); this.out(); }
     else if (WALKABLE[on.id]) { if (flow.state === 'recap') this.leave(() => this.p.enter(on.id)); else this.p.enter(on.id); }
     else if (flow.state === 'recap') this.dark(() => { this.teller?.stop(); this.clips.close(); this.ui.film(false); void this.watch(d, on.say); });
     else void this.watch(d, on.say);
   }
   /** Back over the globe. Returns whether there is a story to go on to, which then starts. */
-  carry(): boolean { const on = this.then; this.then = null; if (on) setTimeout(() => this.go(on), 250); return !!on; }
+  carry(): boolean { const f = this.then; this.then = null; if (f) setTimeout(f, 250); return !!f; }
 
   /** Out of the picture and into the world, at the place this chapter tells about. */
   step(): void {
@@ -190,7 +239,7 @@ export class Show {
     t?.update(dt); this.hush(this.playing && this.voice.on);
     // the globe turns behind the recap's first card
     if (this.p.flow.state === 'recap' && this.reel) {
-      if (pl) { if (this.playing) this.shake(pl.picture, pl.at); this.clips.hold(pl.paused || pl.phase !== 'play'); this.clips.update(shotTime(pl.picture) - pl.at); this.ui.film(this.clips.covers); }
+      if (pl) { if (this.playing) this.shake(pl.picture, pl.at); this.clips.hold(pl.paused || pl.phase !== 'play' || t!.waiting); this.clips.update(shotTime(pl.picture) - pl.at); this.ui.film(this.clips.covers); }
       if (!this.clips.covers) s.globe(dt, false);
       return;
     }
