@@ -18,7 +18,8 @@ Dark space with almost no stars, as in the comic, where the old Thors say the sk
 - **Take the tour:** eight short stops that explain Battleworld from the end of the multiverse to the survivors waking up. *Built.*
 - **Domain card:** what it is, who rules it, people, places, the older storyline it echoes, and which series to read. The story is behind "What happens here (spoilers)". *Built.*
 - **All domains:** searchable list. *Built.*
-- **Recap:** how everyone ended up on Battleworld, told on the globe itself. *Built.*
+- **Recap:** how everyone ended up on Battleworld, told on the globe itself. *Built.* It leads into the main story.
+- **Play the story:** the whole of *Secret Wars*, #1 to #9, as one film in ten chapters. A new visitor is offered the recap first, and can skip it. The button becomes **Go on with the story** once begun. Between chapters it offers side stories in the domains. The ending is behind a prompt. See `14-story-films.md`.
 - **Watch the story / Walk around:** buttons on the card for finished domains. Others say "Walkable version coming".
 
 ### 3. Dive
