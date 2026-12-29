@@ -221,13 +221,15 @@ def swept(R, rng):
     return np.array([x * 0.8, -0.9 if abs(x) > 0.5 or z < 0 else 0.15, -1.0]) + rng.normal(0, 0.18, 3)
 
 
-def locks(real, count, long_, wide, seed=1, where=HAIR, go=messy, fringe=1.0, fall=0.26, lift=(0.35, 0.95), pieces=5, clear=0.05, n=6, trim=None, soft=1.0):
-    """Loose locks of hair: bent strips that grow out of the skin and lie on it."""
+def locks(real, count, long_, wide, seed=1, where=HAIR, go=messy, fringe=1.0, fall=0.26, lift=(0.35, 0.95), pieces=5, clear=0.05, n=6, trim=None, soft=1.0, pale=None, thin=0.68, even=0.0):
+    """Loose locks of hair: bent strips that grow out of the skin and lie on it. even: 1 spreads them by area, so that the back of the head, whose mesh is coarse, gets as many as the brow."""
     from scipy.spatial import cKDTree
     S, R, F = real
     N = b.normals(S, F)
     skin = cKDTree(S)
     w = np.clip(where(R), 0, None) * (1 + 2.2 * fringe * (R[:, 2] > 0.75) * (R[:, 1] < 8.35) * (R[:, 1] > 7.6))
+    if even:
+        a = np.linalg.norm(np.cross(S[F[:, 2]] - S[F[:, 0]], S[F[:, 3 % F.shape[1]]] - S[F[:, 1]]), axis=1); a = sum(np.bincount(F[:, k], a, len(S)) for k in range(F.shape[1])); w = w * (a / a[w > 0].mean()) ** even
     rng = np.random.default_rng(seed)
     soft = soft if where is HAIR else 0  # beards and fur have no such edge
     edge = np.array([inland(r) for r in R]) if soft else np.ones(len(R))
@@ -241,10 +243,10 @@ def locks(real, count, long_, wide, seed=1, where=HAIR, go=messy, fringe=1.0, fa
         L = long_ * rng.uniform(0.6, 1.25) * (trim(R[i]) if trim else 1) * (0.62 + 0.38 * edge[i])
         side = b.unit(np.cross(d0, nn))
         W, p, d = wide * rng.uniform(0.7, 1.2) * (0.36 + 0.64 * edge[i]), S[i] - nn * 0.03, b.unit(d0 * 0.75 + nn * rng.uniform(*lift))
-        k, m = rng.integers(0, n), pieces
+        k, m = (rng.integers(0, n) if pale is None else n - 1 if pale(R[i]) and rng.random() < 0.85 else rng.integers(0, n - 1)), pieces  # the last column of the picture is the grey one
         for a in range(m + 1):
             t = a / m
-            P += [p - side * W * (1 - 0.68 * t**1.5) / 2, p + side * W * (1 - 0.68 * t**1.5) / 2]
+            P += [p - side * W * (1 - thin * t**1.5) / 2, p + side * W * (1 - thin * t**1.5) / 2]
             T += [[(k + 0.02) / n, 1 - t], [(k + 0.98) / n, 1 - t]]
             if a < m:
                 o = (m + 1) * 2 * j + a * 2
@@ -424,6 +426,8 @@ def dress(who, kit, V, m, W, real):
         kit.add("hair", m(P), T, F, FT, "head")
     a, tone = strands(twist=r.get("twist", 0))
     col = np.ones(tone.shape + (3,)) * fi.hexc(r["colour"])
+    if "grey" in r:  # one clump of the six is grey, for the temples
+        col[:, int(tone.shape[1] * 5 / 6):] = fi.hexc(r["grey"])
     kit.fill("locks", np.dstack([col * (tone[..., None] ** r.get("contrast", 0.9)), np.clip(a * 1.3, 0, 1)]), rough=0.62, ao=np.tile(np.linspace(0.45, 1, 512)[:, None], (1, 512)))
     if any(x.get("spot") == "horn" for x in r.get("locks", [])):  # rope-like hair
         a, tone = strands(twist=26)
@@ -435,7 +439,11 @@ def dress(who, kit, V, m, W, real):
         x = dict(x)
         spot = x.pop("spot", "locks")
         on = x.pop("on", "head")
-        P, T, Q, N = locks(real, x.pop("count"), x.pop("long"), x.pop("wide"), **x)
+        if x.pop("comb", False):
+            import hair
+            P, T, Q, N = hair.comb(real, **x)
+        else:
+            P, T, Q, N = locks(real, x.pop("count"), x.pop("long"), x.pop("wide"), **x)
         kit.add(spot, m(P), T, Q, Q, ride(P) if on == "skin" else on, b.unit(b.swap(N)))
 
 
@@ -451,17 +459,17 @@ def trousers(w, col, waist=1.75, hem=-4.6, tall=0.9, worn="#8a7a62", slack=0.14,
     return p
 
 
-def hang_straight(p, k, low=-1.15, full=-0.45):
+def hang_straight(p, k, low=-1.15, full=-0.45, where=None, only=None):
     """Cloth across the seat and the front falls straight instead of following the body: each slice is widened to its outline."""
     from scipy.spatial import ConvexHull
     V, y = p["V"], p["R"][:, 1]
     N = b.normals(V, p["F"])
-    share = step(low, full, y) * step(0.95, 0.70, np.abs(N[:, 2]))
+    share = step(low, full, y) * step(0.95, 0.70, np.abs(N[:, 2])) * (1.0 if where is None else where(p["R"]))
     new, tall = V.copy(), 0.45 * k
     for z in np.arange(V[share > 0, 2].min(), V[:, 2].max() + tall, tall * 0.5):
         near = np.abs(V[:, 2] - z) < tall
         me = np.abs(V[:, 2] - z) <= tall * 0.25 + 1e-6
-        q = V[near & (y > low - 0.4), :2]
+        q = V[near & (y > low - 0.4) & (True if only is None else only(p["R"])), :2]
         if len(q) < 20 or not (me & (share > 0)).any():
             continue
         o = (q.min(0) + q.max(0)) / 2
@@ -941,9 +949,11 @@ GLADIATOR = STEVE
 
 
 def recipe(name):
-    """A figure by its model name, here or in sea.py."""
+    """A figure by its model name, here, in sea.py or in saga.py."""
     import importlib
-    return globals().get(name.upper()) or getattr(importlib.import_module("sea"), name.upper())
+    if name.upper() in globals():
+        return globals()[name.upper()]
+    return next(getattr(m, name.upper()) for m in map(importlib.import_module, ("sea", "saga")) if hasattr(m, name.upper()))
 
 
 if __name__ == "__main__":
