@@ -42,6 +42,9 @@ def base(x, z):
         a = np.arctan2(z - pz, x - px)
         c = np.clip(1 - d / r, 0, 1) ** 1.55 * high * (1 + 0.10 * np.sin(a * 17 + 2 * v(x / 90, z / 90, s + 13)) * np.clip(d / r * 3, 0, 1))
         h = h + np.where(d < hole, c - (1 - d / max(hole, 1e-3)) * hole * 0.7, c) if hole else h + c
+    for px, pz, high, top, foot in L.get("peak", []):  # one steep mountain with room on its top, for a castle
+        d = np.hypot(x - px, z - pz); d = d + np.clip((d - top) / top, 0, 1) * foot * (0.10 * v(x / 70, z / 70, s + 16) + 0.05 * v(x / 23, z / 23, s + 17))
+        h = h + high * np.clip(1 - (d - top) / (foot - top), 0, 1) ** 1.6
     for fx, fz, r, soft in L.get("flat", []):
         k = np.clip((np.hypot(x - fx, z - fz) - r) / soft, 0, 1); k = k * k * (3 - 2 * k)
         h = (lv + 0.10 * v(x / 9, z / 9, s + 2)) * (1 - k) + h * k
