@@ -43,7 +43,7 @@
       { "id": "wake", "lines": [
         { "say": "But both ships made it. Eight years later, the people inside wake up.", "facts": ["When the survivors wake, Battleworld is eight years old.", "Then two groups of survivors woke up."], "source": "Secret Wars #3" } ] },
       { "id": "begin", "lines": [
-        { "say": "That is where Secret Wars begins. Now choose a domain, and see its story.", "facts": ["Now pick a domain and explore."], "source": "Secret Wars (2015)" } ] }
+        { "say": "That is the short version. Now see how it all happened, from the last day of the old world.", "facts": ["The last two Earths collide. The rafts launch."], "source": "Secret Wars #1" } ] }
     ] }
   ]
 }
