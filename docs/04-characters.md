@@ -9,6 +9,8 @@ Who appears in each domain: `people` in `data/domains.json`. Main cast with role
 
 ## Drawing them: echoes *(app design)*
 
+> **In the main story film** the people of *Secret Wars* are full figures that readers can recognise, not echoes. They are our own models: no emblem, no actor's face, nothing traced. Satish asked for this on 28 and 29 December 2026. See rule 6 in `14-story-films.md`. Echoes stay in the walkable world and the intro comics.
+
 We draw our own figures instead of copying Marvel's designs.
 
 An **echo** is a simple human or creature outline made of drifting light, in the domain's colour, with a name label. It has no costume, mask, emblem, signature weapon, hairstyle or likeness.
