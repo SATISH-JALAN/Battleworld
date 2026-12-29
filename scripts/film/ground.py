@@ -277,7 +277,19 @@ def ledges(X, Z, H, cell):
     return out
 
 
-def build(shot, wild=0.0, rows=1200, cols=1600):
+INDOORS = ("paving", "inside", "cave", "hall", "bright", "skyroom", "lab")  # rooms with a floor of their own
+
+
+def fineness(shot):
+    """Rows and columns of the ground: fewer under a room's floor, and fewer for the main story, whose pictures hold many people."""
+    m = json.loads((RAW / shot / "take.json").read_text())
+    parts = m.get("parts") or []; full = any(p[0] in ("horde", "crowd") for p in parts)
+    return (240, 320) if any(p[0] in INDOORS for p in parts) else (700, 930) if shot.startswith("sw") and full and m.get("land", {}).get("like") != "shield" else (600, 800) if shot.startswith("sw") and m.get("land", {}).get("like") == "shield" else (860, 1140) if shot.startswith("sw") else (1200, 1600)
+
+
+def build(shot, wild=0.0, rows=None, cols=None):
+    if rows is None:
+        rows, cols = fineness(shot)
     t = time.time()
     m, a = take(shot)
     M = a[:, :16].reshape(-1, 4, 4)
@@ -323,7 +335,8 @@ def build(shot, wild=0.0, rows=1200, cols=1600):
     if m.get("world"):
         import importlib
         GX, GY, GZ = importlib.import_module(f"{m['world']}_land").coarse()
-    np.savez(RAW / shot / "ground.npz", X=X.astype("f4"), Y=Y.astype("f4"), Z=Z.astype("f4"), A=D[:, 1:].astype("f4"), sp=sp.astype("f4"), base=b.astype("f4"), GX=GX.astype("f4"), GY=GY.astype("f4"), GZ=GZ.astype("f4"), feet=feet)
+    u = np.linspace(-160, 160, 161); u, v = np.meshgrid(u, u); near = base(u.ravel(), v.ravel()).reshape(u.shape)  # the true heights around the middle of the set, for whoever stands outside the fine mesh (under a high camera)
+    np.savez(RAW / shot / "ground.npz", X=X.astype("f4"), Y=Y.astype("f4"), Z=Z.astype("f4"), A=D[:, 1:].astype("f4"), sp=sp.astype("f4"), base=b.astype("f4"), GX=GX.astype("f4"), GY=GY.astype("f4"), GZ=GZ.astype("f4"), feet=feet, near=near.astype("f4"))
     print(f"{shot}: ground of {X.size / 1e6:.1f} million points, camera {low:.2f} m above it, {time.time() - t:.1f} s")
 
 
