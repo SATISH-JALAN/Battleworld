@@ -11,3 +11,33 @@ scripts/film/raw/
 
 # Raw voice recordings. The app uses the MP3 files cut from them, in public/assets/voice/
 scripts/voice/takes/
+
+# Comic scans, in any form, stay on the reader's own computer
+*.cb7
+*.cbt
+
+# Keys and settings of one computer
+.env
+.env.*
+*.key
+*-key.txt
+.claude/
+.vscode/
+.idea/
+
+# Leftovers of Blender, Python, tests and the operating system
+*.blend1
+*.blend2
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
