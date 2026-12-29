@@ -515,7 +515,7 @@ def water(shot, take, opt):
     o = bpy.context.object
     w = o.modifiers.new("sea", "OCEAN")
     w.geometry_mode = "GENERATE"
-    w.resolution = w.viewport_resolution = 16
+    w.resolution = w.viewport_resolution = 7 if shot.startswith("sw") else 16  # 16 is 3.3 million triangles, far too many behind a crowd of people
     w.spatial_size = 34
     w.repeat_x = w.repeat_y = 5
     w.wave_scale = 0.15 if calm else 0.9
