@@ -13,8 +13,11 @@ export const RECAP = recapFile as unknown as Script;
 export const STORIES: Record<string, Script> = { greenland: greenlandFile as unknown as Script };
 /** Every other file in stories/: domains that can be watched but not walked through yet. All of their pictures are film (public/assets/film). A new file needs no change here. */
 export const WRITTEN: Script[] = Object.values(import.meta.glob<Script>('../../stories/*.json', { eager: true, import: 'default' })).filter((s) => s.id !== RECAP.id && !STORIES[s.id]);
-/** The ones whose pictures are finished. */
-export const FILMS: Record<string, Script> = Object.fromEntries(WRITTEN.filter((s) => s.ready !== false).map((s) => [s.id, s]));
+/** The main story: the comic from its first page to its last. It belongs to no single domain. Null while its pictures are being made. */
+export const MAIN = 'secret_wars';
+export const SAGA: Script | null = WRITTEN.find((s) => s.id === MAIN && s.ready !== false) ?? null;
+/** The domains whose pictures are finished. */
+export const FILMS: Record<string, Script> = Object.fromEntries(WRITTEN.filter((s) => s.id !== MAIN && s.ready !== false).map((s) => [s.id, s]));
 
 export const wordCount = (t: string): number => t.trim().split(/\s+/).length;
 /** Short and stable, so a recording is only used for exactly the words it speaks. */
