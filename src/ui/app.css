@@ -98,12 +98,14 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--power)}
 #fail{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px;background:#020304ee}
 #fail p{max-width:46ch;margin:0}
 @media (max-width:640px){
- header{left:14px;right:14px;flex-direction:column;gap:10px}#top button{padding:0 12px}
- #card{left:10px;right:10px;width:auto;bottom:calc(10px + var(--safe-b));max-height:52dvh;padding:14px 16px}#list{left:14px;right:14px;width:auto;top:138px;max-height:calc(100dvh - 152px);z-index:2;background:#070b0afa}#note{left:14px;right:14px}
+ header{left:14px;right:14px;flex-direction:column;gap:10px}#top{width:100%;flex-wrap:wrap}#top button{padding:0 12px}
+ #card{left:10px;right:10px;width:auto;bottom:calc(10px + var(--safe-b));max-height:52dvh;padding:14px 16px}#list{left:14px;right:14px;width:auto;top:190px;max-height:calc(100dvh - 204px);z-index:2;background:#070b0afa}#note{left:14px;right:14px}
  #way{max-width:calc(100vw - 172px)}#tools button{padding:0 12px}#tools .go{position:absolute;right:0;top:54px;white-space:nowrap}#place{top:116px}
  .map .pin{font-size:12.5px;padding:2px 5px;min-height:28px;max-width:106px;white-space:normal;text-align:center}
  #act{bottom:calc(20px + var(--safe-b))}
 }
+/* a phone held sideways and a small tablet: the name and the buttons share one row */
+@media (min-width:641px) and (max-width:1000px){h1{font-size:24px}header>div:first-child{flex:none}#hint{max-width:17ch}#top{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}#top button{flex:none;padding:0 12px}}
 @media (max-height:460px){#card{max-height:calc(100dvh - 24px);bottom:12px}#place{left:calc(14px + var(--safe-l));top:80px;transform:none;width:min(330px,46vw);text-align:left;padding:10px 14px}#place h2{font-size:20px;margin-bottom:3px}#keys{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:1240px){#keys{bottom:calc(96px + var(--safe-b))}}
@@ -142,6 +144,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--power)}
 #story .card.wide{width:min(640px,calc(100vw - 28px))}#story .card>.src{margin:14px 0 0}
 #story .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin:4px 0 10px}
 #story .choices button{height:auto;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:14px 16px 15px;text-align:left;border-color:var(--power)}
+#story .choices small{color:var(--dim);font-size:13px;margin-top:2px}#story .choices .soon{position:relative;overflow:hidden}#story .choices .soon::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--power);transform-origin:left;animation:soon var(--wait,12s) linear both}@keyframes soon{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){#story .choices .soon::after{animation:none;transform:scaleX(1)}}
 #story .choices button:hover,#story .choices button:focus-visible{background:#ffffff14}#story .choices b{font-size:18px;color:var(--power)}#story .choices span{font-weight:400;line-height:1.4;text-wrap:pretty}
 @media (max-width:640px){#story .head{left:12px;right:12px;top:10px}#story .what{max-width:none;flex:1}#story .what b{font-size:16px}#story .tools{flex-direction:column}#story .tools button{padding:0 10px;font-size:14.5px}#story .foot{padding:60px 10px calc(12px + var(--safe-b))}#story .bar2{width:100%}#story .bar2 button{flex:1 1 auto;padding:0 8px}#story .bar2 .go{flex:2 1 auto}#story .ticks button{min-width:0}}
 @media (max-height:460px){#story .foot{gap:8px;padding-top:40px}#story .line .words{font-size:17px}#story .card{padding:14px 18px;max-height:calc(100dvh - 16px);overflow:auto}#story .card h2{font-size:21px}}
