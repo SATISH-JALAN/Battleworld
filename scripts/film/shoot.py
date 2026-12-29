@@ -36,7 +36,8 @@ B.use_gpu(int(opt.get("samples", 48)))
 mood = take.get("mood") or {}
 looks = json.loads((Path(__file__).parent / "look.json").read_text())
 opt = {**looks["all"], **take.get("look", {}), **looks.get(shot.removesuffix("_tall"), {}), **opt}
-sky, soft = (bpy.data.images.load(str(RAW / f)) for f in ("sky.hdr", "sky_soft.hdr"))
+indoors = any(p[0] in ("paving", "inside", "cave", "hall", "bright", "skyroom", "lab") for p in take.get("parts") or [])
+sky, soft = (bpy.data.images.load(str(RAW / f)) for f in ("sky_small.hdr" if indoors and (RAW / "sky_small.hdr").exists() else "sky.hdr", "sky_soft.hdr"))  # the full sky takes 128 MB twice: rooms do without
 for i in (sky, soft):
     i.colorspace_settings.name = "Linear Rec.709"
 S.AIR.update(tint=tuple(np.array(take["gel"]) / np.mean(take["gel"])) if take.get("gel") else (1, 1, 1), sky=soft, sun=sun_b, haze=0.0009 * float(opt["haze"]), roof=float(opt.get("roof", 2.0)), height=float(opt.get("fog", 95.0)), glow=float(opt["glow"]))
@@ -48,6 +49,7 @@ gel = np.array(take["gel"]) if take.get("gel") else np.ones(3)
 w = bpy.data.worlds.new("sky"); sc.world = w; w.use_nodes = True
 n = S.Net(w.node_tree)
 env = n.n("TexEnvironment", image=sky)
+w.cycles.sampling_method, w.cycles.sample_map_resolution = "MANUAL", 1024  # by itself it takes the size of the sky picture and half a gigabyte
 fill = float(opt["fill"]) * mood.get("sky", 1.0) ** 0.8
 lp = n.n("LightPath")
 up = n.n("SeparateXYZ", [n.n("NewGeometry").outputs["Position"]]).outputs[2]
@@ -61,7 +63,7 @@ if opt.get("veil"):  # fog all the way up: the sky takes the colour the far land
     low = n.n("CombineXYZ", [d_.outputs[0], d_.outputs[1], n.m("MINIMUM", n.m("ADD", n.m("MAXIMUM", d_.outputs[2], 0.015), 0.02), S.AIR["roof"])])
     far_ = n.v("MULTIPLY", n.n("TexEnvironment", {"Vector": low}, image=soft).outputs[0], tuple(np.array((1.10, 0.88, 0.66)) * S.AIR["glow"] * np.array(S.AIR["tint"])))
     tone = n.mix(n.m("MULTIPLY", n.step(1.0, 0.0, up), float(opt["veil"])), tone, far_)
-seen = n.n("Background", [tone, 1.0])
+seen = n.n("Background", [tone, float(opt.get("seen", 1.0))])  # how bright the sky looks: at night much darker than the light it gives
 lit = n.n("Background", [tone, fill])
 n.put(n.t.nodes.new("ShaderNodeOutputWorld").inputs[0], n.n("MixShader", [lp.outputs["Is Camera Ray"], lit, seen]))
 li = bpy.data.lights.new("sun", "SUN")
@@ -207,11 +209,27 @@ if take.get("world"):
     import importlib
     importlib.import_module(f"worlds.{take['world']}").build(shot, take, opt, data)
 
+if take.get("world") == "kit":  # the main story's people are made by the set itself (worlds/saga.py): the light meter must know where they stand
+    heads += sys.modules["worlds.kit"].NOW.get("heads", [])
+
+if opt.get("stats"):  # what is heavy: triangles and hair points as they reach the renderer, copies counted once, and the pictures
+    dg = bpy.context.evaluated_depsgraph_get(); seen_, rows, many = set(), [], {}
+    for i_ in dg.object_instances:
+        o_ = i_.object; many[o_.original.name] = many.get(o_.original.name, 0) + 1
+        if o_.original.name in seen_ or o_.type not in ("MESH", "CURVES"):
+            continue
+        seen_.add(o_.original.name); d_ = o_.data; rows.append((len(d_.points) if o_.type == "CURVES" else sum(len(p_.vertices) - 2 for p_ in d_.polygons), o_.type, o_.original.name, [(m_.type, getattr(m_, "render_levels", "")) for m_ in o_.modifiers], o_.original.hide_render))
+    for r_ in sorted(rows, key=lambda r_: -r_[0])[:28]:
+        print("  s ", *r_, "x", many[r_[2]])
+    for im_ in sorted(bpy.data.images, key=lambda im_: -im_.size[0] * im_.size[1])[:40]:
+        print("  s ", im_.name, tuple(im_.size), im_.is_float, im_.users)
+    raise SystemExit
+
 for m in bpy.data.materials:  # haze glows, but it is not a lamp: without this every triangle on the island counts as one
     m.cycles.emission_sampling = "NONE"
 # people far from the lens need no extra smoothing
 for i, (who, h, show) in enumerate(heads):
-    if np.linalg.norm(h - eye, axis=1).min() > 6.5:
+    if i in made and np.linalg.norm(h - eye, axis=1).min() > 6.5:
         for o in made[i]:
             for q in o.modifiers:
                 if q.type == "SUBSURF":
@@ -238,6 +256,8 @@ cy.use_light_tree = False
 sc.cycles_curves.shape = "RIBBONS"
 r.film_transparent = False
 cy.seed = 0
+if opt.get("tex"):  # no picture finer than this: a film 1280 points wide does not need 4K cloth
+    r.use_simplify, cy.texture_limit_render, r.simplify_subdivision_render = True, str(opt["tex"]), 6
 vs = sc.view_settings
 vs.view_transform, vs.look = "AgX", "AgX - Medium High Contrast"
 im = r.image_settings
@@ -270,7 +290,7 @@ def meter():
             for who, H, show in heads:
                 if show[f] < 0.5:
                     continue
-                size = {"gladiator": 1.85, "hulk": 2.45, "doc_green": 2.4, "red_king": 2.9}.get(who["model"], 3.0)
+                size = {"gladiator": 1.85, "hulk": 2.45, "doc_green": 2.4, "red_king": 2.9}.get(who["model"], who.get("tall", 3.0))
                 for drop, weight in ((0.0, 3), (0.18, 2), (0.35, 1)):
                     v = np.linalg.inv(M[f]) @ np.append(H[f] - [0, drop * size, 0], 1)
                     if v[2] > -0.3:
@@ -292,6 +312,32 @@ def meter():
     r.resolution_x, r.resolution_y, cy.samples, r.use_motion_blur = keep[:4]
     return opening
 
+
+if opt.get("weigh"):  # what each kind of thing costs: memory and seconds for one tiny frame, adding one kind after the other
+    r.resolution_x, r.resolution_y, cy.samples = 128, 72, 1; r.use_persistent_data = False; vs.exposure = 1.0
+    kinds_ = {"skin": [], "kit": [], "hair": [], "brow": []}
+    for o in bpy.data.objects:
+        k_ = o.name.split(".")[0].split(" ")[0]
+        if k_ in kinds_ and not o.hide_render:
+            kinds_[k_].append(o)
+    def tiny(what):
+        for q_ in (1, 2):
+            t = time.time(); sc.frame_set(80 + q_); a_ = time.time() - t; r.filepath = str(RAW / "t.png"); bpy.ops.render.render(write_still=False); print(f"  w {what}: {B.held():.0f} MB, set {a_:.2f} s, all {time.time() - t:.2f} s", flush=True)
+    for k_ in kinds_:
+        for o in kinds_[k_]:
+            o.animation_data_clear() if False else None; o.hide_render = True
+    w.cycles.sampling_method = "MANUAL"; w.cycles.sample_map_resolution = 512; tiny("the set alone")
+    for o in kinds_["skin"]:
+        o.hide_render = False
+    tiny("+ skin"); subs = [m for o in kinds_["skin"] for m in o.modifiers if m.type == "SUBSURF"]; print("  w ", len(subs), "smoothed,", [(len(o.data.vertices), [m.type for m in o.modifiers], len(o.data.attributes), len(o.vertex_groups)) for o in kinds_["skin"]])
+    for m in subs: m.use_limit_surface = False; m.quality = 1
+    tiny("smoothed simply")
+    for m in subs: m.show_render = False
+    tiny("not smoothed")
+    for o in kinds_["kit"] + kinds_["hair"] + kinds_["brow"]:
+        o.hide_render = False
+    tiny("and everything else")
+    raise SystemExit
 
 note = RAW / shot / "opening.json"
 if "exposure" in opt:
@@ -322,6 +368,25 @@ if opt.get("time"):  # what takes long: each line leaves one more thing out
     one("no smoothing", 69); one("no smoothing", 70)
     cy.samples = 4; one("4 samples", 71); one("4 samples", 72)
     raise SystemExit
+def quick(most=7.0):
+    """The frames left out between two filmed ones where a body part moves more than `most` points of the picture: worked out from their neighbours they would come out torn."""
+    import worlds.kit as K_
+    D, more, step = np.asarray(K_.NOW["data"], float), set(), frames.step; T_ = D[:, :16].reshape(-1, 4, 4).transpose(0, 2, 1); I_ = np.linalg.inv(T_); lens = 360 / np.tan(np.radians(D[:, 16]) / 2)
+    for _, M in K_.NOW.get("acted", []):
+        P = np.asarray(M)[:, :, :3, 3]; n = min(len(P), len(I_)); far = lambda Q: np.einsum("fij,fpj->fpi", I_[:n - step, :3, :3], Q) + I_[:n - step, None, :3, 3]
+        a_, b_ = far(P[: n - step]), far(P[step:n]); z = np.maximum(-a_[..., 2], 0.05), np.maximum(-b_[..., 2], 0.05); q = [v[..., :2] / w[..., None] * lens[: n - step, None, None] for v, w in zip((a_, b_), z)]
+        seen = (a_[..., 2] < -0.2) & (np.abs(q[0][..., 0]) < 700) & (np.abs(q[0][..., 1]) < 420); go = (np.linalg.norm(q[1] - q[0], axis=-1) * seen).max(1)
+        for i in frames:
+            if i < n - step and go[i] > most:
+                more |= set(range(i + 1, i + step))
+    return sorted(set(frames) | {i for i in more if i <= frames[-1]})
+
+
+if b and frames.step > 1 and take.get("world") == "kit":
+    try:
+        frames = quick(); (RAW / shot / "frames.json").write_text(json.dumps(frames)); B.log(f"{len(frames)} frames to film")
+    except Exception as e:  # without it the shot is filmed evenly
+        B.log("evenly filmed:", e)
 for f in frames:
     p = out / f"{f:04d}.png"
     if b and p.exists() and not opt.get("again"):
