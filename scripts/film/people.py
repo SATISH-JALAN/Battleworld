@@ -14,6 +14,8 @@ SPOT = dict(gear=(0, 0, 0.5), cloth=(0.5, 0, 0.5), hair=(0, 0.5, 0.25), locks=(0
 B_ = S.B.srgb
 BIG = {"hulk": 1.5, "doc_green": 1.4, "red_king": 1.5, "sea_giant": 2.2}
 #: hairs in one lock, thickness in metres, how loosely they lie
+#: people whose clothes and skin are clean: the main story's cast (worlds/saga.py adds them)
+CLEAN = set()
 HAIR = {"gladiator": (34, 0.000055, 0.0028), "hulk": (26, 0.00009, 0.0045), "doc_green": (26, 0.00009, 0.0042), "red_king": (60, 0.000085, 0.005), "sea_giant": (20, 0.00016, 0.006)}
 
 
@@ -53,6 +55,12 @@ def hair_material(name="hair", rough=0.32, wet=0.0):
     a = n.n("Attribute", attribute_name="tone", attribute_type="GEOMETRY")
     h = n.n("BsdfHairPrincipled", model="CHIANG", parametrization="COLOR")
     n.put(h.inputs["Color"], a.outputs["Color"])
+    if FORM["on"] and FORM.get("wash"):  # hair turns to light with the rest, and goes strand by strand
+        show = n.n("Attribute", attribute_name="show", attribute_type="OBJECT").outputs["Fac"]
+        h.inputs["Roughness"].default_value = rough
+        lit = n.n("AddShader", [h, n.n("Emission", [(*(tuple(np.array(FORM["colour"][:3]) ** 1.6)), 1.0), n.m("MULTIPLY", n.step(0.97, 0.55, show), FORM["wash"])])])
+        S.finish(n, lit, solid=n.m("LESS_THAN", n.m("ADD", n.m("MULTIPLY", n.n("HairInfo").outputs["Random"], 0.36), 0.46), show))
+        return m
     h.inputs["Roughness"].default_value = rough
     h.inputs["Radial Roughness"].default_value = 0.42
     h.inputs["Coat"].default_value = 0.15 + wet
@@ -139,6 +147,24 @@ def strands(P, uv, F, col, model):
     if not out:
         return None
     return np.concatenate(out), np.concatenate(rad), np.concatenate(tone)
+
+
+POINTS = {}  # how many points each hair of a model keeps: far away, a few are enough
+
+
+def kept(P, uv, F, col, model):
+    """The hairs of this person, from the last time they were made if nothing has changed since: making them takes ten seconds."""
+    import hashlib
+    glb = S.PEOPLE / model / f"{model}.glb"; key = hashlib.md5(repr((glb.stat().st_mtime_ns, glb.stat().st_size, HAIR.get(model, HAIR["hulk"]), BIG.get(model, 1.0), 1)).encode()).hexdigest()[:12]; f = S.RAW / "hair" / f"{model}_{key}.npz"
+    if f.exists():
+        z = np.load(f); q = (z["p"], z["r"], z["c"])
+    else:
+        q = strands(P, uv, F, col, model)
+        if q is None:
+            return None
+        f.parent.mkdir(exist_ok=True); np.savez(f, p=q[0].astype(np.float32), r=q[1].astype(np.float32), c=q[2].astype(np.float32))
+    n = POINTS.get(model, 12)
+    return (q[0][:, np.linspace(0, q[0].shape[1] - 1, n).round().astype(int)], *q[1:]) if n < q[0].shape[1] else q
 
 
 def brows(P, uv, F, col, model):
@@ -232,14 +258,14 @@ def skin_material(model, tint=None, files=None):
         t = t / (t @ [0.2126, 0.7152, 0.0722])
         c = n.mix(0.92, c, n.times(tuple(t), lum))
     # skin is never one colour: blood near the surface, sun, spots, dirt that sticks where sweat dried
-    human = model == "gladiator"
+    human = model == "gladiator" or model in CLEAN; neat = 0.0 if model in CLEAN else 1.0; own = 0.45 if model in CLEAN else 1.0
     blot = n.noise(rest, 13 / big, 6.0, 0.62)
     mott = n.noise(rest, 60 / big, 5.0, 0.68)
     fine = n.noise(rest, 260 / big, 4.0, 0.7)
     lum = n.v("DOT_PRODUCT", c, (0.2126, 0.7152, 0.0722))
-    c = n.mix(0.22 if human else 0.10, c, n.n("CombineXYZ", [lum, lum, lum]))
-    c = n.mix(n.m("MULTIPLY", n.step(0.40, 0.68, blot), 0.45), c, n.v("MULTIPLY", c, (1.12, 0.80, 0.70) if human else (0.80, 0.90, 0.70)))
-    c = n.mix(n.m("MULTIPLY", n.step(0.40, 0.70, mott), 0.50), c, n.v("MULTIPLY", c, (0.70, 0.62, 0.56) if human else (0.60, 0.64, 0.58)))
+    c = n.mix((0.22 if human else 0.10) * own, c, n.n("CombineXYZ", [lum, lum, lum]))
+    c = n.mix(n.m("MULTIPLY", n.step(0.40, 0.68, blot), 0.45 * own), c, n.v("MULTIPLY", c, (1.12, 0.80, 0.70) if human else (0.80, 0.90, 0.70)))
+    c = n.mix(n.m("MULTIPLY", n.step(0.40, 0.70, mott), 0.50 * own), c, n.v("MULTIPLY", c, (0.70, 0.62, 0.56) if human else (0.60, 0.64, 0.58)))
     c = n.mix(n.m("MULTIPLY", n.step(0.55, 0.30, fine), 0.35), c, n.v("MULTIPLY", c, (1.30, 1.27, 1.22)))
     spot = n.n("TexVoronoi", {"Vector": rest, "Scale": 150 / big})
     sp = n.m("MULTIPLY", n.step(0.34, 0.12, spot.outputs[0]), n.m("GREATER_THAN", n.n("SeparateColor", [spot.outputs[1]]).outputs[0], 0.72))
@@ -250,7 +276,7 @@ def skin_material(model, tint=None, files=None):
     tall = {"gladiator": 1.85, "hulk": 2.45, "doc_green": 2.4, "red_king": 2.9}.get(model, 2.4)
     legs = n.step(0.42 * tall, 0.05 * tall, sep.outputs[2])
     dirt = n.m("MINIMUM", n.m("ADD", dirt, n.m("MULTIPLY", legs, n.m("ADD", 0.25, n.m("MULTIPLY", smear, 0.6)))), 0.92)
-    c = n.mix(dirt, c, n.mix(mott, B_("#2b1a10"), B_("#8a6749")))
+    c = n.mix(n.m("MULTIPLY", dirt, neat), c, n.mix(mott, B_("#2b1a10"), B_("#8a6749")))
     ao = orm.outputs[0]
     c = n.times(c, n.m("ADD", 0.38, n.m("MULTIPLY", ao, 0.62)))
     # pores, and the fine net of lines between them
@@ -296,10 +322,11 @@ def kit_material(model, files=None):
     eye = n.m("MULTIPLY", band, n.m("MULTIPLY", n.m("GREATER_THAN", uv.outputs[0], 0.5), n.m("LESS_THAN", uv.outputs[0], 0.75)))
     teeth = n.m("MULTIPLY", band, n.m("GREATER_THAN", uv.outputs[0], 0.75))
     cloth = n.m("MULTIPLY", n.m("SUBTRACT", 1.0, low), n.m("GREATER_THAN", uv.outputs[0], 0.5))
-    worn = n.m("MULTIPLY", n.step(0.46, 0.74, n.noise(rest, 11, 9.0, 0.68)), n.m("MULTIPLY", n.m("SUBTRACT", 1.0, low), 0.6))
+    k_ = 0.12 if model in CLEAN else 1.0  # how much of the dirt, dust and scratches of the first film's fighters these clothes have
+    worn = n.m("MULTIPLY", n.step(0.46, 0.74, n.noise(rest, 11, 9.0, 0.68)), n.m("MULTIPLY", n.m("SUBTRACT", 1.0, low), 0.6 * k_))
     c = n.mix(worn, im.outputs[0], (0.13, 0.085, 0.055))
     g = n.v("DOT_PRODUCT", c, (0.2126, 0.7152, 0.0722))
-    c = n.mix(n.m("MULTIPLY", cloth, 0.55), c, n.times((1.12, 0.98, 0.86), g))  # sun and dust have taken the colour out of the cloth
+    c = n.mix(n.m("MULTIPLY", cloth, 0.55 * k_), c, n.times((1.12, 0.98, 0.86), g))  # sun and dust have taken the colour out of the cloth
     c = n.times(c, n.m("MULTIPLY", n.m("ADD", 0.35, n.m("MULTIPLY", orm.outputs[0], 0.65)), n.m("SUBTRACT", 1.0, n.m("MULTIPLY", teeth, 0.45))))
     # threads of the cloth, grain of the leather
     weave = n.n("TexMagic", {"Vector": rest, "Scale": 900 / big, "Distortion": 0.6}, turbulence_depth=1).outputs[1]
@@ -316,13 +343,13 @@ def kit_material(model, files=None):
     scratch = n.m("MAXIMUM", n.step(0.66, 0.72, cut), n.step(0.67, 0.73, cut2))
     stain = n.step(0.44, 0.62, n.noise(rest, 26, 8.0, 0.70))
     hollow = n.step(0.75, 0.35, orm.outputs[0])
-    c = n.mix(n.m("MULTIPLY", metal, 0.45), c, B_("#5b5652"))
-    c = n.mix(n.m("MULTIPLY", metal, n.m("MULTIPLY", stain, 0.70)), c, B_("#4a2d1c"))
-    c = n.mix(n.m("MULTIPLY", metal, n.m("MULTIPLY", scratch, 0.55)), c, B_("#b5aea6"))
-    c = n.mix(n.m("MULTIPLY", hollow, 0.65), c, B_("#22160f"))
+    c = n.mix(n.m("MULTIPLY", metal, 0.45 * k_), c, B_("#5b5652"))
+    c = n.mix(n.m("MULTIPLY", metal, n.m("MULTIPLY", stain, 0.70 * k_)), c, B_("#4a2d1c"))
+    c = n.mix(n.m("MULTIPLY", metal, n.m("MULTIPLY", scratch, 0.55 * (0.35 if k_ < 1 else 1))), c, B_("#b5aea6"))
+    c = n.mix(n.m("MULTIPLY", hollow, 0.65 * (0.4 if k_ < 1 else 1)), c, B_("#22160f"))
     n.put(p.inputs["Base Color"], n.times(c, n.m("SUBTRACT", 1.0, n.m("MULTIPLY", eye, 0.28))))
-    n.put(p.inputs["Metallic"], n.m("MULTIPLY", metal, n.m("SUBTRACT", 1.0, n.m("MAXIMUM", worn, n.m("MAXIMUM", n.m("MULTIPLY", stain, 0.8), hollow)))))
-    r = n.m("ADD", orm.outputs[1], n.m("ADD", n.m("MULTIPLY", worn, 0.3), n.m("MULTIPLY", metal, n.m("ADD", 0.10, n.m("MULTIPLY", stain, 0.35)))))
+    n.put(p.inputs["Metallic"], n.m("MULTIPLY", metal, n.m("SUBTRACT", 1.0, n.m("MAXIMUM", worn, n.m("MAXIMUM", n.m("MULTIPLY", stain, 0.8 * k_), n.m("MULTIPLY", hollow, 0.3 if k_ < 1 else 1.0))))))
+    r = n.m("ADD", orm.outputs[1], n.m("ADD", n.m("MULTIPLY", worn, 0.3), n.m("MULTIPLY", metal, n.m("ADD", 0.10 * k_, n.m("MULTIPLY", stain, 0.35 * k_)))))
     n.put(p.inputs["Roughness"], n.m("ADD", n.m("MULTIPLY", r, n.m("SUBTRACT", 1.0, eye)), n.m("MULTIPLY", eye, 0.30)))
     n.put(p.inputs["Coat Weight"], n.m("MULTIPLY", eye, 0.22))  # a full mirror would show the whole film lamp, and the eye would glow
     n.put(p.inputs["Specular IOR Level"], n.m("SUBTRACT", 0.5, n.m("MULTIPLY", eye, 0.38)))
@@ -378,8 +405,12 @@ def embers(n, rest, shader):
     going = n.m("LESS_THAN", show, 0.985)
     k = n.m("MULTIPLY", n.step(-0.16, 0.0, d), going)
     rim = n.m("MULTIPLY", n.n("LayerWeight", {"Blend": 0.35}).outputs["Facing"], n.m("MULTIPLY", n.m("SUBTRACT", 1.0, show), going))
+    inside = n.m("MULTIPLY", n.n("NewGeometry").outputs["Backfacing"], going)  # through the holes one sees light, not the dark inside of a head
     c = tuple(np.array(FORM["colour"][:3]) ** 1.6)
-    return n.n("AddShader", [shader, n.n("Emission", [(*c, 1.0), n.m("ADD", n.m("MULTIPLY", k, 2.6), n.m("MULTIPLY", rim, 1.5))])])
+    glow = n.m("ADD", n.m("MULTIPLY", inside, 2.4), n.m("ADD", n.m("MULTIPLY", k, 2.6), n.m("MULTIPLY", rim, 1.5)))
+    if FORM.get("wash"):  # the whole body becomes light before it breaks up, so that no half a face is ever seen
+        glow = n.m("ADD", glow, n.m("MULTIPLY", n.step(0.97, 0.55, show), FORM["wash"]))
+    return n.n("AddShader", [shader, n.n("Emission", [(*c, 1.0), glow])])
 
 
 def load(model):
@@ -404,7 +435,7 @@ def load(model):
     luv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers[0].data.foreach_get("uv", luv); luv = luv.reshape(-1, 2)
     uv = np.zeros((len(P), 2)); uv[lv] = luv; uv[:, 1] = 1 - uv[:, 1]
     hair = []
-    for f, tag in ((strands, "hair"), (brows, "brow")):
+    for f, tag in ((kept, "hair"), (brows, "brow")):
         q = f(P, uv, F, col, model)
         if q:
             o = curves(f"{tag} {model}", q[0], q[1], worn(q[2], model) * (0.45 if tag == "brow" else 1))
@@ -507,5 +538,5 @@ def act(src, who, M, show, tint=None, skins={}):
         o["show"] = 1.0
         if show.min() < 0.99:
             keys(o, '["show"]', show, single=True)
-            keys(o, "hide_render", (show < (0.55 if o.type == "CURVES" else 0.01)).astype(float), single=True)
+            keys(o, "hide_render", (show < ((0.46 if FORM.get("wash") else 0.55) if o.type == "CURVES" else 0.01)).astype(float), single=True)
     return got
