@@ -3,7 +3,7 @@ then listens to it, checks every word, and cuts it into one small file for each 
 
 python scripts/voice/google.py                      what is missing. Sends nothing
 python scripts/voice/google.py record [story ...]   records what is missing (again=1 records everything again)
-python scripts/voice/google.py cut    [story ...]   cuts the saved takes once more. Sends nothing
+python scripts/voice/google.py cut    [take=name]   cuts the saved takes once more. Sends nothing
 python scripts/voice/google.py fit                  how the voice fits the filmed pictures. Sends nothing
 
 The key is read from the file named in GEMINI_KEY_FILE, which must lie outside this project. It is sent only to Google and never printed.
@@ -36,7 +36,7 @@ def lines(story):
     d = json.loads((ROOT / f"stories/{story}.json").read_text(encoding="utf8")); out = []
     for c in d["chapters"]:
         mood = STYLE["moods"].get(f"{story}/{c.get('moment')}") or STYLE["moods"].get(f"{story}/{c.get('title')}") or STYLE["ending" if c.get("ending") else "teller"]
-        out += [dict(say=l["say"], style=STYLE.get(l.get("voice"), mood), shot=f"{c.get('moment')}/{s['id']}") for s in c["shots"] for l in s["lines"]]
+        out += [dict(say=l["say"], style=STYLE.get(l.get("voice")) or STYLE["moods"].get(f"{story}/{c.get('moment')}/{s['id']}", mood), shot=f"{c.get('moment')}/{s['id']}") for s in c["shots"] for l in s["lines"]]
     return out
 
 
@@ -89,11 +89,12 @@ def cut(x, L, heard):
     script = [(w, i) for i, l in enumerate(L) for w in plain(l["say"])]; ear = [(q, a, b) for w, a, b in heard for q in plain(w)]; first, last, hit = {}, {}, [0] * len(L)
     for a, b, n in difflib.SequenceMatcher(None, [w for w, _ in script], [w for w, *_ in ear], autojunk=False).get_matching_blocks():
         for k in range(n): i = script[a + k][1]; first.setdefault(i, ear[b + k][1]); last[i] = ear[b + k][2]; hit[i] += 1
+    for i in range(1, len(L)): first[i] = max(first.get(i, 0), last.get(i - 1, 0))  # now and then a word comes back with no time, or with 0
     for i, l in enumerate(L):
         if hit[i] < len(plain(l["say"])): print(f"  heard {hit[i]} of {len(plain(l['say']))} words: {l['say']}\n    as: {' '.join(w for w, a, b in heard if first.get(i, 0) - .6 <= a <= last.get(i, 0) + .6)}")
     h = SR // 100; e = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)); e = np.convolve(e, np.ones(9) / 9, "same"); th = max(.003, np.percentile(e, 90) * .05); marks = [0]
     for i in range(1, len(L)):
-        a, b = int((last[i - 1] - .15) * 100), int((first[i] + .15) * 100); marks.append(a + int(np.argmin(e[a:b])))
+        a, b = sorted((int((last[i - 1] - .15) * 100), int((first[i] + .15) * 100))); b = max(b, a + 12); marks.append(a + int(np.argmin(e[a:b])))
     marks.append(len(e))
     for a, b in zip(marks, marks[1:]):
         on = a + np.flatnonzero(e[a:b] > th); s, t = max(a, on[0] - 6), min(b, on[-1] + 18); y = x[s * h:t * h].copy(); r = int(.02 * SR); y[:r] *= np.linspace(0, 1, r); y[-r * 4:] *= np.linspace(1, 0, r * 4); yield y
@@ -104,10 +105,10 @@ def write():
     LIST.write_text(json.dumps({"voice": VOICE, "lines": now}, indent=1) + "\n", encoding="utf8"); return now
 
 
-def record(words, again, recut=False):
+def record(words, again, recut=False, only=""):
     """Short stories share a take, because Google counts takes, not words: the free level allowed 10 a day (27 December 2026)."""
     OUT.mkdir(parents=True, exist_ok=True); TAKES.mkdir(exist_ok=True)
-    if recut: jobs = [(f, json.loads(f.with_suffix(".json").read_text(encoding="utf8"))) for f in sorted(TAKES.glob(f"{MODEL}_{VOICE}_*.wav")) if f.with_suffix(".json").exists()]
+    if recut: jobs = [(f, json.loads(f.with_suffix(".json").read_text(encoding="utf8"))) for f in sorted(TAKES.glob(f"{MODEL}_{VOICE}_{only}*.wav")) if f.with_suffix(".json").exists()]
     else:
         jobs, now = [], []
         for story in stories(words):
@@ -141,7 +142,7 @@ def fit():
 if __name__ == "__main__":
     what, words = (sys.argv[1:2] or ["list"])[0], [w for w in sys.argv[2:] if "=" not in w]
     if what == "record": record(words, "again=1" in sys.argv)
-    elif what == "cut": record(words, False, True)
+    elif what == "cut": record(words, False, True, next((w[5:] for w in sys.argv if w.startswith("take=")), ""))
     elif what == "fit": fit()
     else:
         for s in stories([]): L = lines(s); todo = [l["say"] for l in L if not (OUT / name(l["say"])).exists()]; print(f"{s}: {len(L)} lines, {len(todo)} to record, {sum(map(len, todo))} characters")
