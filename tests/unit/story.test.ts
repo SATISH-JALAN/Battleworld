@@ -5,13 +5,13 @@ import { STORY } from '../../src/config';
 import { WALKABLE } from '../../src/data/content';
 import { TAKES } from '../../src/domains/greenland/film';
 import { aimAt, shift } from '../../src/story/clips';
-import { onward, PATH } from '../../src/story/path';
+import { about, MEANWHILE, meanwhile, onward, PATH } from '../../src/story/path';
 import { glide, Player, readingTime, shotTime, storyTime } from '../../src/story/player';
-import { lineKey, RECAP, STORIES, wordCount, WRITTEN, type Script, type StoryLine } from '../../src/story/script';
+import { FILMS, lineKey, MAIN, RECAP, SAGA, STORIES, wordCount, WRITTEN, type Script, type StoryLine } from '../../src/story/script';
 
 const read = (p: string): string => readFileSync(p, 'utf8').replace(/\\u2019/g, '\u2019');
 /** Everything already checked against a comic: data/, the lore page and the tour. */
-const KNOWN = ['data/greenland.json', 'data/domains.json', 'data/characters.json', 'docs/02-world-lore.md', 'src/data/tour.ts'].map(read).join('\n');
+const KNOWN = ['data/greenland.json', 'data/domains.json', 'data/characters.json', 'docs/02-world-lore.md', 'src/data/tour.ts', 'docs/research/secret-wars-scenes.md'].map(read).join('\n');
 const lines = (s: Script): StoryLine[] => s.chapters.flatMap((c) => c.shots).flatMap((x) => x.lines);
 const G = WALKABLE.greenland!, S = STORIES.greenland!;
 
@@ -72,6 +72,27 @@ describe('playing a story', () => {
   });
 });
 
+describe('the main story', () => {
+  const main = WRITTEN.find((s) => s.id === MAIN)!;
+  it('follows the comic from its first issue to its last, and keeps only the end behind a question', () => {
+    const first = main.chapters.map((c) => Math.min(...c.shots.flatMap((x) => x.lines).flatMap((l) => [...l.source.matchAll(/#(\d+)/g)].map((m) => Number(m[1])))));
+    expect(first[0]).toBeLessThanOrEqual(1); for (let i = 2; i < first.length; i++) expect(first[i]!, main.chapters[i]!.title).toBeGreaterThanOrEqual(first[i - 1]! - 1);
+    expect(main.chapters.map((c) => !!c.ending)).toEqual(main.chapters.map((_, i) => i === main.chapters.length - 1));
+    const names = main.chapters.flatMap((c) => c.shots.map((x) => `${c.moment}/${x.id}`)); expect(new Set(names).size).toBe(names.length);
+  });
+  it('is not a domain, and is only offered once its pictures are ready', () => {
+    expect(FILMS[MAIN]).toBeUndefined(); expect(SAGA === null).toBe(main.ready === false); expect(PATH.some((s) => s.id === MAIN)).toBe(false);
+  });
+  it('offers each side story after one chapter at most, never after the ending, and none twice', () => {
+    const all = Object.values(MEANWHILE).flat(), at = main.chapters.map((c) => c.moment);
+    expect(new Set(all).size).toBe(all.length); for (const id of all) expect(PATH.some((s) => s.id === id), id).toBe(true);
+    for (const k of Object.keys(MEANWHILE)) { expect(at).toContain(k); expect(at.indexOf(k)).toBeLessThan(at.length - 2); }
+    expect(meanwhile('sw2', [], () => true)!.id).toBe('greenland'); expect(meanwhile('sw2', ['greenland'], () => true)!.id).toBe('doomgard');
+    expect(about(meanwhile('sw2', [], () => true)!)).toMatch(/^Where everyone/); for (const s of PATH) expect(about(s), s.id).toMatch(/^[A-Z](?!ext )/);
+    expect(meanwhile('sw2', MEANWHILE.sw2!, () => true)).toBeNull(); expect(meanwhile('sw1', [], () => true)).toBeNull(); expect(meanwhile(undefined, [])).toBeNull();
+  });
+});
+
 describe('going on to the next story', () => {
   const says = PATH.flatMap((s) => [s, ...(s.after ? [s.after] : [])]), all = (): boolean => true, D = (JSON.parse(read('data/domains.json')) as { domains: { id: string }[] }).domains.map((d) => d.id);
   it('leads through every domain once, from facts that are already written down', () => {
@@ -120,8 +141,10 @@ describe('film clips', () => {
     const p = shift(0.35, 0.4) / 100, left = p * (1 - 0.4); expect(left + 0.2).toBeCloseTo(0.35);
   });
   it('only lists clips for pictures that exist', () => {
-    const f = 'public/assets/film/greenland/clips.json'; if (!existsSync(f)) return;
-    const known = new Set(STORIES.greenland!.chapters.flatMap((c) => c.shots.map((s) => `${c.moment}/${s.id}`))), reel = JSON.parse(readFileSync(f, 'utf8')) as Record<string, { secs: number; aim: number[] }>;
-    for (const [k, v] of Object.entries(reel)) { expect(known.has(k), k).toBe(true); expect(v.secs).toBeGreaterThan(2); for (const kind of ['av1', 'h264']) expect(existsSync(`public/assets/film/greenland/${k.replace('/', '_')}.${kind}.mp4`), `${k} ${kind}`).toBe(true); }
+    for (const s of [STORIES.greenland!, ...WRITTEN]) {
+    const f = `public/assets/film/${s.id}/clips.json`; if (!existsSync(f)) continue;
+    const known = new Set(s.chapters.flatMap((c) => c.shots.map((s) => `${c.moment}/${s.id}`))), reel = JSON.parse(readFileSync(f, 'utf8')) as Record<string, { secs: number; aim: number[] }>;
+    for (const [k, v] of Object.entries(reel)) { expect(known.has(k), k).toBe(true); expect(v.secs).toBeGreaterThan(2); for (const kind of ['av1', 'h264']) expect(existsSync(`public/assets/film/${s.id}/${k.replace('/', '_')}.${kind}.mp4`), `${k} ${kind}`).toBe(true); }
+    }
   });
 });
