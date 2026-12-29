@@ -3,6 +3,7 @@
 Run scripts like this:
   blender --background --factory-startup --python scripts/blender/test_rock.py
 """
+import os
 import math
 import sys
 from pathlib import Path
@@ -19,8 +20,19 @@ for p in (MODELS, TEXTURES, IMAGES):
     p.mkdir(parents=True, exist_ok=True)
 
 
+def held():
+    """Megabytes this program has asked the computer for."""
+    try:
+        import ctypes as C
+        q = (C.c_size_t * 10)(); C.cast(q, C.POINTER(C.c_uint32))[0] = 72
+        f = C.WinDLL("kernel32").K32GetProcessMemoryInfo; f.argtypes = [C.c_void_p, C.c_void_p, C.c_uint32]
+        return int(q[7] / 2**20) if f(C.c_void_p(-1), q, 72) else 0
+    except (OSError, AttributeError):  # not on Windows
+        return 0
+
+
 def log(*a):
-    print("[bw]", *a, flush=True)
+    print("[bw]", *a, *([f"({held()} MB)"] if os.environ.get("BW_MEM") else []), flush=True)
 
 
 def reset():
