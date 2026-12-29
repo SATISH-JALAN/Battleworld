@@ -3,6 +3,7 @@
 What stands where comes from data/domains.json; how it looks is our own design. Nothing here copies a published picture, costume, emblem or building.
 Places are x (east), z (south) in metres, heights from the ground there. Angles turn from south (0) toward east.
 """
+import importlib
 import json
 import math
 
@@ -29,7 +30,7 @@ def build(shot, take, opt, data):
     NOW.clear(); NOW.update(shot=shot, n=take["frames"], fps=take["fps"], data=data, opt=opt, eye=M[:, :3, 3], fwd=-M[:, :3, 2])
     for part in take["parts"]:
         name, kw = (part, {}) if isinstance(part, str) else (part[0], dict(part[1]) if len(part) > 1 else {})
-        globals()[name](**kw)
+        (globals().get(name) or getattr(importlib.import_module("worlds.saga"), name))(**kw)
         B.log("built", name)
 
 
@@ -40,6 +41,8 @@ def at(x, z, a=0.0, k=1.0, y=None, up=0.0):
 
 def solid(name, q, mat, smooth=False):
     """Boxes and other parts gathered in ruins.Parts (y up), as one object."""
+    if not q.P:
+        return None
     V, F, T = q.done()
     o = E.mesh(name, np.stack([V[:, 0], -V[:, 2], V[:, 1]], -1), F[:, ::-1], smooth=smooth)
     if not smooth:
@@ -465,10 +468,10 @@ def trees(n=300, x=0, z=0, r=200, least=0, clear=(), k=(0.8, 1.4), seed=1, dead=
             E.many(f"many wood {look}{j}", o, M)
 
 
-def grass(n=9000, r=26, k=(0.5, 1.1), kind="blade", seed=4, far=None):
+def grass(n=9000, r=26, k=(0.5, 1.1), kind="blade", seed=4, far=None, back=0):
     """Tufts near the lens, where one would see that a green floor is only paint."""
     rng = np.random.default_rng(seed)
-    e = NOW["eye"].mean(0); f = NOW["fwd"].mean(0); yaw = math.atan2(f[0], f[2])
+    e = NOW["eye"].mean(0); f = NOW["fwd"].mean(0); yaw = math.atan2(f[0], f[2]); e = e - np.array([math.sin(yaw), 0, math.cos(yaw)]) * back  # back: begins behind the lens, for a view from the air
     P = []
     while len(P) < n:
         d, a = 1.0 + (r if far is None else far) * rng.random() ** 1.5, yaw + rng.uniform(-0.8, 0.8)
@@ -638,11 +641,11 @@ def gem(x, z, y, size=0.06, colour="#40ff80", power=4.5, lamp_=3.0):
     lamp(x, g(x, z) + y + size * 2.5, z, lamp_, colour, size)
 
 
-def bolts(spots, seed=3, power=2.4e6, wide=0.17):
+def bolts(spots, seed=3, power=1.1e6, wide=0.17):
     """Lightning that writhes slowly and never flashes. spots: x, z, height of its foot above the ground, height of its top."""
     glow = light("bolt", (0.50, 0.70, 1.0, 1), 150.0)
-    rng = np.random.default_rng(seed); K, N = 60, 6; obs = []
-    seeds = rng.uniform(0, 100, (len(spots), N, 3, 5))
+    rng = np.random.default_rng(seed); K, N = 200, 8; obs = []; thin = wide * 0.40
+    seeds = rng.uniform(0, 100, (len(spots), N, 3, 7)); jag = np.cumsum(rng.normal(0, 1, (len(spots), N, K, 3)), 2); jag -= np.linspace(0, 1, K)[None, None, :, None] * jag[:, :, -1:]; jag /= np.abs(jag).max((2, 3), keepdims=True)  # the crooked path that real lightning takes
     for i, (x, z, y, top) in enumerate(spots):
         o = people.curves(f"bolt{i}", np.zeros((N, K, 3)), np.full(N, 0.3), np.ones((N, 3)), taper=0.2); o.data.materials.append(glow)
         lamp(x, g(x, z) + y + 5, z, power * (wide / 0.17) ** 2, "#7fb0ff", 3.0)
@@ -657,14 +660,14 @@ def bolts(spots, seed=3, power=2.4e6, wide=0.17):
                 for q, (fr, am) in enumerate(((2, 9), (5, 5), (11, 2.6), (23, 1.3), (47, 0.7))):
                     for x in range(3):
                         h = seeds[i, b, x, q]; w[:, x] += am * s * np.sin(y * fr * 2.1 + h + t * (0.6 + 0.25 * q)) * np.sin(y * fr * 1.3 + h * 1.7 - t * 0.5)
-                w *= np.minimum(1, y * 5)[:, None]
+                w = w * 0.55 + jag[i, b] * 5.5 * s; w *= np.minimum(1, y * 5)[:, None]
                 if b == 0:
                     P[b] = p + y[:, None] * np.array([0, 0, top]) + w
                 else:
-                    k0 = int(8 + (seeds[i, b, 0, 0] * 7) % 40); d = np.array([np.cos(seeds[i, b, 1, 1]), np.sin(seeds[i, b, 1, 1]), -0.5]) * (14 + seeds[i, b, 2, 2] % 16) * s
+                    k0 = int(26 + (seeds[i, b, 0, 0] * 23) % 140); d = np.array([np.cos(seeds[i, b, 1, 1]), np.sin(seeds[i, b, 1, 1]), -0.5]) * (14 + seeds[i, b, 2, 2] % 16) * s
                     P[b] = P[0][k0] + y[:, None] * d + w * 0.35
             o.data.attributes["position"].data.foreach_set("vector", P.astype(np.float32).ravel())
-            R = np.array([wide] + [wide / 3] * (N - 1))[:, None] * (1 - 0.6 * y[None])
+            R = np.array([thin] + [thin / 3] * (N - 1))[:, None] * (1 - 0.6 * y[None])
             o.data.attributes["radius"].data.foreach_set("value", (np.broadcast_to(R, (N, K)) * (0.85 + 0.15 * np.sin(t * 5 + i * 2))).astype(np.float32).ravel()); o.data.update_tag()
     E.EACH.append(go)
 
@@ -769,13 +772,13 @@ def horde(body="ragged", n=200, x=0, z=0, wide=40, deep=60, a=0.0, k=(0.7, 0.8),
             spots[i].append(q @ (np.diag([rng.uniform(0.74, 0.88), 1.0, 0.82, 1.0]) if model == "doc_green" else np.eye(4)))
         if len(P) >= n:
             break
-    src = W.crowd(kinds, spots, NOW["n"], 9 if n > 60 else 0, pace)
+    src = W.crowd(kinds, spots, NOW["n"], 9 if n > 40 else 0, pace, picture=1024 if n > 40 else 2048)
     if body == "steel":
         W.core(src, kinds[0][1], names, np.array(spots[0]), pace[0])
 
 
-def wall_of_the_shield(far=30, like=None):
-    W.the_wall(far=far, like=like)
+def wall_of_the_shield(far=30, like=None, one=False):
+    W.the_wall(far=far, like=like, one=one)
 
 
 def swarm():
@@ -909,11 +912,11 @@ def barrier(z=30, high=10, x0=-60, x1=60):
     solid("barrier", q, D.concrete("slabs", 0.9)); solid("posts", p, plain("steel", "#4b4642", 0.55, 0.8))
 
 
-def cave(r=34, high=26):
+def cave(r=34, high=26, n=420, size=(9, 17)):
     """Rock overhead and all round: the space under the streets."""
     R, rng = E.rocks(), np.random.default_rng(12); M = [[] for _ in range(4)]
-    for i in range(420):
-        a, t = rng.uniform(0, 6.283), rng.uniform(0, 1); s = rng.uniform(9, 17)
+    for i in range(n):
+        a, t = rng.uniform(0, 6.283), rng.uniform(0, 1); s = rng.uniform(*size)
         h = math.sin(t * 1.57) * high; w = (0.35 + 0.65 * math.cos(t * 1.45)) * r + s * 0.4
         x, z = math.cos(a) * w, math.sin(a) * w * 1.6 + 12
         if np.linalg.norm(NOW["eye"][:, [0, 2]] - [x, z], axis=1).min() < s * 0.8 + 2 and h < s + 4:
