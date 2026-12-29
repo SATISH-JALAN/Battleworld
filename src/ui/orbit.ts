@@ -3,10 +3,10 @@ import { TOUR, TOUR_SOURCE } from '../data/tour';
 import type { Domain } from '../data/types';
 import type { Store } from '../state/save';
 import { onward, PATH, type Onward } from '../story/path';
-import { FILMS } from '../story/script';
+import { FILMS, SAGA } from '../story/script';
 import { h, show } from './dom';
 
-export interface OrbitEvents { choose(d: Domain | null): void; /** Plays its story. */ enter(d: Domain): void; /** Straight to walking. */ walk(d: Domain): void; recap(): void; /** Plays the film of a domain that has no land yet. */ watch(d: Domain): void; /** Goes on to the next story. */ onward(on: Onward): void; read(d: Domain): void; share(d: Domain): void; menu(): void; touched(): void }
+export interface OrbitEvents { choose(d: Domain | null): void; /** Plays its story. */ enter(d: Domain): void; /** Straight to walking. */ walk(d: Domain): void; recap(): void; /** Plays the film of a domain that has no land yet. */ watch(d: Domain): void; /** Goes on to the next story. */ onward(on: Onward): void; /** The main story, from where the visitor left it. */ saga(): void; read(d: Domain): void; share(d: Domain): void; menu(): void; touched(): void }
 export const NOTICE = 'Unofficial fan project, not affiliated with or endorsed by Marvel or Disney. Battleworld and its characters belong to their owners. Facts from Secret Wars (2015) and its tie-in series. Shapes and drawings are our own.';
 
 /** Everything on screen while the planet turns: title, tour, list and cards. Texts come from data/ only. */
@@ -20,7 +20,7 @@ export class OrbitUI {
   private readonly label = 'Watch the story';
   private enterButton: HTMLButtonElement | null = null; private stop = -1; private domain: Domain | null = null;
 
-  private readonly go = h('button', { class: 'go', hidden: true, click: () => { const on = this.next; if (on) { this.on.touched(); this.on.onward(on); } } }, 'Continue the story');
+  private readonly go = h('button', { class: 'go', hidden: true, click: () => { this.on.touched(); if (this.main) { this.on.saga(); return; } const on = this.next; if (on) this.on.onward(on); } }, 'Continue the story');
   private readonly tourButton = h('button', { class: 'go', click: () => { this.on.touched(); this.tour(0); } }, 'Take the tour');
 
   constructor(private readonly store: Store, private readonly on: OrbitEvents) {
@@ -44,9 +44,12 @@ export class OrbitUI {
   get listOpen(): boolean { return !this.list.hidden; }
   /** The next story, for someone who has begun watching them. */
   private get next(): Onward | null { const w = this.store.data.watched; return w.length ? onward([...w].reverse().find((id) => PATH.some((s) => s.id === id)) ?? null, w) : null; }
+  /** The main story is there and not over: it comes before all others. */
+  private get main(): boolean { return !!SAGA && this.store.data.saga < SAGA.chapters.length; }
   visible(on: boolean): void {
     show(this.root, on); if (!on) { this.hover(null, 0, 0); return; }
-    const next = this.next; show(this.go, !!next); this.go.title = next ? next.say : ''; this.tourButton.classList.toggle('go', !next);
+    const main = this.main, begun = this.store.data.saga, next = main ? null : this.next; show(this.go, main || !!next);
+    this.go.textContent = main ? (begun ? 'Go on with the story' : 'Play the story') : 'Continue the story'; this.go.title = main ? `${SAGA!.title}: ${SAGA!.chapters[begun]!.title}` : next ? next.say : ''; this.tourButton.classList.toggle('go', !main && !next);
   }
   quiet(): void { this.hint.style.opacity = '0'; }
 
