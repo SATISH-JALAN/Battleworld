@@ -109,8 +109,43 @@ test('a domain that can only be watched asks before its ending, then offers the 
   await page.getByRole('button', { name: 'Show the ending' }).click();
   await expect(page.locator('#story .words')).toHaveText(/army marches on the castle/);
   await page.evaluate(() => (globalThis as any).__battleworld.theatre.teller.player.go(99));
-  await expect(page.getByRole('button', { name: /^Continue the story/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^(Another story|Continue the story)/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Go inside/ })).toHaveCount(0);
+});
+
+test.describe('the main story', () => {
+  const jump = (p: Page, chapter: number): Promise<void> => p.evaluate((n) => { const t = (globalThis as any).__battleworld.theatre.teller; t.player.go(n); }, chapter);
+  const last = (p: Page): Promise<void> => p.evaluate(() => { const t = (globalThis as any).__battleworld.theatre.teller, pl = t.player, c = t.t.script.chapters[pl.chapter]; pl.cut(c.shots.length - 1, false); }); // the last picture, which then runs out as usual
+
+  test('starts from the globe, offers a side story between chapters, and goes on by itself', async ({ page }) => {
+    await page.goto('?test&quality=phone'); await until(page, 'orbit');
+    await page.getByRole('button', { name: 'Play the story' }).click();
+    await expect(page.getByRole('button', { name: 'Play the recap' })).toBeVisible({ timeout: 30_000 }); // the journey begins with how everyone ended up here
+    await page.getByRole('button', { name: 'Skip to the story' }).click();
+    await expect(page.locator('#story .what b')).toHaveText('The last day');
+    await expect(page.locator('#clips video.on')).toHaveCount(1);
+    await jump(page, 1); await last(page);
+    await expect(page.getByRole('button', { name: /^Meanwhile, in Greenland/ })).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('#story .soon')).toHaveCount(1);
+    await expect(page.locator('#story .card')).toBeHidden({ timeout: 20_000 }); // nobody chose
+    expect(await page.evaluate(() => (globalThis as any).__battleworld.theatre.teller.player.chapter)).toBe(2);
+    await page.keyboard.press('Escape'); await until(page, 'orbit');
+    await expect(page.getByRole('button', { name: 'Go on with the story' })).toBeVisible();
+  });
+
+  test('keeps the visitor\u2019s place through a side story, and the ending behind a question', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('battleworld', JSON.stringify({ saga: 4, watched: ['recap'] })));
+    await page.goto('?test&quality=phone&domain=utopolis');
+    await page.getByRole('button', { name: 'Watch the story' }).click();
+    await expect(page.locator('#story .words')).toHaveText(/Utopolis/); // the film itself, not the word that warms up the screen
+    await page.evaluate(() => { const t = (globalThis as any).__battleworld.theatre.teller; t.player.allow(); t.player.go(99); });
+    await page.getByRole('button', { name: /^Go on with the story/ }).click();
+    await expect.poll(() => page.evaluate(() => { const t = (globalThis as any).__battleworld.theatre.teller; return `${t?.t.script.id} ${t?.player.chapter}`; }), { timeout: 15_000 }).toBe('secret_wars 4');
+    await jump(page, 9);
+    await expect(page.getByText('The rest gives the ending away')).toBeVisible();
+    await page.getByRole('button', { name: 'Show the ending' }).click();
+    await expect(page.locator('#story .words')).not.toHaveText('');
+  });
 });
 
 test('with reduced motion, pages wait for the reader', async ({ page }) => {
