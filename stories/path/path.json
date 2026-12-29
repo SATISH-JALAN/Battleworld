@@ -1,5 +1,5 @@
 {
- "note": "The order in which the app offers the stories, and the sentence that leads into each one. The order is our own, chosen so that one story leads to the next. It is not an order the comic gives. `after` replaces the sentence when the visitor comes straight from that story.",
+ "note": "The order in which the app offers the stories, and the sentence that leads into each one. The order is our own, chosen so that one story leads to the next. It is not an order the comic gives. `after` replaces the sentence when the visitor comes straight from that story. `meanwhile` says after which chapter of the main story (stories/secret_wars.json) each side story is offered: after the chapter that first shows its place or its people, where there is one. Domains that are not listed are offered once the main story is over.",
  "steps": [
   {
    "id": "greenland",
@@ -325,5 +325,59 @@
     "Doom judges from a throne on Yggdrasil, the World Tree."
    ]
   }
- ]
+ ],
+ "meanwhile": {
+  "sw2": [
+   "greenland",
+   "doomgard",
+   "higher_avalon",
+   "bar_sinister",
+   "killville",
+   "kun_lun"
+  ],
+  "sw3": [
+   "perfection",
+   "new_xandar",
+   "arcadia",
+   "2099",
+   "technopolis"
+  ],
+  "sw4": [
+   "utopolis",
+   "eye_of_agamotto",
+   "king_james_england",
+   "weirdworld",
+   "the_far_east",
+   "valley_of_flame"
+  ],
+  "sw5": [
+   "the_wastelands",
+   "sentinel_territories",
+   "westchester",
+   "mutopia",
+   "monarchy_of_m",
+   "limbo"
+  ],
+  "sw6": [
+   "manhattan",
+   "spider_island",
+   "arachnia",
+   "the_regency",
+   "hala_field",
+   "new_quack_city",
+   "marville",
+   "the_city",
+   "new_mars"
+  ],
+  "sw7": [
+   "the_shield",
+   "the_deadlands",
+   "egyptia",
+   "domain_of_apocalypse",
+   "the_warzone",
+   "valley_of_doom",
+   "hydra_empire",
+   "dystopia"
+  ]
+ }
 }
