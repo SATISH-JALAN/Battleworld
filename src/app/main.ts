@@ -50,6 +50,7 @@ const orbit = new OrbitUI(store, {
   recap() { sound.wake(); orbit.choose(null); void theatre.recap(); },
   watch(d) { sound.wake(); void theatre.watch(d); },
   onward(on) { sound.wake(); orbit.choose(null); theatre.go(on); },
+  saga() { sound.wake(); orbit.choose(null); theatre.journey(); },
   read(d) { open(readPanel(d.name, WALKABLE[d.id]!)); },
   share(d) { if (stage) { stage.globe(0, true); void share(d, canvas, store.data.seen.length).then(toast); } },
   menu() { open(menuPanel()); },
@@ -293,6 +294,7 @@ try {
   const d = byId(Q.get('domain'));
   if (d) { stage.planet.intro = 1; orbit.choose(d); if (Q.has('enter') && WALKABLE[d.id]) start(d, Q.get('skip') === 'comic' ? 'walk' : 'story'); }
   else if (Q.has('recap')) void theatre.recap();
+  else if (Q.has('story')) theatre.toMain(Math.max(0, Number(Q.get('story')) - 1 || 0));
   stage.r.setAnimationLoop(frame);
 } catch (e) {
   console.error(e);
