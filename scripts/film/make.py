@@ -32,9 +32,12 @@ if want:
 OUT = ROOT / "public/assets/film" / STORY
 
 
+SMALL = {k: os.environ.get(k, v) for k, v in dict(OPENBLAS_NUM_THREADS="2", MKL_NUM_THREADS="2", OMP_NUM_THREADS="2", NUMBA_NUM_THREADS="4").items()}  # every extra helper sets memory aside, and this computer has little to spare
+
+
 def run(cmd, log):
     with open(log, "a", encoding="utf8") as f:
-        return subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT).returncode
+        return subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env=os.environ | SMALL).returncode
 
 
 from make_room import room  # noqa: E402
@@ -99,8 +102,8 @@ def shoot(shot):
 
     def missing():
         """Frames still to film. One cut short while it was being saved is thrown away."""
-        gone = []
-        for i in range(0, n, step):
+        gone = []; more_ = d / "frames.json"  # the camera asks for extra pictures where a body moves fast
+        for i in json.loads(more_.read_text()) if more_.exists() and step > 1 else range(0, n, step):
             p = out / f"{i:04d}.png"
             if p.exists() and b"IEND" not in p.read_bytes()[-12:]:
                 p.unlink()
@@ -113,12 +116,19 @@ def shoot(shot):
     more = [f"{k}={v}" for k, v in ({"px": 1280, "samples": 10} if film else {"px": 640, "samples": 24}) .items() if k not in opt] + [f"{k}={v}" for k, v in opt.items()]
     if film:
         missing()
-    for _ in range(0 if film and not missing() else 3 if film else 1):  # two films at once can run out of memory: frames already taken are kept, so trying again costs little
+    else:
+        for f in out.glob("*.png"):
+            f.unlink()
+    for turn in range(0 if film and not missing() else 6 if film else 3):  # two films at once can run out of memory: frames already taken are kept, so trying again costs little
+        if not (d / "ground.npz").exists():
+            run([sys.executable, str(HERE / "ground.py"), shot], log)
         code = run([BLENDER, "-b", "--factory-startup", "-P", str(HERE / "shoot.py"), "--", shot, f"frames={frames}", f"out={out}", *([f"step={step}"] if film else ["again=1"]), *more], log)
-        if not film or not missing():
+        if not missing() if film else len(list(out.glob("0*.png"))) >= 3 or b"Traceback" in log.read_bytes() and b"out of" not in log.read_bytes():
             break
+        time.sleep(10 * turn + 5)  # other programs may give some memory back
         print(f"{time.strftime('%H:%M')} {shot}: stopped early, trying again", flush=True)
     (d / "ground.npz").unlink(missing_ok=True)
+    need = len(json.loads((d / "frames.json").read_text())) if film and step > 1 and (d / "frames.json").exists() else need
     note = f"{n if film else 3} frames{f' ({need} filmed)' if step > 1 else ''}, {(time.time() - t) / 60:.1f} min"
     if film and not missing():  # steadying, colour and the clip itself need no graphics card: the next shot films meanwhile
         if room() > (13 if m["world"] == "shield" else 5):
@@ -126,7 +136,8 @@ def shoot(shot):
         else:  # a big set and the clip before it do not fit into memory together
             finish(shot, out, log, note)
     else:
-        tell(shot, log, note + (" NOT FINISHED" if film else ""))
+        made = len(list(out.glob("*.png"))) if out.exists() else 0
+        tell(shot, log, note + (" NOT FINISHED" if film or made < 3 else ""))
 
 
 def finish(shot, out, log, note):
@@ -144,10 +155,11 @@ def finish(shot, out, log, note):
 
 
 def tell(shot, log, note):
-    bad = [x for x in log.read_text(encoding="utf8", errors="ignore").splitlines() if "Error" in x and "HIP" not in x]
+    bad = [x for x in log.read_text(encoding="utf8", errors="ignore").splitlines() if any(w in x for w in ("Error", "ERROR", "Malloc returns null")) and "HIP" not in x]
     print(f"{time.strftime('%H:%M')} {shot}: {note}{' ' + bad[-1] if bad else ''}", flush=True)
 
 
+shots = [s for s in shots if (RAW / s / "take.json").exists()]  # the others are borrowed from another film
 todo = [s for s in shots if mode == "preview" or redo and want or not (OUT / f"{s}.h264.mp4").exists()]
 with ThreadPoolExecutor(1) as lab, ThreadPoolExecutor(two) as pool:
     list(pool.map(one, todo))
