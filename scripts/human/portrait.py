@@ -16,6 +16,7 @@ from mathutils import Vector
 name, out, *views = B.script_args()
 B.reset()
 B.use_gpu(28)
+bpy.context.scene.cycles.transparent_max_bounces = 48  # hair is many see-through layers; with too few its ends go black
 src = name if name.endswith(".glb") else str(Path(__file__).resolve().parent.parent / "bake" / "raw" / "people" / name / f"{name}.glb")
 bpy.ops.import_scene.gltf(filepath=src)
 obs = [o for o in bpy.data.objects if o.type == "MESH" and len(o.data.vertices) > 100]
