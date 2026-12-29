@@ -470,11 +470,19 @@ def worn(kit, w, tmp, skin, W):
                 ww[:, NAMES.index(rule)] = 1
             else:
                 dd, jj = near.query(P1, k=8)
+                if w.pieces[i].get("own"):  # loose clothes: the skin they were cut from counts, not the hand that happens to hang beside them
+                    dd, jj = cKDTree(w.R[: len(skin)]).query(w.pieces[i]["R"][cKDTree(w.pieces[i]["V"]).query(P1)[1]], k=8)
                 q = 1 / (dd + 0.02) ** 2
                 ww = (W[jj] * (q / q.sum(1, keepdims=True))[..., None]).sum(1)
                 for a in ("lidL", "lidR", "eyeL", "eyeR", "jaw"):
                     ww[:, NAMES.index("head")] += ww[:, NAMES.index(a)]
                     ww[:, NAMES.index(a)] = 0
+                if w.pieces[i].get("own"):  # where sleeve and hip almost touch, a single point may take the wrong side: its neighbours know better
+                    at = t.reshape(-1)[first]; full = np.zeros((len(v), len(NAMES))); full[at] = ww; e = np.vstack([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); e = np.vstack([e, e[:, ::-1]])
+                    for _ in range(4):
+                        mean = np.zeros_like(full); np.add.at(mean, e[:, 0], full[e[:, 1]]); mean /= np.maximum(np.bincount(e[:, 0], minlength=len(v)), 1)[:, None]
+                        lone = np.abs(full - mean).sum(1) > 0.9; full[lone] = mean[lone]
+                    ww = full[at]
                 if rule:
                     ww = rule(P1, ww, NAMES)
             tri = inv.reshape(-1, 3)
@@ -564,6 +572,8 @@ def main(name, px=2048, stage="all"):
 
     W = weights()
     keep = who["bare"](V, F, W) if "bare" in who else np.ones(len(F), bool)
+    if not keep.any():  # covered from head to foot: a scrap under the mask stays, as a model needs some skin
+        keep[np.argsort(np.linalg.norm(b.base()[0][F].mean(1) - [0, 6.8, 1.35], axis=1))[:6]] = True
     F, FT = F[keep], FT[keep]
     key = F.astype(np.int64) * (len(UV) + 1) + FT
     u, inv = np.unique(key.ravel(), return_inverse=True)
