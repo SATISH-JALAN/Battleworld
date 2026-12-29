@@ -29,7 +29,17 @@ def pace(s):
     """Every how many frames one is filmed; the rest are worked out from their neighbours. Little motion needs few."""
     named = {p[0]: p[1] if len(p) > 1 else {} for p in s["parts"]}
     walks = "horde" in named or any(w[1] in ("walk", "march", "stalk") for k in ("cast", "cast2") for w in named.get(k, {}).get("who", []))
-    return min(s["step"], 2) if walks or {"flock", "swarm", "beast", "arena"} & set(named) else 3 if {"fires", "bolts", "lava"} & set(named) else 4
+    if s.get("step", 2) == 1:
+        return 1
+    moves = {"punch", "windup", "swing_up", "swing_down", "guard", "flinch", "fly", "dive", "swingline", "fall", "smash", "lift", "work"}
+    for q in (p[1] for p in s["parts"] if p[0] == "actors" and len(p) > 1):  # fights and walks need more pictures than talk does
+        for w in q["who"]:
+            poses = [w.get("p", "stand")] if isinstance(w.get("p", "stand"), (str, dict)) else [b for _, b in w["p"]]
+            walks |= bool(w.get("walk") or w.get("path")) or (len(poses) > 1 and any(b in moves for b in poses if isinstance(b, str)))
+    walks |= any(p[0] == "crowd" and len(p) > 1 and p[1].get("move") for p in s["parts"]) or any(p[0] in ("raft", "warbarge") and len(p) > 1 and p[1].get("path") for p in s["parts"]) or "giant_ben" in named
+    if any(p[0] == "actors" for p in s["parts"]):  # an arm that moves between two filmed pictures four apart comes out torn: people get every second one, and shoot.py adds more where somebody moves fast
+        return min(s["step"], 2)
+    return min(s["step"], 2) if walks or {"flock", "swarm", "beast", "arena"} & set(named) else 3 if {"fires", "bolts", "lava", "braziers", "beams", "phoenix", "flames_on", "whiteout", "burst", "gate"} & set(named) else 4
 
 
 def key(domain, ending):
@@ -46,8 +56,8 @@ def story(domain, ready=None):
     out.write_text(json.dumps({"id": domain, "title": f["title"], "read": f["read"], "ready": was if ready is None else ready, "chapters": ch}, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
 
 
-def plan(domain, ending, s):
-    name = f"{key(domain, ending)}_{s['name']}"
+def plan(domain, ending, s, moment=None):
+    moment = moment or key(domain, ending); name = f"{moment}_{s['name']}"
     read, heard = sum(len(x.split()) / 2.7 + 1.75 for x in s["say"]), [spoken(x) for x in s["say"]]
     secs = max(sum(heard) + 0.375 * (len(heard) - 1) + 0.75, read * 0.82) if all(heard) else read  # as long as the storyteller needs, and not much less for people who read
     L.use({"land": s["land"]}); foot = float(L.base(np.array([np.mean([p[0] for p in s["at"]])]), np.array([np.mean([p[2] for p in s["at"]])]))[0]) if not s["air"] else 0.0
@@ -62,8 +72,8 @@ def plan(domain, ending, s):
     sky = dict(s["sky"]); gel = sky.pop("gel", [1.0, 1.0, 0.98])
     d = RAW / name; d.mkdir(parents=True, exist_ok=True)
     low = float(np.array(out)[:, 13].min())
-    meta = dict(name=f"{key(domain, ending)}/{s['name']}", secs=secs, fps=FPS, frames=n, aspect=16 / 9, camera=21, who=[], light=1, mood={}, gel=gel, ink=0, world="kit", land=s["land"], parts=s["parts"], step=pace(s), look=sky, mark=s["mark"])
-    (d / "take.json").write_text(json.dumps(meta)); np.array(out, np.float32).tofile(d / "take.f32"); (d / "set.json").write_text("[]"); (d / "opening.json").unlink(missing_ok=True); (d / "ground.npz").unlink(missing_ok=True)
+    meta = dict(name=f"{moment}/{s['name']}", secs=secs, fps=FPS, frames=n, aspect=16 / 9, camera=21, who=[], light=1, mood={}, gel=gel, ink=0, world="kit", land=s["land"], parts=s["parts"], step=pace(s), look=sky, mark=s["mark"])
+    (d / "take.json").write_text(json.dumps(meta)); np.array(out, np.float32).tofile(d / "take.f32"); (d / "set.json").write_text("[]"); (d / "opening.json").unlink(missing_ok=True); (d / "frames.json").unlink(missing_ok=True); (d / "ground.npz").unlink(missing_ok=True)
     print(f"{name}: {secs:.1f} s, {n} frames")
 
 
