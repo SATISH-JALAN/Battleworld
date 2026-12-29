@@ -23,7 +23,9 @@ class Wardrobe:
         self.S, self.R, self.levels, self.k = S, R, levels, scale  # scale: metres per plain-mesh decimetre, on this body
         self.pieces, self.over = [], {}
 
-    def patch(self, name, keep, off, level=1, ease=10, on=None, snug=None, **how):
+    rim = False  # True: open edges are smoothed only along themselves, so belts keep their height and rims run clean
+
+    def patch(self, name, keep, off, level=1, ease=10, on=None, snug=None, bridge=None, free=False, turns=260, rims=24, **how):
         """A piece of the skin, lifted off by `off` (decimetres of the plain mesh; a number or a rule) and smoothed."""
         if on:  # a smoother stand-in for the skin, such as a stocking without toes
             S, R, F = self.over[on]
@@ -39,17 +41,26 @@ class Wardrobe:
         V = S[u] + N[u] * (o * self.k)[:, None]
         E, _ = b.edges(Q)
         d = np.bincount(E.ravel(), minlength=len(V))[:, None]
+        edge = None
+        if self.rim:
+            h = np.sort(np.concatenate([Q[:, [i, (i + 1) % Q.shape[1]]] for i in range(Q.shape[1])]), 1); h = h[h[:, 0] != h[:, 1]]
+            h, times = np.unique(h, axis=0, return_counts=True); B = h[times == 1]
+            de = np.bincount(B.ravel(), minlength=len(V))[:, None]; edge = de[:, 0] > 0
+        far = None if bridge is None else bridge(R[u])[:, None]
         if snug:
             from scipy.spatial import cKDTree
             tree = cKDTree(S)
-        for _ in range(ease):  # cloth and leather bridge the hollows skin runs into
+        for turn in range(ease + (turns if bridge else 0)):  # cloth and leather bridge the hollows skin runs into
             m = np.zeros_like(V)
             np.add.at(m, E[:, 0], V[E[:, 1]])
             np.add.at(m, E[:, 1], V[E[:, 0]])
-            W = V + (m / d - V) * 0.6
+            W = V + (m / d - V) * (0.6 if turn < ease else 0.6 * far)
+            if edge is not None and edge.any():
+                m = np.zeros_like(V); np.add.at(m, B[:, 0], V[B[:, 1]]); np.add.at(m, B[:, 1], V[B[:, 0]])
+                W[edge] = V[edge] + (m[edge] / de[edge] - V[edge]) * (0.5 if turn < rims else 0.0)
             if not snug:
                 out = ((W - S[u]) * N[u]).sum(1)
-                W += N[u] * np.maximum(o * self.k * 0.8 - out, 0)[:, None]
+                W += N[u] * np.maximum(o * self.k * 0.8 - out, 0)[:, None] * (1 - np.minimum(far * 2, 1) if free else 1.0)
             if snug:  # tight things lie on whatever skin they have slid over
                 j = tree.query(W)[1]
                 out = ((W - S[j]) * N[j]).sum(1)
@@ -90,7 +101,7 @@ class Wardrobe:
             out[f"V{i}"], out[f"F{i}"], out[f"R{i}"] = p["V"].astype(np.float32), p["F"].astype(np.int32), p["R"].astype(np.float32)
             if "pin" in p:
                 out[f"P{i}"] = np.asarray(p["pin"], np.float32)
-            info.append({k: v for k, v in p.items() if k not in ("V", "F", "R", "pin", "paint", "weight")})
+            info.append({k: v for k, v in p.items() if k not in ("V", "F", "R", "pin", "paint", "weight", "depth")})
         np.savez(path, info=json.dumps(info), **out)
 
 
