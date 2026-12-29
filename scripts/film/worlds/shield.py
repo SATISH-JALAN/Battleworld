@@ -5,6 +5,7 @@ How it looks is our own design. The people are only suggested: shapes in fog, ba
 """
 import json
 import math
+import os
 
 import bpy
 import numpy as np
@@ -73,14 +74,17 @@ def places(xs, level=13.0):
     return out
 
 
-def the_wall(skip=lambda x: False, far=60, like=None):
+def the_wall(skip=lambda x: False, far=60, like=None, one=False):
+    """one: every piece of the wall is a copy of the piece in the middle. A close scene with people needs the memory of the other two."""
     z = np.load(RAW / "shield_wall.npz")
     mat = slab()
     rng = np.random.default_rng(2)
     xs = [60.0 * i for i in range(-far, far + 1)]
     like = like or far  # a shorter wall can keep the pieces a longer one would have here
     kind = [int(k) for k in rng.integers(0, 3, 2 * like + 1)][like - far : like + far + 1]
-    for w in range(3):
+    if one:
+        kind = [kind[far]] * len(kind)
+    for w in sorted(set(kind)):
         P = z[f"P{w}"]
         o = E.mesh(f"wall{w}", np.stack([P[:, 0], -P[:, 2], P[:, 1]], -1), z[f"F{w}"][:, ::-1])
         tone(o, z[f"T{w}"]); o.data.materials.append(mat)
@@ -176,7 +180,7 @@ def metal():
     return m
 
 
-def crowd(kinds, at, frames, gap=0, pace=None):
+def crowd(kinds, at, frames, gap=0, pace=None, picture=None):
     """kinds: list of (model, J, tint or material, size). at: for each kind, matrices in the app's axes."""
     got = {}
     for i, (model, J, look, names, kit) in enumerate(kinds):
@@ -184,6 +188,9 @@ def crowd(kinds, at, frames, gap=0, pace=None):
             continue
         if model not in got:
             got[model] = src = people.load(model)
+            for im in list(bpy.data.images) if picture else ():  # a crowd far away needs no skin of four thousand points
+                if f"{os.sep}{model}{os.sep}" in os.path.normpath(im.filepath_raw) and im.size[0] > picture:
+                    im.scale(picture, picture)
             src["kit"].data.materials.clear(); src["kit"].data.materials.append(people.kit_material(model))
             hm = people.hair_material(wet=0.0)
             for h in src["hair"]:
@@ -199,12 +206,20 @@ def crowd(kinds, at, frames, gap=0, pace=None):
             mat = look
         obs = people.act(src, who, J, np.ones(len(J)), "x", {"x": mat})
         rig, skin = obs[0], obs[1]
+        if picture:
+            for im in list(bpy.data.images):
+                if f"{os.sep}{model}{os.sep}" in os.path.normpath(im.filepath_raw) and im.size[0] > picture:
+                    im.scale(picture, picture)
         for m in list(skin.modifiers):
             if m.type == "SUBSURF" and gap > 6:
                 skin.modifiers.remove(m)
         for o in obs[1:]:
             if not kit and o is not skin:
                 o.hide_render = True
+                if picture and o.type == "CURVES":  # hair nobody sees still fills the memory
+                    d = o.data; bpy.data.objects.remove(o)
+                    if d.users == 0:
+                        bpy.data.hair_curves.remove(d)
                 continue
             q = copies(f"many {o.name} {i}", o, [np.array(C @ m @ CI) for m in at[i]])
             if pace:
@@ -281,10 +296,15 @@ def ground_of(shot):
         t.insert((x, z, 0), i)
     t.balance()
 
+    near = d["near"] if "near" in d else None
+
     def at(x, z):
         _, i, d_ = t.find((x, z, 0))
         if d_ < 1.5:
             return float(fine[2][i])
+        if near is not None and max(abs(x), abs(z)) < 159:
+            u, v = (x + 160) / 2, (z + 160) / 2; i, j = int(u), int(v); u, v = u - i, v - j
+            return float((near[j, i] * (1 - u) + near[j, i + 1] * u) * (1 - v) + (near[j + 1, i] * (1 - u) + near[j + 1, i + 1] * u) * v)
         u, v = (x - x0) / dx, (z - x0) / dx
         i, j = int(np.clip(u, 0, n - 2)), int(np.clip(v, 0, n - 2)); u, v = u - i, v - j
         return float((Y[j, i] * (1 - u) + Y[j, i + 1] * u) * (1 - v) + (Y[j + 1, i] * (1 - u) + Y[j + 1, i + 1] * u) * v)
