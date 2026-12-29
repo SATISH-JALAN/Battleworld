@@ -122,7 +122,10 @@ out = {}
 for o in [body, *obs]:
     o.data.materials.append(mat)
     o.data.color_attributes.new("ao", "FLOAT_COLOR", "POINT")
+hangs = {o.name for o, p in zip(obs, info) if p["name"].split(".")[0] in ("cape", "cloak", "hood")}  # these move away from what they hang on: the shadow of an arm at rest must not stay printed on them
 for o in [body, *obs]:
+    for q in [body, *obs]:
+        q.hide_render = o.name in hangs and q is not o
     B.select_only(o)
     bpy.ops.object.bake(type="AO")
     a = np.empty(len(o.data.vertices) * 4, np.float32)
